@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Backbencher</title>
+<style>
+:root{--bg:#0f1115;--card:#181b22;--fg:#eef0f4;--mut:#9aa3b2;--acc:#6aa9ff;--ok:#3ecf8e;--bad:#ff6b6b;--line:#232734}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,"Noto Sans Bengali",sans-serif;background:var(--bg);color:var(--fg);-webkit-user-select:none;user-select:none}
+input,select,textarea{user-select:text;-webkit-user-select:text}
+header{position:sticky;top:0;background:#12151b;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;z-index:5;border-bottom:1px solid var(--line)}
+header b{font-size:18px}
+main{padding:16px;max-width:720px;margin:auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 12px;text-align:center;font-weight:600;cursor:pointer}
+.item{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:14px;border-bottom:1px solid var(--line);cursor:pointer}
+.item:last-child{border-bottom:0}
+.btn{background:var(--acc);color:#06121f;border:0;border-radius:10px;padding:10px 16px;font-weight:600;cursor:pointer;font-size:15px}
+.btn.ghost{background:transparent;color:var(--acc);border:1px solid var(--acc)}
+.btn.danger{background:var(--bad);color:#fff}
+.btn:disabled{opacity:.5}
+input,select,textarea{width:100%;background:#0b0d12;color:var(--fg);border:1px solid #2a2f3c;border-radius:10px;padding:10px;font-size:15px;margin:6px 0}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.muted{color:var(--mut);font-size:13px}
+.badge{font-size:12px;padding:3px 8px;border-radius:99px;background:var(--line)}
+.badge.pending{color:#ffcc66}.badge.approved{color:var(--ok)}.badge.rejected{color:var(--bad)}
+#modal{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;align-items:center;justify-content:center;padding:16px;z-index:10}
+#modalBox{background:var(--card);border-radius:16px;padding:20px;max-width:420px;width:100%}
+iframe{width:100%;height:78vh;border:0;border-radius:10px;background:#fff}
+.q{font-size:16px;margin:8px 0}
+.opt{display:block;padding:10px 12px;border:1px solid #2a2f3c;border-radius:10px;margin:6px 0;cursor:pointer}
+.opt.sel{border-color:var(--acc);background:#15243a}
+.opt.right{border-color:var(--ok)}
+.opt.wrong{border-color:var(--bad)}
+.timer{font-variant-numeric:tabular-nums;font-weight:700;color:#ffcc66}
+.nav{display:grid;grid-template-columns:repeat(10,1fr);gap:4px}
+.nav span{text-align:center;font-size:12px;padding:6px 0;border-radius:6px;background:var(--line);cursor:pointer}
+.nav span.cur{background:var(--acc);color:#06121f}
+.nav span.done{background:#2b4a3a}
+</style>
+</head>
+<body>
+<header><b>Backbencher</b><span id="who" class="muted"></span></header>
+<main id="app">লোড হচ্ছে...</main>
+<div id="modal"><div id="modalBox"></div></div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+import { getFirestore, doc, getDoc, setDoc, getDocs, collection, addDoc, updateDoc, deleteDoc, serverTimestamp, Timestamp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyD0iTNcF-GaiGhwaqUoFtACyRS3POeuZ9A",
+  authDomain: "backbenchers-abb80.firebaseapp.com",
+  projectId: "backbenchers-abb80",
+  storageBucket: "backbenchers-abb80.firebasestorage.app",
+  messagingSenderId: "253465911655",
+  appId: "1:253465911655:web:11a25d02166b019a534fc2",
+  measurementId: "G-3YSPDWVQH8"
+};
+
+const ADMIN_EMAIL = "xbackbenchers1@gmail.com";
+const DAY = 86400000;
+const CATS = { engineering: "ইঞ্জিনিয়ারিং", university: "বিশ্ববিদ্যালয়", medical: "মেডিকেল" };
+const DEF_INST = { engineering: ["RUET","KUET","CUET","BUET","CKRUET"], university: ["ঢাবি","রাবি","চবি","জাবি","শাবিপ্রবি"], medical: [] };
+const ADM_INST = ["ঢাবি","রাবি","চবি","জাবি","শাবিপ্রবি"];
+const SUBJECTS = ["Physics","Chemistry","Math","Biology","ICT"];
+const BN = ["ক","খ","গ","ঘ"];
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const uniq = a => [...new Set(a.filter(Boolean))];
+const fmt = ms => { ms = Math.max(0, ms); const m = Math.floor(ms/60000), s = Math.floor(ms/1000)%60; return `${String(m).padStart(2,"0")}:${String(s).padStart(2,"0")}`; };
+
+let me = null, profile = {}, route = "home", ctx = {}, payInfo = {}, T = {};
+
+const isAdmin = () => !!me && me.email === ADMIN_EMAIL;
+const hasAccess = () => isAdmin() || (profile?.accessUntil?.toMillis?.() > Date.now());
+async function getAll(col){ const s = await getDocs(collection(db, col)); return s.docs.map(d => ({ id: d.id, ...d.data() })); }
+async function refresh(){ const s = await getDoc(doc(db, "users", me.uid)); profile = s.data() || {}; }
+async function getExam(id){ const s = await getDoc(doc(db, "exams", id)); if(!s.exists()) throw new Error("পরীক্ষা পাওয়া যায়নি"); return { id, ...s.data() }; }
+
+const bar = (t, to="home", c={}) => `<div class="row" style="margin-bottom:12px"><button class="btn ghost" data-act="nav" data-route="${to}" data-ctx="${esc(JSON.stringify(c))}">← ফিরে</button><b style="font-size:17px">${esc(t)}</b></div>`;
+const item = (label, r, c={}, right="›") => `<div class="item" data-act="nav" data-route="${r}" data-ctx="${esc(JSON.stringify(c))}"><span>${esc(label)}</span><span class="muted">${right}</span></div>`;
+const list = items => `<div class="card" style="padding:0">${items.join("") || '<p class="muted" style="padding:14px">কিছু নেই</p>'}</div>`;
+const tile = (r, t) => `<div class="tile" data-act="nav" data-route="${r}">${t}</div>`;
+const locked = () => `<div class="card" style="text-align:center"><p>এই অংশটি পেইড। আনলক করতে Buy করুন।</p><button class="btn" data-act="buy">Buy</button></div>`;
+const denied = () => `<div class="card">অনুমতি নেই</div>`;
+
+// ---------- Auth ----------
+function renderLogin(){
+  $("#app").innerHTML = `<div class="card" style="text-align:center;margin-top:60px"><h2>স্বাগতম</h2><p class="muted">Google দিয়ে সাইন ইন করুন</p><button class="btn" data-act="login">Google দিয়ে লগিন</button></div>`;
+}
+onAuthStateChanged(auth, async u => {
+  me = u;
+  if(!u){ $("#who").textContent = ""; return renderLogin(); }
+  const ref = doc(db, "users", u.uid);
+  const s = await getDoc(ref);
+  if(!s.exists()) await setDoc(ref, { name: u.displayName || "", email: u.email || "", createdAt: serverTimestamp() });
+  await go("home");
+});
+
+// ---------- Router ----------
+async function go(r, c = {}){
+  clearInterval(T.tm);
+  route = r; ctx = c;
+  window.scrollTo(0, 0);
+  if(!me) return renderLogin();
+  $("#who").textContent = isAdmin() ? "Admin" : (me.displayName || "");
+  $("#app").innerHTML = `<p class="muted">লোড হচ্ছে...</p>`;
+  try {
+    await refresh();
+    $("#app").innerHTML = await VIEWS[r](c);
+  } catch(e) {
+    $("#app").innerHTML = `<div class="card">সমস্যা হয়েছে: ${esc(e.message)}<div class="row" style="margin-top:10px"><button class="btn" data-act="nav" data-route="home">হোম</button></div></div>`;
+  }
+}
+
+// ---------- Views ----------
+const VIEWS = {
+  async home(){
+    const acc = hasAccess();
+    const left = profile?.accessUntil ? Math.max(0, Math.ceil((profile.accessUntil.toMillis() - Date.now())/DAY)) : 0;
+    return `
+    <div class="card">স্বাগতম, <b>${esc(me.displayName || "")}</b>
+      <div class="muted">${isAdmin() ? "Admin" : acc ? `অ্যাক্সেস আছে: আর ${left} দিন` : "প্রশ্নব্যাংক ও পরীক্ষা আনলক করতে Buy করুন"}</div></div>
+    <div class="grid">${tile("prq","প্রশ্নব্যাংক")}${tile("adm","Admission")}${tile("exm","Exam")}${tile("ai","AI")}</div>
+    <div class="row" style="margin-top:14px">
+      ${!acc ? `<button class="btn" data-act="buy">Buy</button>` : ""}
+      ${isAdmin() ? `<button class="btn ghost" data-act="nav" data-route="admin">Admin প্যানেল</button>` : ""}
+      <button class="btn ghost" data-act="logout">লগ আউট</button>
+    </div>`;
+  },
+
+  async prq(){
+    if(!hasAccess()) return bar("প্রশ্নব্যাংক") + locked();
+    return bar("প্রশ্নব্যাংক") + list(Object.entries(CATS).map(([k, v]) => item(v, "prqInst", { cat: k })));
+  },
+  async prqInst(c){
+    if(!hasAccess()) return bar(CATS[c.cat], "prq") + locked();
+    const ps = await getAll("papers");
+    const insts = uniq([...DEF_INST[c.cat], ...ps.filter(p => p.category === c.cat).map(p => p.institution)]);
+    return bar(CATS[c.cat], "prq") + list(insts.map(i => item(i, "prqYear", { cat: c.cat, inst: i })));
+  },
+  async prqYear(c){
+    if(!hasAccess()) return bar(c.inst, "prqInst", { cat: c.cat }) + locked();
+    const ps = (await getAll("papers"))
+      .filter(p => p.category === c.cat && p.institution === c.inst)
+      .sort((a, b) => String(b.year).localeCompare(String(a.year)));
+    return bar(c.inst, "prqInst", { cat: c.cat }) + list(ps.map(p => item(`${c.inst} ${p.year}`, "pdf", { url: p.pdfUrl, title: `${c.inst} ${p.year}`, cat: c.cat, inst: c.inst })));
+  },
+  async pdf(c){
+    if(!hasAccess()) return bar("PDF", "prq") + locked();
+    return bar(c.title, "prqYear", { cat: c.cat, inst: c.inst }) + `<iframe src="${esc(c.url)}#toolbar=0"></iframe>`;
+  },
+
+  async exm(){
+    if(!hasAccess()) return bar("Exam") + locked();
+    const ex = await getAll("exams");
+    const subs = uniq([...SUBJECTS, ...ex.filter(e => e.type === "exam").map(e => e.subject)]);
+    return bar("Exam") + list(subs.map(s => item(s, "exmList", { subject: s })));
+  },
+  async exmList(c){
+    if(!hasAccess()) return bar(c.subject, "exm") + locked();
+    const ex = (await getAll("exams")).filter(e => (e.type || "exam") === "exam" && e.subject === c.subject);
+    return bar(c.subject, "exm") + list(ex.map(e => item(e.title, "rules", { id: e.id, back: "exmList", bc: { subject: c.subject } }, "শুরু ›")));
+  },
+
+  async adm(){
+    if(!hasAccess()) return bar("Admission") + locked();
+    const ex = await getAll("exams");
+    const insts = uniq([...ADM_INST, ...ex.filter(e => e.type === "admission").map(e => e.institution)]);
+    return bar("Admission") + list(insts.map(i => item(i, "admList", { inst: i })));
+  },
+  async admList(c){
+    if(!hasAccess()) return bar(c.inst, "adm") + locked();
+    const ex = (await getAll("exams")).filter(e => e.type === "admission" && e.institution === c.inst);
+    return bar(c.inst, "adm") + list(ex.map(e => item(e.title, "rules", { id: e.id, back: "admList", bc: { inst: c.inst } }, "শুরু ›")));
+  },
+  async rules(c){
+    if(!hasAccess()) return bar("পরীক্ষা", "home") + locked();
+    const e = await getExam(c.id);
+    return bar(e.title, c.back || "home", c.bc || {}) + `
+    <div class="card"><h3>নিয়মাবলি</h3>
+      <ul style="line-height:1.8">
+        <li>সময়: ${e.minutes} মিনিট</li>
+        <li>প্রশ্ন সংখ্যা: ${e.questions.length}টি MCQ</li>
+        <li>প্রতিটি প্রশ্নের মান ১</li>
+        <li>প্রতি ভুল উত্তরে ${e.neg ?? 0.25} মার্ক কাটা যাবে</li>
+        <li>সঠিক উত্তরে টিক দিন</li>
+        <li>সময় শেষ হলে পরীক্ষা নিজে থেকে জমা হবে</li>
+      </ul>
+      <label class="row"><input type="checkbox" data-act="agree" style="width:auto"> আমি নিয়মাবলি মেনে নিচ্ছি</label>
+      <button class="btn" id="startBtn" disabled data-act="start" data-id="${e.id}" style="margin-top:12px">পরীক্ষা শুরু করুন</button>
+    </div>`;
+  },
+
+  async ai(){
+    return bar("AI সহায়ক") + `<div class="card">AI চ্যাট শীঘ্রই যুক্ত হবে। এটি চালাতে একটি সার্ভার-সাইড API কী লাগবে, তাই পরে আলাদাভাবে যোগ করা হবে।</div>`;
+  },
+
+  async admin(){
+    if(!isAdmin()) return denied();
+    return bar("Admin") + `<div class="grid">${tile("admPay","পেমেন্ট")}${tile("admUsers","ইউজার")}${tile("admPapers","প্রশ্নপত্র")}${tile("admExams","পরীক্ষা")}${tile("admSettings","সেটিংস")}</div>`;
+  },
+  async admPay(){
+    if(!isAdmin()) return denied();
+    const ps = (await getAll("payments")).sort((a, b) => (b.createdAt?.toMillis?.() ?? 0) - (a.createdAt?.toMillis?.() ?? 0));
+    return bar("পেমেন্ট", "admin") + (ps.map(p => `
+      <div class="card">
+        <b>${esc(p.name)}</b> <span class="muted">${esc(p.email)}</span>
+        <div>${esc(p.method)} • TxID: <b>${esc(p.txId)}</b> • ৳${esc(p.amount)}</div>
+        <div class="row" style="margin-top:8px"><span class="badge ${esc(p.status)}">${esc(p.status)}</span>
+          ${p.status === "pending" ? `<button class="btn" data-act="approve" data-id="${p.id}" data-uid="${p.uid}">Approve</button><button class="btn danger" data-act="reject" data-id="${p.id}">Reject</button>` : ""}
+        </div>
+      </div>`).join("") || `<div class="card">কোনো পেমেন্ট নেই</div>`);
+  },
+  async admUsers(){
+    if(!isAdmin()) return denied();
+    const us = await getAll("users");
+    return bar("ইউজার", "admin") + list(us.map(u => {
+      const left = u.accessUntil ? Math.max(0, Math.ceil((u.accessUntil.toMillis() - Date.now())/DAY)) : 0;
+      return `<div class="item"><span>${esc(u.name)}<br><span class="muted">${esc(u.email)} • বাকি ${left} দিন</span></span>
+        ${left > 0 ? `<button class="btn danger" data-act="revoke" data-uid="${u.id}">বন্ধ করুন</button>` : ""}</div>`;
+    }));
+  },
+  async admPapers(){
+    if(!isAdmin()) return denied();
+    const ps = await getAll("papers");
+    return bar("প্রশ্নপত্র", "admin") + `
+    <div class="card"><h3>নতুন পেপার</h3>
+      <select id="pc">${Object.entries(CATS).map(([k,v]) => `<option value="${k}">${v}</option>`).join("")}</select>
+      <input id="pi" placeholder="প্রতিষ্ঠান (যেমন RUET)">
+      <input id="py" placeholder="সাল (যেমন 25-26)">
+      <input id="pu" placeholder="PDF লিংক (GitHub Raw)">
+      <button class="btn" data-act="addPaper">যোগ করুন</button>
+    </div>` + list(ps.map(p => `<div class="item"><span>${esc(CATS[p.category])} · ${esc(p.institution)} · ${esc(p.year)}</span><button class="btn danger" data-act="del" data-col="papers" data-id="${p.id}">মুছুন</button></div>`));
+  },
+  async admExams(){
+    if(!isAdmin()) return denied();
+    const ex = await getAll("exams");
+    return bar("পরীক্ষা", "admin") + `
+    <div class="card"><h3>নতুন পরীক্ষা</h3>
+      <select id="et"><option value="exam">Exam (বিষয়/অধ্যায়)</option><option value="admission">Admission</option></select>
+      <input id="es" placeholder="বিষয় (Exam হলে, যেমন Physics)">
+      <input id="ei" placeholder="বিশ্ববিদ্যালয় (Admission হলে, যেমন RU)">
+      <input id="etl" placeholder="শিরোনাম (যেমন Physics - Chapter 1)">
+      <input id="em" type="number" placeholder="সময় (মিনিট), যেমন 60">
+      <input id="en" type="number" step="0.05" placeholder="নেগেটিভ মার্ক, যেমন 0.25">
+      <textarea id="eq" rows="6" placeholder='প্রশ্ন JSON: [{"q":"প্রশ্ন","o":["ক","খ","গ","ঘ"],"a":0}]  (a = সঠিক অপশনের নম্বর, ০-৩)'></textarea>
+      <button class="btn" data-act="addExam">যোগ করুন</button>
+    </div>` + list(ex.map(e => `<div class="item"><span>${esc(e.title)} <span class="muted">(${esc(e.type || "exam")}, ${e.questions?.length || 0}টি)</span></span><button class="btn danger" data-act="del" data-col="exams" data-id="${e.id}">মুছুন</button></div>`));
+  },
+  async admSettings(){
+    if(!isAdmin()) return denied();
+    const s = (await getDoc(doc(db, "settings", "payment"))).data() || {};
+    return bar("সেটিংস", "admin") + `
+    <div class="card"><h3>পেমেন্ট</h3>
+      <input id="sp" type="number" value="${esc(s.price ?? 100)}" placeholder="মূল্য (টাকা)">
+      <input id="sn" value="${esc(s.number ?? "")}" placeholder="bKash/Nagad নম্বর">
+      <button class="btn" data-act="saveSettings">সংরক্ষণ করুন</button>
+    </div>`;
+  }
+};
+
+// ---------- Buy / payment ----------
+async function openBuy(){
+  let s;
+  try { s = (await getDoc(doc(db, "settings", "payment"))).data() || {}; }
+  catch(e){ return alert("পেমেন্ট তথ্য লোড হয়নি"); }
+  payInfo = { price: s.price ?? 100, number: s.number ?? "(নম্বর সেট হয়নি)" };
+  $("#modalBox").innerHTML = `
+    <h3>Buy — ৳${esc(payInfo.price)}</h3>
+    <p class="muted">নিচের নম্বরে ৳${esc(payInfo.price)} Send Money করুন:</p>
+    <div class="card" style="text-align:center"><b style="font-size:20px;user-select:text">${esc(payInfo.number)}</b></div>
+    <select id="mth"><option>bKash</option><option>Nagad</option></select>
+    <input id="tx" placeholder="Transaction ID">
+    <div class="row" style="margin-top:8px"><button class="btn" data-act="sendTx">পাঠান</button><button class="btn ghost" data-act="closeModal">বাতিল</button></div>`;
+  $("#modal").style.display = "flex";
+}
+async function sendTx(){
+  const tx = $("#tx").value.trim();
+  if(tx.length < 6) return alert("Transaction ID কমপক্ষে ৬ অক্ষরের হতে হবে");
+  await addDoc(collection(db, "payments"), {
+    uid: me.uid, email: me.email, name: me.displayName || "", method: $("#mth").value,
+    txId: tx, amount: payInfo.price, status: "pending", createdAt: serverTimestamp()
+  });
+  $("#modal").style.display = "none";
+  alert("জমা হয়েছে। ১০-২০ মিনিট অপেক্ষা করুন।");
+}
+
+// ---------- Test ----------
+async function startTest(id){
+  const e = await getExam(id);
+  clearInterval(T.tm);
+  T = { e, ans: Array(e.questions.length).fill(-1), idx: 0, end: Date.now() + e.minutes*60000 };
+  route = "test";
+  T.tm = setInterval(tick, 1000);
+  draw();
+}
+function draw(){
+  const n = T.e.questions.length, q = T.e.questions[T.idx], cur = T.ans[T.idx];
+  $("#app").innerHTML = `
+  <div class="row" style="justify-content:space-between"><b>${esc(T.e.title)}</b><span class="timer" id="tm">${fmt(T.end - Date.now())}</span></div>
+  <div class="card">
+    <div class="muted">প্রশ্ন ${T.idx+1} / ${n}</div>
+    <div class="q">${esc(q.q)}</div>
+    ${q.o.map((o, i) => `<div class="opt ${cur === i ? "sel" : ""}" data-act="pick" data-id="${i}">${BN[i]}. ${esc(o)}</div>`).join("")}
+    <div class="row" style="justify-content:space-between;margin-top:10px">
+      <button class="btn ghost" data-act="prev">আগের</button>
+      <button class="btn ghost" data-act="next">পরের</button>
+      <button class="btn danger" data-act="submit">জমা দিন</button>
+    </div>
+  </div>
+  <div class="card"><div class="nav">${T.ans.map((a, i) => `<span class="${i === T.idx ? "cur" : a >= 0 ? "done" : ""}" data-act="jump" data-id="${i}">${i+1}</span>`).join("")}</div></div>`;
+}
+function tick(){
+  const el = $("#tm");
+  if(el) el.textContent = fmt(T.end - Date.now());
+  if(T.end <= Date.now()) submit();
+}
+function submit(){
+  clearInterval(T.tm);
+  const neg = T.e.neg ?? 0.25;
+  let right = 0, wrong = 0, skip = 0;
+  const rows = T.e.questions.map((q, i) => {
+    const a = T.ans[i];
+    if(a < 0) skip++; else if(a === q.a) right++; else wrong++;
+    return `<div class="card"><div>${i+1}. ${esc(q.q)}</div>${q.o.map((o, j) => `<div class="opt ${j === q.a ? "right" : a === j ? "wrong" : ""}">${BN[j]}. ${esc(o)}</div>`).join("")}</div>`;
+  }).join("");
+  const marks = right - wrong * neg;
+  route = "result";
+  $("#app").innerHTML = `
+    <div class="card" style="text-align:center"><h2>ফলাফল</h2>
+      <p>মোট মার্ক: <b>${marks.toFixed(2)}</b> / ${T.e.questions.length}</p>
+      <p class="muted">সঠিক: ${right} | ভুল: ${wrong} | উত্তর দেননি: ${skip}</p>
+      <button class="btn" data-act="nav" data-route="home">হোমে যান</button>
+    </div>` + rows;
+}
+
+// ---------- Actions ----------
+const A = {
+  login: () => signInWithPopup(auth, new GoogleAuthProvider()),
+  logout: () => signOut(auth),
+  nav: el => go(el.dataset.route, JSON.parse(el.dataset.ctx || "{}")),
+  buy: () => openBuy(),
+  closeModal: () => { $("#modal").style.display = "none"; },
+  sendTx: () => sendTx(),
+  agree: el => { $("#startBtn").disabled = !el.checked; },
+  start: el => startTest(el.dataset.id),
+  pick: el => { T.ans[T.idx] = +el.dataset.id; draw(); },
+  prev: () => { T.idx = Math.max(0, T.idx - 1); draw(); },
+  next: () => { T.idx = Math.min(T.e.questions.length - 1, T.idx + 1); draw(); },
+  jump: el => { T.idx = +el.dataset.id; draw(); },
+  submit: () => { if(confirm("পরীক্ষা জমা দেবেন?")) submit(); },
+
+  async approve(el){
+    const ref = doc(db, "users", el.dataset.uid);
+    const u = (await getDoc(ref)).data() || {};
+    const base = Math.max(Date.now(), u.accessUntil?.toMillis?.() || 0);
+    await updateDoc(ref, { accessUntil: Timestamp.fromMillis(base + 30*DAY) });
+    await updateDoc(doc(db, "payments", el.dataset.id), { status: "approved" });
+    alert("অনুমোদন হয়েছে, ৩০ দিনের অ্যাক্সেস শুরু");
+    go("admPay");
+  },
+  async reject(el){
+    await updateDoc(doc(db, "payments", el.dataset.id), { status: "rejected" });
+    go("admPay");
+  },
+  async revoke(el){
+    if(!confirm("এই ইউজারের অ্যাক্সেস বন্ধ করবেন?")) return;
+    await updateDoc(doc(db, "users", el.dataset.uid), { accessUntil: Timestamp.fromMillis(Date.now() - 1000) });
+    go("admUsers");
+  },
+  async del(el){
+    if(!confirm("মুছে ফেলবেন?")) return;
+    await deleteDoc(doc(db, el.dataset.col, el.dataset.id));
+    go(route, ctx);
+  },
+  async addPaper(){
+    const d = { category: $("#pc").value, institution: $("#pi").value.trim(), year: $("#py").value.trim(), pdfUrl: $("#pu").value.trim() };
+    if(!d.institution || !d.year || !d.pdfUrl) return alert("প্রতিষ্ঠান, সাল ও PDF লিংক দিন");
+    await addDoc(collection(db, "papers"), d);
+    go("admPapers");
+  },
+  async addExam(){
+    let qs;
+    try { qs = JSON.parse($("#eq").value); } catch(e){ return alert("প্রশ্নের JSON ঠিক নেই"); }
+    if(!Array.isArray(qs) || !qs.length) return alert("প্রশ্ন নেই");
+    if(!qs.every(q => q.q && Array.isArray(q.o) && q.o.length === 4 && Number.isInteger(q.a) && q.a >= 0 && q.a < 4))
+      return alert("প্রতিটি প্রশ্নে q, o (৪টি অপশন), a (০-৩) থাকতে হবে");
+    const type = $("#et").value;
+    await addDoc(collection(db, "exams"), {
+      type, subject: $("#es").value.trim(), institution: $("#ei").value.trim(),
+      title: $("#etl").value.trim(), minutes: Number($("#em").value) || 60,
+      neg: Number($("#en").value) || 0.25, questions: qs
+    });
+    alert("পরীক্ষা যোগ হয়েছে");
+    go("admExams");
+  },
+  async saveSettings(){
+    await setDoc(doc(db, "settings", "payment"), { price: Number($("#sp").value) || 100, number: $("#sn").value.trim() });
+    alert("সংরক্ষিত হয়েছে");
+  }
+};
+
+document.addEventListener("click", async e => {
+  const el = e.target.closest("[data-act]");
+  if(!el || !A[el.dataset.act]) return;
+  try { await A[el.dataset.act](el); } catch(err) { alert(err.message); }
+});
+document.addEventListener("change", e => {
+  const el = e.target.closest("[data-act]");
+  if(el && el.dataset.act === "agree") A.agree(el);
+});
+document.addEventListener("contextmenu", e => e.preventDefault());
+</script>
+</body>
+</html>
