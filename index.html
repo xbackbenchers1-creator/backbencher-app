@@ -3,18 +3,32 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<title>Backbencher — Premium Learning</title>
+<title>Backbencher</title>
 <style>
 :root{
-  --bg:#0b0d14;--bg2:#11131c;--card:#181b26;--card2:#1e2230;
+  --bg:#0a0c12;--bg2:#101320;--card:#161a28;--card2:#1c2134;
   --fg:#f0f2f8;--mut:#8b93a7;--acc:#6a9eff;--acc2:#4f7cff;
-  --ok:#3ecf8e;--bad:#ff5e6c;--warn:#ffcc66;--line:#252a3a;
+  --ok:#3ecf8e;--bad:#ff5e6c;--warn:#ffcc66;--line:#242a3d;
   --glow:0 0 24px rgba(106,158,255,.18);
   --r:18px;--r2:14px;
   --grad:linear-gradient(135deg,#6a9eff 0%,#a06aff 100%);
   --grad2:linear-gradient(135deg,#6a9eff 0%,#4f7cff 100%);
   --grad-bad:linear-gradient(135deg,#ff5e6c 0%,#ff8a5e 100%);
   --grad-ok:linear-gradient(135deg,#3ecf8e 0%,#2fb37a 100%);
+  --glass:rgba(22,26,40,.72);
+  --shadow:0 8px 28px rgba(0,0,0,.28);
+}
+[data-theme="light"]{
+  --bg:#f4f6fb;--bg2:#e9ecf5;--card:#ffffff;--card2:#f8f9fd;
+  --fg:#141824;--mut:#5c657a;--acc:#3b6ef5;--acc2:#2b5ce0;
+  --ok:#149c6a;--bad:#e5454f;--warn:#c98a00;--line:#dfe4ef;
+  --glow:0 0 24px rgba(59,110,245,.14);
+  --grad:linear-gradient(135deg,#3b6ef5 0%,#7a5af5 100%);
+  --grad2:linear-gradient(135deg,#3b6ef5 0%,#2b5ce0 100%);
+  --grad-bad:linear-gradient(135deg,#e5454f 0%,#f07a4a 100%);
+  --grad-ok:linear-gradient(135deg,#149c6a 0%,#0e7d54 100%);
+  --glass:rgba(255,255,255,.78);
+  --shadow:0 8px 28px rgba(20,24,36,.08);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{scroll-behavior:smooth}
@@ -23,7 +37,11 @@ body{
   background:var(--bg);color:var(--fg);
   -webkit-user-select:none;user-select:none;
   min-height:100vh;position:relative;
+  transition:background .35s,color .35s;
   background-image:radial-gradient(ellipse 80% 50% at 50% -10%,rgba(106,158,255,.08),transparent);
+}
+[data-theme="light"] body{
+  background-image:radial-gradient(ellipse 80% 50% at 50% -10%,rgba(59,110,245,.06),transparent);
 }
 body::before{
   content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
@@ -34,16 +52,17 @@ input,select,textarea{user-select:text;-webkit-user-select:text}
 
 /* ---------- Header ---------- */
 header{
-  position:sticky;top:0;z-index:20;
-  background:rgba(11,13,20,.82);
+  position:sticky;top:0;z-index:30;
+  background:var(--glass);
   backdrop-filter:blur(18px) saturate(1.3);
   -webkit-backdrop-filter:blur(18px) saturate(1.3);
-  padding:14px 20px;
+  padding:12px 18px;
   display:flex;align-items:center;justify-content:space-between;
-  border-bottom:1px solid rgba(37,42,58,.8);
+  border-bottom:1px solid var(--line);
+  transition:background .35s,border-color .35s;
 }
 header b{
-  font-size:20px;font-weight:800;letter-spacing:-.3px;
+  font-size:19px;font-weight:800;letter-spacing:-.3px;
   background:var(--grad);-webkit-background-clip:text;background-clip:text;
   -webkit-text-fill-color:transparent;color:transparent;
   display:flex;align-items:center;gap:8px;
@@ -53,7 +72,76 @@ header b::before{
   background:var(--acc);box-shadow:0 0 10px var(--acc);
   display:inline-block;
 }
+.hdr-right{display:flex;align-items:center;gap:10px}
 #who{font-size:12px;font-weight:600;color:var(--mut);letter-spacing:.2px}
+.menu-btn{
+  width:40px;height:40px;border-radius:12px;
+  background:transparent;border:1.5px solid var(--line);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:4px;cursor:pointer;transition:all .25s;padding:0;
+}
+.menu-btn:hover{border-color:var(--acc);background:rgba(106,158,255,.08)}
+.menu-btn span{
+  display:block;width:16px;height:2px;border-radius:2px;
+  background:var(--fg);transition:all .3s;
+}
+.menu-btn:hover span{background:var(--acc)}
+
+/* ---------- Side Drawer ---------- */
+.drawer-overlay{
+  position:fixed;inset:0;background:rgba(0,0,0,.55);
+  backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);
+  z-index:40;opacity:0;visibility:hidden;
+  transition:opacity .3s,visibility .3s;
+}
+.drawer-overlay.open{opacity:1;visibility:visible}
+.drawer{
+  position:fixed;top:0;right:0;bottom:0;width:300px;max-width:85vw;
+  background:var(--card);
+  border-left:1px solid var(--line);
+  z-index:45;transform:translateX(100%);
+  transition:transform .35s cubic-bezier(.22,1,.36,1);
+  display:flex;flex-direction:column;
+  box-shadow:-12px 0 40px rgba(0,0,0,.35);
+}
+.drawer.open{transform:translateX(0)}
+.drawer-head{
+  padding:20px 18px 16px;
+  border-bottom:1px solid var(--line);
+  display:flex;align-items:center;gap:12px;
+  background:linear-gradient(160deg,var(--card) 0%,var(--card2) 100%);
+}
+.drawer-avatar{
+  width:48px;height:48px;border-radius:14px;
+  background:var(--grad);display:flex;align-items:center;justify-content:center;
+  font-weight:800;font-size:18px;color:#fff;flex-shrink:0;
+  overflow:hidden;position:relative;
+  box-shadow:0 6px 18px rgba(106,158,255,.3);
+}
+.drawer-avatar img{width:100%;height:100%;object-fit:cover}
+.drawer-name{font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:160px}
+.drawer-email{font-size:12px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:160px}
+.drawer-body{flex:1;overflow-y:auto;padding:8px 0}
+.drawer-item{
+  display:flex;align-items:center;gap:12px;
+  padding:13px 18px;cursor:pointer;
+  font-size:14.5px;font-weight:500;
+  transition:background .2s,padding-left .25s;
+  border-left:3px solid transparent;
+}
+.drawer-item:hover{background:rgba(106,158,255,.07);padding-left:22px;border-left-color:var(--acc)}
+.drawer-item .ico{
+  width:22px;height:22px;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+}
+.drawer-item .ico svg{width:18px;height:18px;stroke:var(--mut);fill:none;stroke-width:1.8;transition:stroke .2s}
+.drawer-item:hover .ico svg{stroke:var(--acc)}
+.drawer-item .lbl{flex:1}
+.drawer-item .val{font-size:12px;color:var(--mut)}
+.drawer-sep{height:1px;background:var(--line);margin:8px 18px}
+.drawer-item.danger .lbl{color:var(--bad)}
+.drawer-item.danger .ico svg{stroke:var(--bad)}
+.drawer-item.danger:hover{background:rgba(255,94,108,.08);border-left-color:var(--bad)}
 
 /* ---------- Error box ---------- */
 #errBox{
@@ -80,9 +168,10 @@ main{
   border:1px solid var(--line);
   border-radius:var(--r);
   padding:18px;margin-bottom:14px;
-  box-shadow:0 8px 28px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.03);
+  box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.03);
   transition:border-color .25s,box-shadow .25s;
 }
+[data-theme="light"] .card{inset 0 1px 0 rgba(255,255,255,.6)}
 .card:hover{border-color:rgba(106,158,255,.22)}
 
 /* ---------- Grid & Tiles ---------- */
@@ -90,12 +179,20 @@ main{
 .tile{
   background:linear-gradient(160deg,var(--card) 0%,var(--card2) 100%);
   border:1px solid var(--line);
-  border-radius:var(--r);padding:26px 14px;
-  text-align:center;font-weight:700;font-size:15px;
+  border-radius:var(--r);padding:24px 14px;
+  text-align:center;font-weight:700;font-size:14.5px;
   cursor:pointer;position:relative;overflow:hidden;
   transition:all .3s cubic-bezier(.22,1,.36,1);
   color:var(--fg);
+  display:flex;flex-direction:column;align-items:center;gap:10px;
 }
+.tile .tile-ico{
+  width:44px;height:44px;border-radius:13px;
+  background:rgba(106,158,255,.1);
+  display:flex;align-items:center;justify-content:center;
+  transition:all .3s;
+}
+.tile .tile-ico svg{width:22px;height:22px;stroke:var(--acc);fill:none;stroke-width:1.8}
 .tile::before{
   content:'';position:absolute;inset:0;
   background:var(--grad);opacity:0;transition:opacity .3s;
@@ -107,12 +204,13 @@ main{
   opacity:0;transition:opacity .3s;
 }
 .tile:hover{
-  transform:translateY(-3px) scale(1.02);
-  border-color:rgba(106,158,255,.4);
-  box-shadow:0 16px 40px rgba(106,158,255,.14);
+  transform:translateY(-4px) scale(1.02);
+  border-color:rgba(106,158,255,.45);
+  box-shadow:0 18px 44px rgba(106,158,255,.16);
 }
-.tile:hover::before{opacity:.1}
+.tile:hover::before{opacity:.08}
 .tile:hover::after{opacity:1}
+.tile:hover .tile-ico{background:rgba(106,158,255,.2);transform:scale(1.08)}
 .tile:active{transform:translateY(-1px) scale(.99)}
 
 /* ---------- List items ---------- */
@@ -146,6 +244,7 @@ main{
   box-shadow:0 6px 20px rgba(79,124,255,.28);
   transition:all .25s cubic-bezier(.22,1,.36,1);
   position:relative;overflow:hidden;
+  font-family:inherit;
 }
 .btn::before{
   content:'';position:absolute;inset:0;
@@ -177,20 +276,22 @@ main{
 }
 .btn.danger:hover{box-shadow:0 10px 28px rgba(255,94,108,.42)}
 
+.btn.sm{padding:8px 14px;font-size:13px;border-radius:10px}
+
 /* ---------- Inputs ---------- */
 input,select,textarea{
-  width:100%;background:#0a0c12;color:var(--fg);
-  border:1.5px solid #2a3042;border-radius:12px;
+  width:100%;background:var(--bg2);color:var(--fg);
+  border:1.5px solid var(--line);border-radius:12px;
   padding:12px 14px;font-size:15px;margin:6px 0;
   font-family:inherit;
-  transition:border-color .25s,box-shadow .25s;
+  transition:border-color .25s,box-shadow .25s,background .35s;
   outline:none;
 }
 input:focus,select:focus,textarea:focus{
   border-color:var(--acc);
   box-shadow:0 0 0 3px rgba(106,158,255,.12);
 }
-input::placeholder,textarea::placeholder{color:#5a6278}
+input::placeholder,textarea::placeholder{color:var(--mut);opacity:.7}
 select{cursor:pointer;appearance:none;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%238b93a7' d='M6 8L2 4h8z'/%3E%3C/svg%3E");
   background-repeat:no-repeat;background-position:right 14px center;
@@ -198,6 +299,22 @@ select{cursor:pointer;appearance:none;
 }
 textarea{resize:vertical;min-height:80px;font-family:monospace;font-size:13.5px;line-height:1.6}
 input[type="checkbox"]{width:auto;margin:0;accent-color:var(--acc);transform:scale(1.15);cursor:pointer}
+
+/* ---------- Toggle Switch ---------- */
+.switch{position:relative;display:inline-block;width:46px;height:26px;flex-shrink:0}
+.switch input{opacity:0;width:0;height:0;position:absolute}
+.switch .slider{
+  position:absolute;cursor:pointer;inset:0;
+  background:var(--line);border-radius:26px;
+  transition:.3s;
+}
+.switch .slider::before{
+  content:'';position:absolute;height:20px;width:20px;left:3px;bottom:3px;
+  background:#fff;border-radius:50%;transition:.3s;
+  box-shadow:0 2px 6px rgba(0,0,0,.25);
+}
+.switch input:checked + .slider{background:var(--acc)}
+.switch input:checked + .slider::before{transform:translateX(20px)}
 
 /* ---------- Rows & Muted ---------- */
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
@@ -218,7 +335,7 @@ input[type="checkbox"]{width:auto;margin:0;accent-color:var(--acc);transform:sca
   position:fixed;inset:0;background:rgba(5,7,12,.82);
   backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
   display:none;align-items:center;justify-content:center;
-  padding:20px;z-index:50;
+  padding:20px;z-index:60;
   animation:fadeIn .25s ease;
 }
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
@@ -228,6 +345,7 @@ input[type="checkbox"]{width:auto;margin:0;accent-color:var(--acc);transform:sca
   border-radius:22px;padding:26px;max-width:440px;width:100%;
   box-shadow:0 24px 60px rgba(0,0,0,.5),0 0 40px rgba(106,158,255,.08);
   animation:popIn .35s cubic-bezier(.22,1,.36,1);
+  max-height:90vh;overflow-y:auto;
 }
 @keyframes popIn{
   from{opacity:0;transform:scale(.94) translateY(12px)}
@@ -250,7 +368,7 @@ iframe{
 .q{font-size:16.5px;margin:10px 0;line-height:1.7;font-weight:600}
 .opt{
   display:block;padding:13px 16px;
-  border:1.5px solid #2a3042;border-radius:12px;
+  border:1.5px solid var(--line);border-radius:12px;
   margin:8px 0;cursor:pointer;
   transition:all .2s ease;font-size:15px;
   position:relative;
@@ -260,12 +378,8 @@ iframe{
   border-color:var(--acc);background:rgba(106,158,255,.12);
   box-shadow:0 0 16px rgba(106,158,255,.15);
 }
-.opt.right{
-  border-color:var(--ok);background:rgba(62,207,142,.1);
-}
-.opt.wrong{
-  border-color:var(--bad);background:rgba(255,94,108,.1);
-}
+.opt.right{border-color:var(--ok);background:rgba(62,207,142,.1)}
+.opt.wrong{border-color:var(--bad);background:rgba(255,94,108,.1)}
 .timer{
   font-variant-numeric:tabular-nums;font-weight:800;
   color:var(--warn);font-size:17px;
@@ -281,42 +395,142 @@ iframe{
   padding:8px 0;border-radius:8px;background:var(--line);
   cursor:pointer;transition:all .2s;
 }
-.nav span:hover{background:#2d3448;transform:scale(1.08)}
+.nav span:hover{background:var(--card2);transform:scale(1.08)}
 .nav span.cur{background:var(--grad2);color:#fff;box-shadow:0 0 12px rgba(79,124,255,.4)}
 .nav span.done{background:rgba(62,207,142,.25);color:var(--ok)}
+
+/* ---------- Profile ---------- */
+.profile-avatar-lg{
+  width:100px;height:100px;border-radius:30px;
+  background:var(--grad);display:flex;align-items:center;justify-content:center;
+  font-weight:800;font-size:36px;color:#fff;margin:0 auto 14px;
+  overflow:hidden;position:relative;
+  box-shadow:0 12px 36px rgba(106,158,255,.35);
+}
+.profile-avatar-lg img{width:100%;height:100%;object-fit:cover}
+.avatar-edit{
+  position:absolute;bottom:-4px;right:-4px;
+  width:32px;height:32px;border-radius:50%;
+  background:var(--card2);border:2px solid var(--card);
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;transition:transform .2s;
+}
+.avatar-edit:hover{transform:scale(1.1)}
+.avatar-edit svg{width:14px;height:14px;stroke:var(--acc);fill:none;stroke-width:2}
+
+/* ---------- Filter chips ---------- */
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.chip{
+  padding:8px 16px;border-radius:99px;font-size:13px;font-weight:600;
+  background:var(--card2);border:1px solid var(--line);cursor:pointer;
+  transition:all .25s;color:var(--mut);
+}
+.chip:hover{border-color:var(--acc);color:var(--acc)}
+.chip.active{background:var(--grad2);color:#fff;border-color:transparent;box-shadow:0 4px 14px rgba(79,124,255,.3)}
+
+/* ---------- Toast ---------- */
+.toast{
+  position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);
+  background:var(--card);border:1px solid var(--line);
+  border-radius:14px;padding:12px 20px;font-size:13.5px;font-weight:600;
+  box-shadow:0 12px 40px rgba(0,0,0,.4);z-index:80;
+  opacity:0;transition:all .35s cubic-bezier(.22,1,.36,1);
+  pointer-events:none;max-width:90vw;text-align:center;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
 /* ---------- Scrollbar ---------- */
 ::-webkit-scrollbar{width:8px;height:8px}
 ::-webkit-scrollbar-track{background:var(--bg)}
-::-webkit-scrollbar-thumb{background:#2a3042;border-radius:8px}
-::-webkit-scrollbar-thumb:hover{background:#3a4258}
+::-webkit-scrollbar-thumb{background:var(--line);border-radius:8px}
+::-webkit-scrollbar-thumb:hover{background:var(--card2)}
 
 /* ---------- Selection ---------- */
-::selection{background:rgba(106,158,255,.3);color:#fff}
+::selection{background:rgba(106,158,255,.3);color:var(--fg)}
 
 /* ---------- Responsive ---------- */
 @media(max-width:480px){
   .grid{gap:10px}
-  .tile{padding:22px 10px;font-size:14px}
+  .tile{padding:20px 10px;font-size:13.5px}
+  .tile .tile-ico{width:38px;height:38px}
+  .tile .tile-ico svg{width:19px;height:19px}
   main{padding:16px}
-  header{padding:12px 16px}
-  header b{font-size:18px}
+  header{padding:10px 14px}
+  header b{font-size:17px}
   #modalBox{padding:22px 18px;border-radius:18px}
   .btn{padding:11px 16px;font-size:14px}
   .nav{grid-template-columns:repeat(8,1fr)}
+  .drawer{width:280px}
 }
 </style>
 </head>
 <body>
-<header><b>Backbencher</b><span id="who" class="muted"></span></header>
+<header>
+  <b>Backbencher</b>
+  <div class="hdr-right">
+    <span id="who" class="muted"></span>
+    <button class="menu-btn" id="menuBtn" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
 <div id="errBox"></div>
 <main id="app"><p class="muted">লোড হচ্ছে...</p></main>
+
+<!-- Side Drawer -->
+<div class="drawer-overlay" id="drawerOverlay"></div>
+<div class="drawer" id="drawer">
+  <div class="drawer-head">
+    <div class="drawer-avatar" id="drawerAvatar">U</div>
+    <div>
+      <div class="drawer-name" id="drawerName">User</div>
+      <div class="drawer-email" id="drawerEmail">user@email.com</div>
+    </div>
+  </div>
+  <div class="drawer-body">
+    <div class="drawer-item" data-act="nav" data-route="profile">
+      <span class="ico"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
+      <span class="lbl" data-i18n="profile">প্রোফাইল</span>
+    </div>
+    <div class="drawer-item" data-act="nav" data-route="payHistory">
+      <span class="ico"><svg viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="2"/><path d="M1 10h22"/></svg></span>
+      <span class="lbl" data-i18n="payHistory">পেমেন্ট হিস্টোরি</span>
+    </div>
+    <div class="drawer-item" data-act="nav" data-route="support">
+      <span class="ico"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
+      <span class="lbl" data-i18n="support">সাপোর্ট</span>
+    </div>
+    <div class="drawer-sep"></div>
+    <div class="drawer-item" id="themeToggle" style="cursor:pointer">
+      <span class="ico"><svg viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span>
+      <span class="lbl" data-i18n="theme">ডার্ক / লাইট</span>
+      <label class="switch" onclick="event.stopPropagation()">
+        <input type="checkbox" id="themeSwitch">
+        <span class="slider"></span>
+      </label>
+    </div>
+    <div class="drawer-item" id="langToggle">
+      <span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span>
+      <span class="lbl" data-i18n="language">ভাষা</span>
+      <span class="val" id="langLabel">বাংলা</span>
+    </div>
+    <div class="drawer-sep"></div>
+    <div class="drawer-item danger" data-act="deleteAccount">
+      <span class="ico"><svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></span>
+      <span class="lbl" data-i18n="deleteAccount">অ্যাকাউন্ট ডিলিট</span>
+    </div>
+    <div class="drawer-item" data-act="logout">
+      <span class="ico"><svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></span>
+      <span class="lbl" data-i18n="logout">লগ আউট</span>
+    </div>
+  </div>
+</div>
+
 <div id="modal"><div id="modalBox"></div></div>
+<div class="toast" id="toast"></div>
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
-import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
-import { getFirestore, doc, getDoc, setDoc, getDocs, collection, addDoc, updateDoc, deleteDoc, serverTimestamp, Timestamp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, signOut, onAuthStateChanged, deleteUser } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+import { getFirestore, doc, getDoc, setDoc, getDocs, collection, addDoc, updateDoc, deleteDoc, query, where, serverTimestamp, Timestamp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyD0iTNcF-GaiGhwaqUoFtACyRS3POeuZ9A",
@@ -345,6 +559,95 @@ const ERR = {
   "unavailable": "Firestore-এর সাথে সংযোগ হচ্ছে না। ইন্টারনেট দেখে আবার চেষ্টা করুন।"
 };
 
+/* ---------- Translations ---------- */
+const I18N = {
+  bn:{
+    profile:"প্রোফাইল",payHistory:"পেমেন্ট হিস্টোরি",support:"সাপোর্ট",theme:"ডার্ক / লাইট",
+    language:"ভাষা",deleteAccount:"অ্যাকাউন্ট ডিলিট",logout:"লগ আউট",
+    home:"হোম",questionBank:"প্রশ্নব্যাংক",admission:"Admission",exam:"Exam",ai:"AI সহায়ক",
+    welcome:"স্বাগতম",login:"Google দিয়ে লগিন করুন",
+    accessActive:"অ্যাক্সেস আছে: আর {d} দিন",accessLocked:"প্রশ্নব্যাংক ও পরীক্ষা আনলক করতে Buy করুন",
+    buy:"Buy — আনলক করুন",adminPanel:"Admin প্যানেল",
+    loading:"লোড হচ্ছে...",back:"← ফিরে",start:"শুরু ›",startExam:"পরীক্ষা শুরু করুন",
+    rules:"নিয়মাবলি",agree:"আমি নিয়মাবলি মেনে নিচ্ছি",
+    submit:"জমা দিন",prev:"← আগের",next:"পরের →",
+    result:"ফলাফল",totalMarks:"মোট মার্ক",correct:"সঠিক",wrong:"ভুল",skipped:"উত্তর দেননি",
+    goHome:"হোমে যান",buyNow:"এখনই আনলক করুন",locked:"এই অংশটি পেইড। আনলক করতে Buy করুন।",
+    denied:"অনুমতি নেই",nothing:"কিছু নেই",
+    profileTitle:"প্রোফাইল",editProfile:"প্রোফাইল এডিট",save:"সংরক্ষণ করুন",
+    changePhoto:"ছবি পরিবর্তন",removePhoto:"ছবি মুছুন",
+    name:"নাম",email:"ইমেইল",bio:"বায়ো",phone:"ফোন নম্বর",
+    payHistoryTitle:"পেমেন্ট হিস্টোরি",noPayments:"কোনো পেমেন্ট নেই",
+    supportTitle:"সাপোর্ট",subject:"বিষয়",message:"মেসেজ",send:"পাঠান",
+    supportHint:"আপনার সমস্যা বা প্রশ্ন লিখুন, Admin শীঘ্রই উত্তর দেবেন।",
+    deleteTitle:"অ্যাকাউন্ট ডিলিট",deleteWarn:"আপনি কি নিশ্চিত? এই কাজটি ফিরিয়ে আনা যাবে না। আপনার সব ডেটা মুছে যাবে।",
+    deleteConfirm:"হ্যাঁ, ডিলিট করুন",cancel:"বাতিল",
+    payMethod:"পেমেন্ট মেথড",txId:"Transaction ID",amount:"টাকা",
+    approve:"Approve",reject:"Reject",lock:"লক করুন",unlock:"আনলক (৩০ দিন)",
+    admin:"Admin",pending:"pending",approved:"approved",rejected:"rejected",
+    settings:"সেটিংস",payment:"পেমেন্ট",users:"ইউজার",papers:"প্রশ্নপত্র",exams:"পরীক্ষা",
+    addPaper:"যোগ করুন",addExam:"যোগ করুন",saveSettings:"সংরক্ষণ করুন",
+    all:"সব",engineering:"ইঞ্জিনিয়ারিং",university:"বিশ্ববিদ্যালয়",medical:"মেডিকেল"
+  },
+  en:{
+    profile:"Profile",payHistory:"Payment History",support:"Support",theme:"Dark / Light",
+    language:"Language",deleteAccount:"Delete Account",logout:"Log Out",
+    home:"Home",questionBank:"Question Bank",admission:"Admission",exam:"Exam",ai:"AI Assistant",
+    welcome:"Welcome",login:"Sign in with Google",
+    accessActive:"Access active: {d} days left",accessLocked:"Unlock Question Bank & Exams with Buy",
+    buy:"Buy — Unlock",adminPanel:"Admin Panel",
+    loading:"Loading...",back:"← Back",start:"Start ›",startExam:"Start Exam",
+    rules:"Rules",agree:"I agree to the rules",
+    submit:"Submit",prev:"← Previous",next:"Next →",
+    result:"Result",totalMarks:"Total Marks",correct:"Correct",wrong:"Wrong",skipped:"Skipped",
+    goHome:"Go Home",buyNow:"Unlock Now",locked:"This section is paid. Unlock with Buy.",
+    denied:"Access Denied",nothing:"Nothing here",
+    profileTitle:"Profile",editProfile:"Edit Profile",save:"Save",
+    changePhoto:"Change Photo",removePhoto:"Remove Photo",
+    name:"Name",email:"Email",bio:"Bio",phone:"Phone Number",
+    payHistoryTitle:"Payment History",noPayments:"No payments yet",
+    supportTitle:"Support",subject:"Subject",message:"Message",send:"Send",
+    supportHint:"Describe your issue or question, Admin will respond soon.",
+    deleteTitle:"Delete Account",deleteWarn:"Are you sure? This action cannot be undone. All your data will be erased.",
+    deleteConfirm:"Yes, Delete",cancel:"Cancel",
+    payMethod:"Payment Method",txId:"Transaction ID",amount:"Amount",
+    approve:"Approve",reject:"Reject",lock:"Lock",unlock:"Unlock (30 days)",
+    admin:"Admin",pending:"pending",approved:"approved",rejected:"rejected",
+    settings:"Settings",payment:"Payment",users:"Users",papers:"Papers",exams:"Exams",
+    addPaper:"Add",addExam:"Add",saveSettings:"Save Settings",
+    all:"All",engineering:"Engineering",university:"University",medical:"Medical"
+  }
+};
+let LANG = localStorage.getItem("bb_lang") || "bn";
+const t = (k, vars={}) => {
+  let s = (I18N[LANG] && I18N[LANG][k]) || I18N.bn[k] || k;
+  Object.entries(vars).forEach(([a,b]) => s = s.replace(`{${a}}`, b));
+  return s;
+};
+function applyLang(){
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    const k = el.dataset.i18n;
+    const val = t(k);
+    if(val) el.textContent = val;
+  });
+  $("#langLabel").textContent = LANG === "bn" ? "বাংলা" : "English";
+  document.documentElement.lang = LANG === "bn" ? "bn" : "en";
+}
+
+/* ---------- Theme ---------- */
+let THEME = localStorage.getItem("bb_theme") || "dark";
+function applyTheme(){
+  document.documentElement.setAttribute("data-theme", THEME);
+  const sw = $("#themeSwitch");
+  if(sw) sw.checked = THEME === "light";
+}
+function toggleTheme(){
+  THEME = THEME === "dark" ? "light" : "dark";
+  localStorage.setItem("bb_theme", THEME);
+  applyTheme();
+  toast(THEME === "light" ? "লাইট মোড চালু" : "ডার্ক মোড চালু");
+}
+
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
@@ -356,6 +659,13 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt
 const uniq = a => [...new Set(a.filter(Boolean))];
 const fmt = ms => { ms = Math.max(0, ms); const m = Math.floor(ms/60000), s = Math.floor(ms/1000)%60; return `${String(m).padStart(2,"0")}:${String(s).padStart(2,"0")}`; };
 
+function toast(msg){
+  const el = $("#toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(el._t);
+  el._t = setTimeout(() => el.classList.remove("show"), 2600);
+}
 function showErr(e){
   console.error(e);
   const msg = ERR[e?.code] || e?.message || String(e);
@@ -372,26 +682,48 @@ async function getAll(col){ const s = await getDocs(collection(db, col)); return
 async function refresh(){ const s = await getDoc(doc(db, "users", me.uid)); profile = s.data() || {}; }
 async function getExam(id){ const s = await getDoc(doc(db, "exams", id)); if(!s.exists()) throw new Error("পরীক্ষা পাওয়া যায়নি"); return { id, ...s.data() }; }
 
-const bar = (t, to="home", c={}) => `<div class="row" style="margin-bottom:16px"><button class="btn ghost" data-act="nav" data-route="${to}" data-ctx="${esc(JSON.stringify(c))}">← ফিরে</button><b style="font-size:18px;font-weight:800">${esc(t)}</b></div>`;
+const bar = (title, to="home", c={}) => `<div class="row" style="margin-bottom:16px"><button class="btn ghost" data-act="nav" data-route="${to}" data-ctx="${esc(JSON.stringify(c))}">${t("back")}</button><b style="font-size:18px;font-weight:800">${esc(title)}</b></div>`;
 const item = (label, r, c={}, right="›") => `<div class="item" data-act="nav" data-route="${r}" data-ctx="${esc(JSON.stringify(c))}"><span>${esc(label)}</span><span class="muted" style="font-size:18px">${right}</span></div>`;
-const list = items => `<div class="card" style="padding:0">${items.join("") || '<p class="muted" style="padding:18px">কিছু নেই</p>'}</div>`;
-const tile = (r, t) => `<div class="tile" data-act="nav" data-route="${r}">${t}</div>`;
-const locked = () => `<div class="card" style="text-align:center;padding:32px 20px"><div style="font-size:40px;margin-bottom:12px">🔒</div><p style="margin:0 0 16px;font-weight:600">এই অংশটি পেইড। আনলক করতে Buy করুন।</p><button class="btn" data-act="buy">এখনই আনলক করুন</button></div>`;
-const denied = () => `<div class="card" style="text-align:center;padding:32px 20px"><div style="font-size:40px;margin-bottom:12px">⛔</div><p style="margin:0;font-weight:600">অনুমতি নেই</p></div>`;
+const list = items => `<div class="card" style="padding:0">${items.join("") || `<p class="muted" style="padding:18px">${t("nothing")}</p>`}</div>`;
+const tile = (r, label, ico) => `<div class="tile" data-act="nav" data-route="${r}"><div class="tile-ico">${ico}</div><span>${esc(label)}</span></div>`;
+const locked = () => `<div class="card" style="text-align:center;padding:32px 20px"><p style="margin:0 0 16px;font-weight:600">${t("locked")}</p><button class="btn" data-act="buy">${t("buyNow")}</button></div>`;
+const denied = () => `<div class="card" style="text-align:center;padding:32px 20px"><p style="margin:0;font-weight:600">${t("denied")}</p></div>`;
+
+const SVG = {
+  qbank:'<svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>',
+  adm:'<svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 9h1M9 13h1M14 9h1M14 13h1M10 21v-4h4v4"/></svg>',
+  exam:'<svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>',
+  ai:'<svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M7 8V6a5 5 0 0 1 10 0v2"/><circle cx="9" cy="14" r="1"/><circle cx="15" cy="14" r="1"/></svg>',
+  user:'<svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>'
+};
+
+function drawerFill(){
+  if(!me) return;
+  $("#drawerName").textContent = profile.name || me.displayName || "User";
+  $("#drawerEmail").textContent = me.email || "";
+  const av = $("#drawerAvatar");
+  if(profile.photo){
+    av.innerHTML = `<img src="${esc(profile.photo)}" alt="">`;
+  } else {
+    av.textContent = (profile.name || me.displayName || "U")[0].toUpperCase();
+  }
+}
 
 // ---------- Login screen ----------
 function renderLogin(){
   $("#who").textContent = "";
   $("#app").innerHTML = `
     <div style="display:flex;align-items:center;justify-content:center;min-height:70vh">
-      <div class="card" style="text-align:center;padding:40px 28px;max-width:420px;width:100%;position:relative;overflow:hidden">
-        <div style="position:absolute;top:-60px;right:-60px;width:160px;height:160px;background:var(--grad);filter:blur(80px);opacity:.15;border-radius:50%"></div>
-        <div style="position:absolute;bottom:-60px;left:-60px;width:160px;height:160px;background:var(--grad);filter:blur(80px);opacity:.1;border-radius:50%"></div>
+      <div class="card" style="text-align:center;padding:44px 30px;max-width:430px;width:100%;position:relative;overflow:hidden">
+        <div style="position:absolute;top:-70px;right:-70px;width:180px;height:180px;background:var(--grad);filter:blur(90px);opacity:.18;border-radius:50%"></div>
+        <div style="position:absolute;bottom:-70px;left:-70px;width:180px;height:180px;background:var(--grad);filter:blur(90px);opacity:.12;border-radius:50%"></div>
         <div style="position:relative;z-index:1">
-          <div style="width:64px;height:64px;margin:0 auto 18px;border-radius:20px;background:var(--grad);display:flex;align-items:center;justify-content:center;font-size:28px;box-shadow:0 12px 32px rgba(106,158,255,.35)">🎓</div>
-          <h2 style="margin:0 0 6px;font-size:24px;font-weight:800;letter-spacing:-.5px">স্বাগতম</h2>
-          <p class="muted" style="margin:0 0 24px">Google দিয়ে সাইন ইন করুন এবং শেখা শুরু করুন</p>
-          <button class="btn" data-act="login" style="width:100%;padding:14px;font-size:15px">Google দিয়ে লগিন করুন</button>
+          <div style="width:72px;height:72px;margin:0 auto 20px;border-radius:22px;background:var(--grad);display:flex;align-items:center;justify-content:center;box-shadow:0 14px 36px rgba(106,158,255,.4)">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+          </div>
+          <h2 style="margin:0 0 6px;font-size:25px;font-weight:800;letter-spacing:-.6px">${t("welcome")}</h2>
+          <p class="muted" style="margin:0 0 26px;font-size:14px">${LANG === "bn" ? "শেখা শুরু করতে Google দিয়ে সাইন ইন করুন" : "Sign in with Google to start learning"}</p>
+          <button class="btn" data-act="login" style="width:100%;padding:15px;font-size:15px">${t("login")}</button>
         </div>
       </div>
     </div>`;
@@ -407,6 +739,7 @@ onAuthStateChanged(auth, async u => {
     if(!s.exists()) await setDoc(ref, { name: u.displayName || "", email: u.email || "", createdAt: serverTimestamp() });
     clearErr();
     await go("home");
+    drawerFill();
   } catch(e){ showErr(e); }
 });
 
@@ -416,14 +749,15 @@ async function go(r, c = {}){
   route = r; ctx = c;
   window.scrollTo(0, 0);
   if(!me) return renderLogin();
-  $("#who").textContent = isAdmin() ? "Admin" : (me.displayName || me.email || "");
-  $("#app").innerHTML = `<p class="muted">লোড হচ্ছে...</p>`;
+  $("#who").textContent = isAdmin() ? t("admin") : (me.displayName || me.email || "");
+  $("#app").innerHTML = `<p class="muted">${t("loading")}</p>`;
   try {
     await refresh();
     $("#app").innerHTML = await VIEWS[r](c);
+    drawerFill();
   } catch(e) {
     showErr(e);
-    $("#app").innerHTML = `<div class="card"><div class="row" style="margin-top:4px"><button class="btn" data-act="nav" data-route="home">হোম</button></div></div>`;
+    $("#app").innerHTML = `<div class="card"><div class="row" style="margin-top:4px"><button class="btn" data-act="nav" data-route="home">${t("home")}</button></div></div>`;
   }
 }
 
@@ -434,167 +768,216 @@ const VIEWS = {
     const left = profile?.accessUntil ? Math.max(0, Math.ceil((profile.accessUntil.toMillis() - Date.now())/DAY)) : 0;
     return `
     <div class="card" style="position:relative;overflow:hidden">
-      <div style="position:absolute;top:-40px;right:-40px;width:120px;height:120px;background:var(--grad);filter:blur(60px);opacity:.12;border-radius:50%"></div>
+      <div style="position:absolute;top:-40px;right:-40px;width:130px;height:130px;background:var(--grad);filter:blur(65px);opacity:.14;border-radius:50%"></div>
       <div style="position:relative;z-index:1">
         <div class="row" style="justify-content:space-between;margin-bottom:6px">
           <div>
-            <div style="font-size:13px;color:var(--mut);font-weight:600;margin-bottom:2px">স্বাগতম</div>
-            <b style="font-size:19px;font-weight:800">${esc(me.displayName || me.email || "")}</b>
+            <div style="font-size:13px;color:var(--mut);font-weight:600;margin-bottom:2px">${t("welcome")}</div>
+            <b style="font-size:19px;font-weight:800">${esc(profile.name || me.displayName || me.email || "")}</b>
           </div>
-          <div style="width:44px;height:44px;border-radius:14px;background:var(--grad);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;color:#fff;box-shadow:0 6px 18px rgba(106,158,255,.3)">${esc((me.displayName || me.email || "U")[0].toUpperCase())}</div>
+          <div style="width:46px;height:46px;border-radius:14px;background:var(--grad);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;color:#fff;box-shadow:0 6px 18px rgba(106,158,255,.3);overflow:hidden">${profile.photo ? `<img src="${esc(profile.photo)}" style="width:100%;height:100%;object-fit:cover">` : esc((profile.name || me.displayName || me.email || "U")[0].toUpperCase())}</div>
         </div>
-        <div class="muted" style="margin-top:8px">${isAdmin() ? "👑 Admin" : acc ? `✅ অ্যাক্সেস আছে: আর ${left} দিন` : "🔒 প্রশ্নব্যাংক ও পরীক্ষা আনলক করতে Buy করুন"}</div>
+        <div class="muted" style="margin-top:8px">${isAdmin() ? t("admin") : acc ? t("accessActive",{d:left}) : t("accessLocked")}</div>
       </div>
     </div>
-    <div class="grid">${tile("prq","📚 প্রশ্নব্যাংক")}${tile("adm","🏛️ Admission")}${tile("exm","📝 Exam")}${tile("ai","🤖 AI")}</div>
+    <div class="grid">
+      ${tile("prq", t("questionBank"), SVG.qbank)}
+      ${tile("adm", t("admission"), SVG.adm)}
+      ${tile("exm", t("exam"), SVG.exam)}
+      ${tile("ai", t("ai"), SVG.ai)}
+    </div>
     <div class="row" style="margin-top:16px">
-      ${!acc ? `<button class="btn" data-act="buy" style="flex:1">✨ Buy — আনলক করুন</button>` : ""}
-      ${isAdmin() ? `<button class="btn ghost" data-act="nav" data-route="admin">⚙️ Admin প্যানেল</button>` : ""}
-      <button class="btn ghost" data-act="logout">লগ আউট</button>
+      ${!acc ? `<button class="btn" data-act="buy" style="flex:1">${t("buy")}</button>` : ""}
+      ${isAdmin() ? `<button class="btn ghost" data-act="nav" data-route="admin">${t("adminPanel")}</button>` : ""}
+      <button class="btn ghost" data-act="logout">${t("logout")}</button>
+    </div>`;
+  },
+
+  async profile(){
+    return bar(t("profileTitle")) + `
+    <div class="card" style="text-align:center;position:relative;overflow:hidden">
+      <div style="position:absolute;top:-50px;left:50%;transform:translateX(-50%);width:200px;height:120px;background:var(--grad);filter:blur(70px);opacity:.14;border-radius:50%"></div>
+      <div style="position:relative;z-index:1">
+        <div style="position:relative;width:100px;height:100px;margin:0 auto 14px">
+          <div class="profile-avatar-lg" style="margin:0">${profile.photo ? `<img src="${esc(profile.photo)}" alt="">` : esc((profile.name || me.displayName || "U")[0].toUpperCase())}</div>
+          <div class="avatar-edit" data-act="editPhoto"><svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></div>
+        </div>
+        <div style="font-weight:800;font-size:18px">${esc(profile.name || me.displayName || "User")}</div>
+        <div class="muted" style="margin-top:2px">${esc(me.email || "")}</div>
+        ${profile.bio ? `<p class="muted" style="margin-top:10px;font-style:italic">"${esc(profile.bio)}"</p>` : ""}
+      </div>
+    </div>
+    <div class="card">
+      <h3 style="margin:0 0 12px;font-size:16px;font-weight:800">${t("editProfile")}</h3>
+      <label class="muted" style="font-size:12px;font-weight:600">${t("name")}</label>
+      <input id="pfName" value="${esc(profile.name || me.displayName || "")}" placeholder="${t("name")}">
+      <label class="muted" style="font-size:12px;font-weight:600;display:block;margin-top:8px">${t("bio")}</label>
+      <input id="pfBio" value="${esc(profile.bio || "")}" placeholder="${t("bio")}">
+      <label class="muted" style="font-size:12px;font-weight:600;display:block;margin-top:8px">${t("phone")}</label>
+      <input id="pfPhone" value="${esc(profile.phone || "")}" placeholder="${t("phone")}">
+      <label class="muted" style="font-size:12px;font-weight:600;display:block;margin-top:8px">${t("email")}</label>
+      <input value="${esc(me.email || "")}" disabled style="opacity:.6">
+      <div class="row" style="margin-top:14px">
+        <button class="btn" data-act="saveProfile" style="flex:1">${t("save")}</button>
+        ${profile.photo ? `<button class="btn ghost" data-act="removePhoto">${t("removePhoto")}</button>` : ""}
+      </div>
+    </div>`;
+  },
+
+  async payHistory(){
+    const q = query(collection(db, "payments"), where("uid","==",me.uid));
+    const s = await getDocs(q);
+    const ps = s.docs.map(d => ({id:d.id,...d.data()})).sort((a,b) => (b.createdAt?.toMillis?.() ?? 0) - (a.createdAt?.toMillis?.() ?? 0));
+    return bar(t("payHistoryTitle"), "home") + (ps.map(p => `
+      <div class="card">
+        <div class="row" style="justify-content:space-between">
+          <b style="font-size:15px">৳${esc(p.amount)}</b>
+          <span class="badge ${esc(p.status)}">${esc(p.status)}</span>
+        </div>
+        <div class="muted" style="margin-top:6px;font-size:13px">${esc(p.method)} • ${esc(p.txId)}</div>
+        <div class="muted" style="margin-top:4px;font-size:12px">${p.createdAt ? new Date(p.createdAt.toMillis()).toLocaleString() : ""}</div>
+      </div>`).join("") || `<div class="card" style="text-align:center;padding:28px"><p class="muted" style="margin:0">${t("noPayments")}</p></div>`);
+  },
+
+  async support(){
+    return bar(t("supportTitle"), "home") + `
+    <div class="card">
+      <p class="muted" style="margin:0 0 12px">${t("supportHint")}</p>
+      <label class="muted" style="font-size:12px;font-weight:600">${t("subject")}</label>
+      <input id="supSub" placeholder="${t("subject")}">
+      <label class="muted" style="font-size:12px;font-weight:600;display:block;margin-top:8px">${t("message")}</label>
+      <textarea id="supMsg" rows="4" placeholder="${t("message")}"></textarea>
+      <button class="btn" data-act="sendSupport" style="width:100%;margin-top:8px">${t("send")}</button>
+    </div>
+    <div class="card">
+      <h3 style="margin:0 0 10px;font-size:15px;font-weight:800">${LANG==="bn"?"আপনার মেসেজ":"Your Messages"}</h3>
+      <div id="supList"><p class="muted">${t("loading")}</p></div>
     </div>`;
   },
 
   async prq(){
-    if(!hasAccess()) return bar("প্রশ্নব্যাংক") + locked();
-    return bar("প্রশ্নব্যাংক") + list(Object.entries(CATS).map(([k, v]) => item(v, "prqInst", { cat: k })));
-  },
-  async prqInst(c){
-    if(!hasAccess()) return bar(CATS[c.cat], "prq") + locked();
-    const ps = await getAll("papers");
-    const insts = uniq([...DEF_INST[c.cat], ...ps.filter(p => p.category === c.cat).map(p => p.institution)]);
-    return bar(CATS[c.cat], "prq") + list(insts.map(i => item(i, "prqYear", { cat: c.cat, inst: i })));
-  },
-  async prqYear(c){
-    if(!hasAccess()) return bar(c.inst, "prqInst", { cat: c.cat }) + locked();
-    const ps = (await getAll("papers"))
-      .filter(p => p.category === c.cat && p.institution === c.inst)
-      .sort((a, b) => String(b.year).localeCompare(String(a.year)));
-    return bar(c.inst, "prqInst", { cat: c.cat }) + list(ps.map(p => item(`${c.inst} ${p.year}`, "pdf", { url: p.pdfUrl, title: `${c.inst} ${p.year}`, cat: c.cat, inst: c.inst })));
-  },
-  async pdf(c){
-    if(!hasAccess()) return bar("PDF", "prq") + locked();
-    return bar(c.title, "prqYear", { cat: c.cat, inst: c.inst }) + `<iframe src="${esc(c.url)}#toolbar=0"></iframe>`;
+    if(!hasAccess()) return bar(t("questionBank")) + locked();
+    return bar(t("questionBank")) + `<div class="chips" id="prqChips">${Object.entries(CATS).map(([k,v]) => `<span class="chip" data-act="prqChip" data-cat="${k}">${t(k)}</span>`).join("")}</div>` + `<div id="prqList"></div>`;
   },
 
   async exm(){
-    if(!hasAccess()) return bar("Exam") + locked();
+    if(!hasAccess()) return bar(t("exam")) + locked();
     const ex = await getAll("exams");
     const subs = uniq([...SUBJECTS, ...ex.filter(e => (e.type || "exam") === "exam").map(e => e.subject)]);
-    return bar("Exam") + list(subs.map(s => item(s, "exmList", { subject: s })));
+    return bar(t("exam")) + list(subs.map(s => item(s, "exmList", { subject: s })));
   },
   async exmList(c){
     if(!hasAccess()) return bar(c.subject, "exm") + locked();
     const ex = (await getAll("exams")).filter(e => (e.type || "exam") === "exam" && e.subject === c.subject);
-    return bar(c.subject, "exm") + list(ex.map(e => item(e.title, "rules", { id: e.id, back: "exmList", bc: { subject: c.subject } }, "শুরু ›")));
+    return bar(c.subject, "exm") + list(ex.map(e => item(e.title, "rules", { id: e.id, back: "exmList", bc: { subject: c.subject } }, t("start"))));
   },
 
   async adm(){
-    if(!hasAccess()) return bar("Admission") + locked();
+    if(!hasAccess()) return bar(t("admission")) + locked();
     const ex = await getAll("exams");
     const insts = uniq([...ADM_INST, ...ex.filter(e => e.type === "admission").map(e => e.institution)]);
-    return bar("Admission") + list(insts.map(i => item(i, "admList", { inst: i })));
+    return bar(t("admission")) + list(insts.map(i => item(i, "admList", { inst: i })));
   },
   async admList(c){
     if(!hasAccess()) return bar(c.inst, "adm") + locked();
     const ex = (await getAll("exams")).filter(e => e.type === "admission" && e.institution === c.inst);
-    return bar(c.inst, "adm") + list(ex.map(e => item(e.title, "rules", { id: e.id, back: "admList", bc: { inst: c.inst } }, "শুরু ›")));
+    return bar(c.inst, "adm") + list(ex.map(e => item(e.title, "rules", { id: e.id, back: "admList", bc: { inst: c.inst } }, t("start"))));
   },
   async rules(c){
-    if(!hasAccess()) return bar("পরীক্ষা", "home") + locked();
+    if(!hasAccess()) return bar(t("exam"), "home") + locked();
     const e = await getExam(c.id);
     return bar(e.title, c.back || "home", c.bc || {}) + `
     <div class="card">
       <div style="text-align:center;margin-bottom:16px">
-        <div style="font-size:36px;margin-bottom:8px">📋</div>
-        <h3 style="margin:0;font-size:19px;font-weight:800">নিয়মাবলি</h3>
+        <h3 style="margin:0;font-size:19px;font-weight:800">${t("rules")}</h3>
       </div>
       <div style="background:rgba(106,158,255,.06);border:1px solid rgba(106,158,255,.15);border-radius:14px;padding:16px;margin-bottom:16px">
         <ul style="line-height:2;margin:0;padding-left:20px;font-size:14.5px">
-          <li>সময়: <b>${e.minutes} মিনিট</b></li>
-          <li>প্রশ্ন সংখ্যা: <b>${e.questions.length}টি MCQ</b></li>
-          <li>প্রতিটি প্রশ্নের মান <b>১</b></li>
-          <li>প্রতি ভুল উত্তরে <b>${e.neg ?? 0.25}</b> মার্ক কাটা যাবে</li>
-          <li>সঠিক উত্তরে টিক দিন</li>
-          <li>সময় শেষ হলে পরীক্ষা নিজে থেকে জমা হবে</li>
+          <li>${LANG==="bn"?"সময়":"Time"}: <b>${e.minutes} ${LANG==="bn"?"মিনিট":"min"}</b></li>
+          <li>${LANG==="bn"?"প্রশ্ন সংখ্যা":"Questions"}: <b>${e.questions.length} MCQ</b></li>
+          <li>${LANG==="bn"?"প্রতিটি প্রশ্নের মান ১":"Each question = 1 mark"}</li>
+          <li>${LANG==="bn"?"প্রতি ভুল উত্তরে":"Negative marking"}: <b>${e.neg ?? 0.25}</b></li>
+          <li>${LANG==="bn"?"সঠিক উত্তরে টিক দিন":"Select the correct answer"}</li>
+          <li>${LANG==="bn"?"সময় শেষ হলে পরীক্ষা নিজে থেকে জমা হবে":"Auto-submit when time ends"}</li>
         </ul>
       </div>
       <label class="row" style="cursor:pointer;padding:12px;background:rgba(255,255,255,.02);border-radius:12px;border:1px solid var(--line);margin-bottom:14px">
         <input type="checkbox" data-act="agree">
-        <span style="font-weight:600">আমি নিয়মাবলি মেনে নিচ্ছি</span>
+        <span style="font-weight:600">${t("agree")}</span>
       </label>
-      <button class="btn" id="startBtn" disabled data-act="start" data-id="${e.id}" style="width:100%;padding:14px">🚀 পরীক্ষা শুরু করুন</button>
+      <button class="btn" id="startBtn" disabled data-act="start" data-id="${e.id}" style="width:100%;padding:14px">${t("startExam")}</button>
     </div>`;
   },
 
   async ai(){
-    return bar("AI সহায়ক") + `<div class="card" style="text-align:center;padding:32px 20px"><div style="font-size:40px;margin-bottom:12px">🤖</div><p class="muted" style="margin:0">AI চ্যাট শীঘ্রই যুক্ত হবে। এটি চালাতে একটি সার্ভার-সাইড API কী লাগবে, তাই পরে আলাদাভাবে যোগ করা হবে।</p></div>`;
+    return bar(t("ai")) + `<div class="card" style="text-align:center;padding:32px 20px"><p class="muted" style="margin:0">${LANG==="bn"?"AI চ্যাট শীঘ্রই যুক্ত হবে। এটি চালাতে একটি সার্ভার-সাইড API কী লাগবে।":"AI chat coming soon. A server-side API key is required."}</p></div>`;
   },
 
   async admin(){
     if(!isAdmin()) return denied();
-    return bar("Admin") + `<div class="grid">${tile("admPay","💳 পেমেন্ট")}${tile("admUsers","👥 ইউজার")}${tile("admPapers","📄 প্রশ্নপত্র")}${tile("admExams","📝 পরীক্ষা")}${tile("admSettings","⚙️ সেটিংস")}</div>`;
+    return bar(t("admin")) + `<div class="grid">${tile("admPay", t("payment"), SVG.exam)}${tile("admUsers", t("users"), SVG.user)}${tile("admPapers", t("papers"), SVG.qbank)}${tile("admExams", t("exams"), SVG.exam)}${tile("admSettings", t("settings"), SVG.adm)}</div>`;
   },
   async admPay(){
     if(!isAdmin()) return denied();
     const ps = (await getAll("payments")).sort((a, b) => (b.createdAt?.toMillis?.() ?? 0) - (a.createdAt?.toMillis?.() ?? 0));
-    return bar("পেমেন্ট", "admin") + (ps.map(p => `
+    return bar(t("payment"), "admin") + (ps.map(p => `
       <div class="card">
         <b style="font-size:15px">${esc(p.name)}</b> <span class="muted">${esc(p.email)}</span>
-        <div style="margin-top:6px;font-size:14px">${esc(p.method)} • TxID: <b style="color:var(--acc)">${esc(p.txId)}</b> • ৳${esc(p.amount)}</div>
+        <div style="margin-top:6px;font-size:14px">${esc(p.method)} • ${t("txId")}: <b style="color:var(--acc)">${esc(p.txId)}</b> • ৳${esc(p.amount)}</div>
         <div class="row" style="margin-top:12px"><span class="badge ${esc(p.status)}">${esc(p.status)}</span>
-          ${p.status === "pending" ? `<button class="btn" data-act="approve" data-id="${p.id}" data-uid="${p.uid}" style="padding:8px 14px;font-size:13px">Approve</button><button class="btn danger" data-act="reject" data-id="${p.id}" style="padding:8px 14px;font-size:13px">Reject</button>` : ""}
+          ${p.status === "pending" ? `<button class="btn sm" data-act="approve" data-id="${p.id}" data-uid="${p.uid}">${t("approve")}</button><button class="btn danger sm" data-act="reject" data-id="${p.id}">${t("reject")}</button>` : ""}
         </div>
-      </div>`).join("") || `<div class="card" style="text-align:center;padding:28px"><p class="muted" style="margin:0">কোনো পেমেন্ট নেই</p></div>`);
+      </div>`).join("") || `<div class="card" style="text-align:center;padding:28px"><p class="muted" style="margin:0">${t("nothing")}</p></div>`);
   },
   async admUsers(){
     if(!isAdmin()) return denied();
     const us = (await getAll("users")).sort((a, b) => (a.email || "").localeCompare(b.email || ""));
-    return bar("ইউজার", "admin") + list(us.map(u => {
+    return bar(t("users"), "admin") + list(us.map(u => {
       const active = u.accessUntil?.toMillis?.() > Date.now();
       const left = active ? Math.ceil((u.accessUntil.toMillis() - Date.now()) / DAY) : 0;
       const isAd = u.email === ADMIN_EMAIL;
-      const btn = isAd ? `<span class="muted" style="font-size:12px">Admin</span>`
-        : active ? `<button class="btn danger" data-act="lock" data-uid="${u.id}" style="padding:8px 14px;font-size:13px">লক করুন</button>`
-        : `<button class="btn" data-act="unlock" data-uid="${u.id}" style="padding:8px 14px;font-size:13px">আনলক (৩০ দিন)</button>`;
-      const status = isAd ? "" : `<span class="badge ${active ? "approved" : "rejected"}" style="margin-top:4px">${active ? `আনলক • বাকি ${left} দিন` : "লক"}</span>`;
+      const btn = isAd ? `<span class="muted" style="font-size:12px">${t("admin")}</span>`
+        : active ? `<button class="btn danger sm" data-act="lock" data-uid="${u.id}">${t("lock")}</button>`
+        : `<button class="btn sm" data-act="unlock" data-uid="${u.id}">${t("unlock")}</button>`;
+      const status = isAd ? "" : `<span class="badge ${active ? "approved" : "rejected"}" style="margin-top:4px">${active ? `${LANG==="bn"?"আনলক • বাকি":"Unlocked • left"} ${left} ${LANG==="bn"?"দিন":"days"}` : (LANG==="bn"?"লক":"Locked")}</span>`;
       return `<div class="item"><span style="font-size:14px">${esc(u.name || "")}<br><span class="muted" style="font-size:12.5px">${esc(u.email || "")}</span><br>${status}</span>${btn}</div>`;
     }));
   },
   async admPapers(){
     if(!isAdmin()) return denied();
     const ps = await getAll("papers");
-    return bar("প্রশ্নপত্র", "admin") + `
-    <div class="card"><h3 style="margin:0 0 12px;font-size:17px;font-weight:800">নতুন পেপার</h3>
-      <select id="pc">${Object.entries(CATS).map(([k,v]) => `<option value="${k}">${v}</option>`).join("")}</select>
-      <input id="pi" placeholder="প্রতিষ্ঠান (যেমন RUET)">
-      <input id="py" placeholder="সাল (যেমন 25-26)">
-      <input id="pu" placeholder="PDF লিংক (GitHub Raw)">
-      <button class="btn" data-act="addPaper" style="width:100%">যোগ করুন</button>
-    </div>` + list(ps.map(p => `<div class="item"><span style="font-size:14px">${esc(CATS[p.category])} · ${esc(p.institution)} · ${esc(p.year)}</span><button class="btn danger" data-act="del" data-col="papers" data-id="${p.id}" style="padding:6px 12px;font-size:12px">মুছুন</button></div>`));
+    return bar(t("papers"), "admin") + `
+    <div class="card"><h3 style="margin:0 0 12px;font-size:16px;font-weight:800">${LANG==="bn"?"নতুন পেপার":"New Paper"}</h3>
+      <select id="pc">${Object.entries(CATS).map(([k,v]) => `<option value="${k}">${t(k)}</option>`).join("")}</select>
+      <input id="pi" placeholder="${LANG==="bn"?"প্রতিষ্ঠান (যেমন RUET)":"Institution (e.g. RUET)"}">
+      <input id="py" placeholder="${LANG==="bn"?"সাল (যেমন 25-26)":"Year (e.g. 25-26)"}">
+      <input id="pu" placeholder="${LANG==="bn"?"PDF লিংক (GitHub Raw)":"PDF Link (GitHub Raw)"}">
+      <button class="btn" data-act="addPaper" style="width:100%">${t("addPaper")}</button>
+    </div>` + list(ps.map(p => `<div class="item"><span style="font-size:14px">${esc(CATS[p.category])} · ${esc(p.institution)} · ${esc(p.year)}</span><button class="btn danger sm" data-act="del" data-col="papers" data-id="${p.id}">${LANG==="bn"?"মুছুন":"Delete"}</button></div>`));
   },
   async admExams(){
     if(!isAdmin()) return denied();
     const ex = await getAll("exams");
-    return bar("পরীক্ষা", "admin") + `
-    <div class="card"><h3 style="margin:0 0 12px;font-size:17px;font-weight:800">নতুন পরীক্ষা</h3>
-      <select id="et"><option value="exam">Exam (বিষয়/অধ্যায়)</option><option value="admission">Admission</option></select>
-      <input id="es" placeholder="বিষয় (Exam হলে, যেমন Physics)">
-      <input id="ei" placeholder="বিশ্ববিদ্যালয় (Admission হলে, যেমন RU)">
-      <input id="etl" placeholder="শিরোনাম (যেমন Physics - Chapter 1)">
-      <input id="em" type="number" placeholder="সময় (মিনিট), যেমন 60">
-      <input id="en" type="number" step="0.05" placeholder="নেগেটিভ মার্ক, যেমন 0.25">
-      <textarea id="eq" rows="6" placeholder='প্রশ্ন JSON: [{"q":"প্রশ্ন","o":["ক","খ","গ","ঘ"],"a":0}]  (a = সঠিক অপশনের নম্বর, ০-৩)'></textarea>
-      <button class="btn" data-act="addExam" style="width:100%">যোগ করুন</button>
-    </div>` + list(ex.map(e => `<div class="item"><span style="font-size:14px">${esc(e.title)} <span class="muted" style="font-size:12px">(${esc(e.type || "exam")}, ${e.questions?.length || 0}টি)</span></span><button class="btn danger" data-act="del" data-col="exams" data-id="${e.id}" style="padding:6px 12px;font-size:12px">মুছুন</button></div>`));
+    return bar(t("exams"), "admin") + `
+    <div class="card"><h3 style="margin:0 0 12px;font-size:16px;font-weight:800">${LANG==="bn"?"নতুন পরীক্ষা":"New Exam"}</h3>
+      <select id="et"><option value="exam">Exam (${LANG==="bn"?"বিষয়/অধ্যায়":"Subject/Chapter"})</option><option value="admission">Admission</option></select>
+      <input id="es" placeholder="${LANG==="bn"?"বিষয় (Exam হলে, যেমন Physics)":"Subject (for Exam, e.g. Physics)"}">
+      <input id="ei" placeholder="${LANG==="bn"?"বিশ্ববিদ্যালয় (Admission হলে, যেমন RU)":"University (for Admission, e.g. RU)"}">
+      <input id="etl" placeholder="${LANG==="bn"?"শিরোনাম (যেমন Physics - Chapter 1)":"Title (e.g. Physics - Chapter 1)"}">
+      <input id="em" type="number" placeholder="${LANG==="bn"?"সময় (মিনিট), যেমন 60":"Time (minutes), e.g. 60"}">
+      <input id="en" type="number" step="0.05" placeholder="${LANG==="bn"?"নেগেটিভ মার্ক, যেমন 0.25":"Negative marks, e.g. 0.25"}">
+      <textarea id="eq" rows="6" placeholder='${LANG==="bn"?"প্রশ্ন JSON: [{\"q\":\"প্রশ্ন\",\"o\":[\"ক\",\"খ\",\"গ\",\"ঘ\"],\"a\":0}]":"Question JSON: [{\"q\":\"Question\",\"o\":[\"A\",\"B\",\"C\",\"D\"],\"a\":0}]"}'></textarea>
+      <button class="btn" data-act="addExam" style="width:100%">${t("addExam")}</button>
+    </div>` + list(ex.map(e => `<div class="item"><span style="font-size:14px">${esc(e.title)} <span class="muted" style="font-size:12px">(${esc(e.type || "exam")}, ${e.questions?.length || 0}${LANG==="bn"?"টি":" items"})</span></span><button class="btn danger sm" data-act="del" data-col="exams" data-id="${e.id}">${LANG==="bn"?"মুছুন":"Delete"}</button></div>`));
   },
   async admSettings(){
     if(!isAdmin()) return denied();
     const s = (await getDoc(doc(db, "settings", "payment"))).data() || {};
-    return bar("সেটিংস", "admin") + `
-    <div class="card"><h3 style="margin:0 0 12px;font-size:17px;font-weight:800">পেমেন্ট</h3>
-      <input id="sp" type="number" value="${esc(s.price ?? 100)}" placeholder="মূল্য (টাকা)">
-      <input id="sn" value="${esc(s.number ?? "")}" placeholder="bKash/Nagad নম্বর">
-      <button class="btn" data-act="saveSettings" style="width:100%">সংরক্ষণ করুন</button>
+    return bar(t("settings"), "admin") + `
+    <div class="card"><h3 style="margin:0 0 12px;font-size:16px;font-weight:800">${t("payment")}</h3>
+      <input id="sp" type="number" value="${esc(s.price ?? 100)}" placeholder="${LANG==="bn"?"মূল্য (টাকা)":"Price (৳)"}">
+      <input id="sn" value="${esc(s.number ?? "")}" placeholder="bKash/Nagad ${LANG==="bn"?"নম্বর":"number"}">
+      <button class="btn" data-act="saveSettings" style="width:100%">${t("saveSettings")}</button>
     </div>`;
   }
 };
@@ -604,25 +987,25 @@ async function openBuy(){
   const s = (await getDoc(doc(db, "settings", "payment"))).data() || {};
   payInfo = { price: s.price ?? 100, number: s.number ?? "(নম্বর সেট হয়নি)" };
   $("#modalBox").innerHTML = `
-    <h3>Buy — ৳${esc(payInfo.price)}</h3>
-    <p class="muted">নিচের নম্বরে ৳${esc(payInfo.price)} Send Money করুন:</p>
+    <h3>${t("buy")} — ৳${esc(payInfo.price)}</h3>
+    <p class="muted">${LANG==="bn"?`নিচের নম্বরে ৳${payInfo.price} Send Money করুন:`:`Send ৳${payInfo.price} to the number below:`}</p>
     <div class="card" style="text-align:center;padding:16px;background:rgba(106,158,255,.06);border-color:rgba(106,158,255,.2)">
       <b style="font-size:22px;user-select:text;letter-spacing:1px;color:var(--acc)">${esc(payInfo.number)}</b>
     </div>
     <select id="mth"><option>bKash</option><option>Nagad</option></select>
-    <input id="tx" placeholder="Transaction ID (কমপক্ষে ৬ অক্ষর)">
-    <div class="row" style="margin-top:12px"><button class="btn" data-act="sendTx" style="flex:1">পাঠান</button><button class="btn ghost" data-act="closeModal">বাতিল</button></div>`;
+    <input id="tx" placeholder="Transaction ID (${LANG==="bn"?"কমপক্ষে ৬ অক্ষর":"min 6 chars"})">
+    <div class="row" style="margin-top:12px"><button class="btn" data-act="sendTx" style="flex:1">${t("send")}</button><button class="btn ghost" data-act="closeModal">${t("cancel")}</button></div>`;
   $("#modal").style.display = "flex";
 }
 async function sendTx(){
   const tx = $("#tx").value.trim();
-  if(tx.length < 6) return alert("Transaction ID কমপক্ষে ৬ অক্ষরের হতে হবে");
+  if(tx.length < 6) return alert(LANG==="bn"?"Transaction ID কমপক্ষে ৬ অক্ষরের হতে হবে":"Transaction ID must be at least 6 chars");
   await addDoc(collection(db, "payments"), {
     uid: me.uid, email: me.email, name: me.displayName || "", method: $("#mth").value,
     txId: tx, amount: payInfo.price, status: "pending", createdAt: serverTimestamp()
   });
   $("#modal").style.display = "none";
-  alert("জমা হয়েছে। ১০-২০ মিনিট অপেক্ষা করুন।");
+  toast(LANG==="bn"?"জমা হয়েছে। ১০-২০ মিনিট অপেক্ষা করুন।":"Submitted. Please wait 10-20 min.");
 }
 
 // ---------- Test ----------
@@ -642,13 +1025,13 @@ function draw(){
     <span class="timer" id="tm">${fmt(T.end - Date.now())}</span>
   </div>
   <div class="card">
-    <div class="muted" style="font-size:12.5px;margin-bottom:6px">প্রশ্ন ${T.idx+1} / ${n}</div>
+    <div class="muted" style="font-size:12.5px;margin-bottom:6px">${LANG==="bn"?"প্রশ্ন":"Question"} ${T.idx+1} / ${n}</div>
     <div class="q">${esc(q.q)}</div>
     ${q.o.map((o, i) => `<div class="opt ${cur === i ? "sel" : ""}" data-act="pick" data-id="${i}">${BN[i]}. ${esc(o)}</div>`).join("")}
     <div class="row" style="justify-content:space-between;margin-top:14px">
-      <button class="btn ghost" data-act="prev" style="padding:9px 14px;font-size:13px">← আগের</button>
-      <button class="btn ghost" data-act="next" style="padding:9px 14px;font-size:13px">পরের →</button>
-      <button class="btn danger" data-act="submit" style="padding:9px 14px;font-size:13px">জমা দিন</button>
+      <button class="btn ghost sm" data-act="prev">${t("prev")}</button>
+      <button class="btn ghost sm" data-act="next">${t("next")}</button>
+      <button class="btn danger sm" data-act="submit">${t("submit")}</button>
     </div>
   </div>
   <div class="card"><div class="nav">${T.ans.map((a, i) => `<span class="${i === T.idx ? "cur" : a >= 0 ? "done" : ""}" data-act="jump" data-id="${i}">${i+1}</span>`).join("")}</div></div>`;
@@ -673,13 +1056,40 @@ function submit(){
     <div class="card" style="text-align:center;padding:28px 20px;position:relative;overflow:hidden">
       <div style="position:absolute;top:-30px;left:50%;transform:translateX(-50%);width:200px;height:100px;background:var(--grad);filter:blur(70px);opacity:.12;border-radius:50%"></div>
       <div style="position:relative;z-index:1">
-        <div style="font-size:36px;margin-bottom:8px">🏆</div>
-        <h2 style="margin:0 0 6px;font-size:22px;font-weight:800">ফলাফল</h2>
-        <p style="margin:0;font-size:15px">মোট মার্ক: <b style="font-size:22px;color:var(--acc)">${marks.toFixed(2)}</b> / ${T.e.questions.length}</p>
-        <p class="muted" style="margin:6px 0 16px">সঠিক: ${right} | ভুল: ${wrong} | উত্তর দেননি: ${skip}</p>
-        <button class="btn" data-act="nav" data-route="home">হোমে যান</button>
+        <h2 style="margin:0 0 6px;font-size:22px;font-weight:800">${t("result")}</h2>
+        <p style="margin:0;font-size:15px">${t("totalMarks")}: <b style="font-size:22px;color:var(--acc)">${marks.toFixed(2)}</b> / ${T.e.questions.length}</p>
+        <p class="muted" style="margin:6px 0 16px">${t("correct")}: ${right} | ${t("wrong")}: ${wrong} | ${t("skipped")}: ${skip}</p>
+        <button class="btn" data-act="nav" data-route="home">${t("goHome")}</button>
       </div>
     </div>` + rows;
+}
+
+// ---------- Support load ----------
+async function loadSupport(){
+  const q = query(collection(db, "support"), where("uid","==",me.uid));
+  const s = await getDocs(q);
+  const ms = s.docs.map(d => ({id:d.id,...d.data()})).sort((a,b) => (b.createdAt?.toMillis?.() ?? 0) - (a.createdAt?.toMillis?.() ?? 0));
+  const el = $("#supList");
+  if(!el) return;
+  el.innerHTML = ms.map(m => `
+    <div style="padding:12px;border-bottom:1px solid var(--line)">
+      <div class="row" style="justify-content:space-between">
+        <b style="font-size:14px">${esc(m.subject)}</b>
+        <span class="badge ${m.status === "replied" ? "approved" : "pending"}">${esc(m.status || "pending")}</span>
+      </div>
+      <div class="muted" style="margin-top:6px;font-size:13px">${esc(m.message)}</div>
+      ${m.reply ? `<div style="margin-top:8px;padding:10px;background:rgba(106,158,255,.06);border-radius:10px;font-size:13px;border-left:3px solid var(--acc)"><b>${LANG==="bn"?"উত্তর":"Reply"}:</b> ${esc(m.reply)}</div>` : ""}
+    </div>`).join("") || `<p class="muted" style="margin:0">${t("nothing")}</p>`;
+}
+
+// ---------- Photo upload (base64) ----------
+function openPhotoModal(){
+  $("#modalBox").innerHTML = `
+    <h3>${t("changePhoto")}</h3>
+    <p class="muted">${LANG==="bn"?"ছবি সিলেক্ট করুন (সর্বোচ্চ 200KB)":"Select a photo (max 200KB)"}</p>
+    <input type="file" id="photoFile" accept="image/*" style="margin-top:8px">
+    <div class="row" style="margin-top:12px"><button class="btn" data-act="savePhoto" style="flex:1">${t("save")}</button><button class="btn ghost" data-act="closeModal">${t("cancel")}</button></div>`;
+  $("#modal").style.display = "flex";
 }
 
 // ---------- Actions ----------
@@ -705,15 +1115,55 @@ const A = {
   prev: () => { T.idx = Math.max(0, T.idx - 1); draw(); },
   next: () => { T.idx = Math.min(T.e.questions.length - 1, T.idx + 1); draw(); },
   jump: el => { T.idx = +el.dataset.id; draw(); },
-  submit: () => { if(confirm("পরীক্ষা জমা দেবেন?")) submit(); },
-
+  submit: () => { if(confirm(LANG==="bn"?"পরীক্ষা জমা দেবেন?":"Submit exam?")) submit(); },
+  editPhoto: () => openPhotoModal(),
+  async savePhoto(){
+    const f = $("#photoFile").files[0];
+    if(!f) return alert(LANG==="bn"?"ছবি সিলেক্ট করুন":"Select a photo");
+    if(f.size > 200*1024) return alert(LANG==="bn"?"ছবি ২০০KB এর কম হতে হবে":"Photo must be under 200KB");
+    const r = new FileReader();
+    r.onload = async () => {
+      await updateDoc(doc(db, "users", me.uid), { photo: r.result });
+      $("#modal").style.display = "none";
+      toast(LANG==="bn"?"ছবি আপডেট হয়েছে":"Photo updated");
+      go(route, ctx);
+    };
+    r.readAsDataURL(f);
+  },
+  async removePhoto(){
+    await updateDoc(doc(db, "users", me.uid), { photo: "" });
+    toast(LANG==="bn"?"ছবি মুছে ফেলা হয়েছে":"Photo removed");
+    go(route, ctx);
+  },
+  async saveProfile(){
+    const d = {
+      name: $("#pfName").value.trim(),
+      bio: $("#pfBio").value.trim(),
+      phone: $("#pfPhone").value.trim()
+    };
+    await updateDoc(doc(db, "users", me.uid), d);
+    toast(LANG==="bn"?"প্রোফাইল সংরক্ষিত":"Profile saved");
+    go("profile");
+  },
+  async sendSupport(){
+    const sub = $("#supSub").value.trim();
+    const msg = $("#supMsg").value.trim();
+    if(!sub || !msg) return alert(LANG==="bn"?"বিষয় ও মেসেজ দিন":"Subject and message required");
+    await addDoc(collection(db, "support"), {
+      uid: me.uid, email: me.email, name: me.displayName || "",
+      subject: sub, message: msg, status: "pending", createdAt: serverTimestamp()
+    });
+    toast(LANG==="bn"?"মেসেজ পাঠানো হয়েছে":"Message sent");
+    loadSupport();
+    $("#supSub").value = ""; $("#supMsg").value = "";
+  },
   async approve(el){
     const ref = doc(db, "users", el.dataset.uid);
     const u = (await getDoc(ref)).data() || {};
     const base = Math.max(Date.now(), u.accessUntil?.toMillis?.() || 0);
     await updateDoc(ref, { accessUntil: Timestamp.fromMillis(base + 30*DAY) });
     await updateDoc(doc(db, "payments", el.dataset.id), { status: "approved" });
-    alert("অনুমোদন হয়েছে, ৩০ দিনের অ্যাক্সেস শুরু");
+    toast(LANG==="bn"?"অনুমোদন হয়েছে, ৩০ দিনের অ্যাক্সেস শুরু":"Approved, 30 days access started");
     go("admPay");
   },
   async reject(el){
@@ -728,41 +1178,91 @@ const A = {
     go("admUsers");
   },
   async lock(el){
-    if(!confirm("এই ইউজারকে লক করবেন?")) return;
+    if(!confirm(LANG==="bn"?"এই ইউজারকে লক করবেন?":"Lock this user?")) return;
     await updateDoc(doc(db, "users", el.dataset.uid), { accessUntil: Timestamp.fromMillis(Date.now() - 1000) });
     go("admUsers");
   },
   async del(el){
-    if(!confirm("মুছে ফেলবেন?")) return;
+    if(!confirm(LANG==="bn"?"মুছে ফেলবেন?":"Delete?")) return;
     await deleteDoc(doc(db, el.dataset.col, el.dataset.id));
     go(route, ctx);
   },
   async addPaper(){
     const d = { category: $("#pc").value, institution: $("#pi").value.trim(), year: $("#py").value.trim(), pdfUrl: $("#pu").value.trim() };
-    if(!d.institution || !d.year || !d.pdfUrl) return alert("প্রতিষ্ঠান, সাল ও PDF লিংক দিন");
+    if(!d.institution || !d.year || !d.pdfUrl) return alert(LANG==="bn"?"প্রতিষ্ঠান, সাল ও PDF লিংক দিন":"Fill all fields");
     await addDoc(collection(db, "papers"), d);
     go("admPapers");
   },
   async addExam(){
     let qs;
-    try { qs = JSON.parse($("#eq").value); } catch(e){ return alert("প্রশ্নের JSON ঠিক নেই"); }
-    if(!Array.isArray(qs) || !qs.length) return alert("প্রশ্ন নেই");
+    try { qs = JSON.parse($("#eq").value); } catch(e){ return alert(LANG==="bn"?"প্রশ্নের JSON ঠিক নেই":"Invalid question JSON"); }
+    if(!Array.isArray(qs) || !qs.length) return alert(LANG==="bn"?"প্রশ্ন নেই":"No questions");
     if(!qs.every(q => q.q && Array.isArray(q.o) && q.o.length === 4 && Number.isInteger(q.a) && q.a >= 0 && q.a < 4))
-      return alert("প্রতিটি প্রশ্নে q, o (৪টি অপশন), a (০-৩) থাকতে হবে");
+      return alert(LANG==="bn"?"প্রতিটি প্রশ্নে q, o (৪টি অপশন), a (০-৩) থাকতে হবে":"Each question needs q, o (4 options), a (0-3)");
     await addDoc(collection(db, "exams"), {
       type: $("#et").value, subject: $("#es").value.trim(), institution: $("#ei").value.trim(),
       title: $("#etl").value.trim(), minutes: Number($("#em").value) || 60,
       neg: Number($("#en").value) || 0.25, questions: qs
     });
-    alert("পরীক্ষা যোগ হয়েছে");
+    toast(LANG==="bn"?"পরীক্ষা যোগ হয়েছে":"Exam added");
     go("admExams");
   },
   async saveSettings(){
     await setDoc(doc(db, "settings", "payment"), { price: Number($("#sp").value) || 100, number: $("#sn").value.trim() });
-    alert("সংরক্ষিত হয়েছে");
+    toast(LANG==="bn"?"সংরক্ষিত হয়েছে":"Saved");
+  },
+  async deleteAccount(){
+    if(!confirm(t("deleteWarn"))) return;
+    try {
+      await deleteDoc(doc(db, "users", me.uid));
+      await deleteUser(me);
+      toast(LANG==="bn"?"অ্যাকাউন্ট ডিলিট হয়েছে":"Account deleted");
+      location.reload();
+    } catch(e){
+      if(e.code === "auth/requires-recent-login"){
+        alert(LANG==="bn"?"দয়া করে আবার লগিন করুন তারপর ডিলিট করুন":"Please re-login and try again");
+      } else { showErr(e); }
+    }
   }
 };
 
+/* ---------- Chips & dynamic lists ---------- */
+async function loadPrqList(cat){
+  const ps = await getAll("papers");
+  const insts = uniq([...DEF_INST[cat], ...ps.filter(p => p.category === cat).map(p => p.institution)]);
+  $("#prqList").innerHTML = list(insts.map(i => item(i, "prqYear", { cat, inst: i })));
+}
+A.prqChip = el => {
+  document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
+  el.classList.add("active");
+  loadPrqList(el.dataset.cat);
+};
+
+/* ---------- Drawer ---------- */
+function openDrawer(){
+  $("#drawer").classList.add("open");
+  $("#drawerOverlay").classList.add("open");
+}
+function closeDrawer(){
+  $("#drawer").classList.remove("open");
+  $("#drawerOverlay").classList.remove("open");
+}
+$("#menuBtn").addEventListener("click", () => {
+  if(!me) return toast(LANG==="bn"?"প্রথমে লগিন করুন":"Please login first");
+  openDrawer();
+});
+$("#drawerOverlay").addEventListener("click", closeDrawer);
+
+$("#themeSwitch").addEventListener("change", toggleTheme);
+$("#langToggle").addEventListener("click", () => {
+  LANG = LANG === "bn" ? "en" : "bn";
+  localStorage.setItem("bb_lang", LANG);
+  applyLang();
+  go(route, ctx);
+  drawerFill();
+});
+
+/* ---------- Global events ---------- */
 document.addEventListener("click", async e => {
   const el = e.target.closest("[data-act]");
   if(!el || !A[el.dataset.act]) return;
@@ -774,6 +1274,9 @@ document.addEventListener("change", e => {
 });
 document.addEventListener("contextmenu", e => e.preventDefault());
 
+/* ---------- Boot ---------- */
+applyTheme();
+applyLang();
 getRedirectResult(auth).catch(showErr);
 </script>
 </body>
