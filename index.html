@@ -3,44 +3,308 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<title>Backbencher</title>
+<title>Backbencher — Premium Learning</title>
 <style>
-:root{--bg:#0f1115;--card:#181b22;--fg:#eef0f4;--mut:#9aa3b2;--acc:#6aa9ff;--ok:#3ecf8e;--bad:#ff6b6b;--line:#232734}
-*{box-sizing:border-box}
-body{margin:0;font-family:system-ui,"Noto Sans Bengali",sans-serif;background:var(--bg);color:var(--fg);-webkit-user-select:none;user-select:none}
+:root{
+  --bg:#0b0d14;--bg2:#11131c;--card:#181b26;--card2:#1e2230;
+  --fg:#f0f2f8;--mut:#8b93a7;--acc:#6a9eff;--acc2:#4f7cff;
+  --ok:#3ecf8e;--bad:#ff5e6c;--warn:#ffcc66;--line:#252a3a;
+  --glow:0 0 24px rgba(106,158,255,.18);
+  --r:18px;--r2:14px;
+  --grad:linear-gradient(135deg,#6a9eff 0%,#a06aff 100%);
+  --grad2:linear-gradient(135deg,#6a9eff 0%,#4f7cff 100%);
+  --grad-bad:linear-gradient(135deg,#ff5e6c 0%,#ff8a5e 100%);
+  --grad-ok:linear-gradient(135deg,#3ecf8e 0%,#2fb37a 100%);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{
+  margin:0;font-family:'Inter',system-ui,'Noto Sans Bengali',sans-serif;
+  background:var(--bg);color:var(--fg);
+  -webkit-user-select:none;user-select:none;
+  min-height:100vh;position:relative;
+  background-image:radial-gradient(ellipse 80% 50% at 50% -10%,rgba(106,158,255,.08),transparent);
+}
+body::before{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:radial-gradient(circle at 20% 20%,rgba(106,158,255,.04) 0,transparent 40%),
+    radial-gradient(circle at 80% 70%,rgba(160,106,255,.04) 0,transparent 40%);
+}
 input,select,textarea{user-select:text;-webkit-user-select:text}
-header{position:sticky;top:0;background:#12151b;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;z-index:5;border-bottom:1px solid var(--line)}
-header b{font-size:18px}
-#errBox{max-width:720px;margin:12px auto 0;padding:0 16px;color:var(--bad);font-size:14px;line-height:1.6;word-break:break-word}
+
+/* ---------- Header ---------- */
+header{
+  position:sticky;top:0;z-index:20;
+  background:rgba(11,13,20,.82);
+  backdrop-filter:blur(18px) saturate(1.3);
+  -webkit-backdrop-filter:blur(18px) saturate(1.3);
+  padding:14px 20px;
+  display:flex;align-items:center;justify-content:space-between;
+  border-bottom:1px solid rgba(37,42,58,.8);
+}
+header b{
+  font-size:20px;font-weight:800;letter-spacing:-.3px;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;color:transparent;
+  display:flex;align-items:center;gap:8px;
+}
+header b::before{
+  content:'';width:8px;height:8px;border-radius:50%;
+  background:var(--acc);box-shadow:0 0 10px var(--acc);
+  display:inline-block;
+}
+#who{font-size:12px;font-weight:600;color:var(--mut);letter-spacing:.2px}
+
+/* ---------- Error box ---------- */
+#errBox{
+  max-width:760px;margin:14px auto 0;padding:0 20px;
+  color:var(--bad);font-size:13.5px;line-height:1.7;
+  word-break:break-word;position:relative;z-index:1;
+}
 #errBox:empty{display:none}
-main{padding:16px;max-width:720px;margin:auto}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.tile{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 12px;text-align:center;font-weight:600;cursor:pointer}
-.item{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:14px;border-bottom:1px solid var(--line);cursor:pointer}
+
+/* ---------- Main ---------- */
+main{
+  padding:20px;max-width:760px;margin:auto;
+  position:relative;z-index:1;
+  animation:fadeUp .45s cubic-bezier(.22,1,.36,1);
+}
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(14px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+/* ---------- Cards ---------- */
+.card{
+  background:linear-gradient(160deg,var(--card) 0%,var(--card2) 100%);
+  border:1px solid var(--line);
+  border-radius:var(--r);
+  padding:18px;margin-bottom:14px;
+  box-shadow:0 8px 28px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.03);
+  transition:border-color .25s,box-shadow .25s;
+}
+.card:hover{border-color:rgba(106,158,255,.22)}
+
+/* ---------- Grid & Tiles ---------- */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.tile{
+  background:linear-gradient(160deg,var(--card) 0%,var(--card2) 100%);
+  border:1px solid var(--line);
+  border-radius:var(--r);padding:26px 14px;
+  text-align:center;font-weight:700;font-size:15px;
+  cursor:pointer;position:relative;overflow:hidden;
+  transition:all .3s cubic-bezier(.22,1,.36,1);
+  color:var(--fg);
+}
+.tile::before{
+  content:'';position:absolute;inset:0;
+  background:var(--grad);opacity:0;transition:opacity .3s;
+  border-radius:inherit;
+}
+.tile::after{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(circle at 50% 0%,rgba(255,255,255,.12),transparent 70%);
+  opacity:0;transition:opacity .3s;
+}
+.tile:hover{
+  transform:translateY(-3px) scale(1.02);
+  border-color:rgba(106,158,255,.4);
+  box-shadow:0 16px 40px rgba(106,158,255,.14);
+}
+.tile:hover::before{opacity:.1}
+.tile:hover::after{opacity:1}
+.tile:active{transform:translateY(-1px) scale(.99)}
+
+/* ---------- List items ---------- */
+.item{
+  display:flex;justify-content:space-between;align-items:center;
+  gap:10px;padding:16px 18px;
+  border-bottom:1px solid var(--line);
+  cursor:pointer;position:relative;overflow:hidden;
+  transition:background .2s,padding-left .25s;
+  font-weight:500;
+}
 .item:last-child{border-bottom:0}
-.btn{background:var(--acc);color:#06121f;border:0;border-radius:10px;padding:10px 16px;font-weight:600;cursor:pointer;font-size:15px}
-.btn.ghost{background:transparent;color:var(--acc);border:1px solid var(--acc)}
-.btn.danger{background:var(--bad);color:#fff}
-.btn:disabled{opacity:.5}
-input,select,textarea{width:100%;background:#0b0d12;color:var(--fg);border:1px solid #2a2f3c;border-radius:10px;padding:10px;font-size:15px;margin:6px 0}
-.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.muted{color:var(--mut);font-size:13px}
-.badge{font-size:12px;padding:3px 8px;border-radius:99px;background:var(--line)}
-.badge.pending{color:#ffcc66}.badge.approved{color:var(--ok)}.badge.rejected{color:var(--bad)}
-#modal{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;align-items:center;justify-content:center;padding:16px;z-index:10}
-#modalBox{background:var(--card);border-radius:16px;padding:20px;max-width:420px;width:100%}
-iframe{width:100%;height:78vh;border:0;border-radius:10px;background:#fff}
-.q{font-size:16px;margin:8px 0}
-.opt{display:block;padding:10px 12px;border:1px solid #2a2f3c;border-radius:10px;margin:6px 0;cursor:pointer}
-.opt.sel{border-color:var(--acc);background:#15243a}
-.opt.right{border-color:var(--ok)}
-.opt.wrong{border-color:var(--bad)}
-.timer{font-variant-numeric:tabular-nums;font-weight:700;color:#ffcc66}
-.nav{display:grid;grid-template-columns:repeat(10,1fr);gap:4px}
-.nav span{text-align:center;font-size:12px;padding:6px 0;border-radius:6px;background:var(--line);cursor:pointer}
-.nav span.cur{background:var(--acc);color:#06121f}
-.nav span.done{background:#2b4a3a}
+.item::before{
+  content:'';position:absolute;left:0;top:0;bottom:0;width:3px;
+  background:var(--grad);opacity:0;transition:opacity .25s;
+  border-radius:0 3px 3px 0;
+}
+.item:hover{
+  background:rgba(106,158,255,.06);
+  padding-left:22px;
+}
+.item:hover::before{opacity:1}
+.item:active{background:rgba(106,158,255,.1)}
+
+/* ---------- Buttons ---------- */
+.btn{
+  background:var(--grad2);color:#fff;border:0;
+  border-radius:12px;padding:12px 20px;
+  font-weight:700;cursor:pointer;font-size:14.5px;
+  letter-spacing:.2px;
+  box-shadow:0 6px 20px rgba(79,124,255,.28);
+  transition:all .25s cubic-bezier(.22,1,.36,1);
+  position:relative;overflow:hidden;
+}
+.btn::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(255,255,255,.18),transparent 60%);
+  opacity:0;transition:opacity .25s;
+}
+.btn:hover{
+  transform:translateY(-2px);
+  box-shadow:0 10px 28px rgba(79,124,255,.42);
+}
+.btn:hover::before{opacity:1}
+.btn:active{transform:translateY(0) scale(.98)}
+.btn:disabled{opacity:.4;cursor:not-allowed;transform:none;box-shadow:none}
+
+.btn.ghost{
+  background:transparent;color:var(--acc);
+  border:1.5px solid rgba(106,158,255,.45);
+  box-shadow:none;
+}
+.btn.ghost:hover{
+  background:rgba(106,158,255,.1);
+  border-color:var(--acc);
+  box-shadow:0 0 20px rgba(106,158,255,.18);
+}
+
+.btn.danger{
+  background:var(--grad-bad);color:#fff;
+  box-shadow:0 6px 20px rgba(255,94,108,.28);
+}
+.btn.danger:hover{box-shadow:0 10px 28px rgba(255,94,108,.42)}
+
+/* ---------- Inputs ---------- */
+input,select,textarea{
+  width:100%;background:#0a0c12;color:var(--fg);
+  border:1.5px solid #2a3042;border-radius:12px;
+  padding:12px 14px;font-size:15px;margin:6px 0;
+  font-family:inherit;
+  transition:border-color .25s,box-shadow .25s;
+  outline:none;
+}
+input:focus,select:focus,textarea:focus{
+  border-color:var(--acc);
+  box-shadow:0 0 0 3px rgba(106,158,255,.12);
+}
+input::placeholder,textarea::placeholder{color:#5a6278}
+select{cursor:pointer;appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%238b93a7' d='M6 8L2 4h8z'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 14px center;
+  padding-right:38px;
+}
+textarea{resize:vertical;min-height:80px;font-family:monospace;font-size:13.5px;line-height:1.6}
+input[type="checkbox"]{width:auto;margin:0;accent-color:var(--acc);transform:scale(1.15);cursor:pointer}
+
+/* ---------- Rows & Muted ---------- */
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.muted{color:var(--mut);font-size:13.5px;line-height:1.6}
+
+/* ---------- Badges ---------- */
+.badge{
+  font-size:11.5px;padding:4px 10px;border-radius:99px;
+  background:var(--line);font-weight:700;letter-spacing:.3px;
+  display:inline-block;
+}
+.badge.pending{color:var(--warn);background:rgba(255,204,102,.12);border:1px solid rgba(255,204,102,.25)}
+.badge.approved{color:var(--ok);background:rgba(62,207,142,.12);border:1px solid rgba(62,207,142,.25)}
+.badge.rejected{color:var(--bad);background:rgba(255,94,108,.12);border:1px solid rgba(255,94,108,.25)}
+
+/* ---------- Modal ---------- */
+#modal{
+  position:fixed;inset:0;background:rgba(5,7,12,.82);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  display:none;align-items:center;justify-content:center;
+  padding:20px;z-index:50;
+  animation:fadeIn .25s ease;
+}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+#modalBox{
+  background:linear-gradient(160deg,var(--card) 0%,var(--card2) 100%);
+  border:1px solid var(--line);
+  border-radius:22px;padding:26px;max-width:440px;width:100%;
+  box-shadow:0 24px 60px rgba(0,0,0,.5),0 0 40px rgba(106,158,255,.08);
+  animation:popIn .35s cubic-bezier(.22,1,.36,1);
+}
+@keyframes popIn{
+  from{opacity:0;transform:scale(.94) translateY(12px)}
+  to{opacity:1;transform:scale(1) translateY(0)}
+}
+#modalBox h3{
+  margin:0 0 14px;font-size:20px;font-weight:800;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;color:transparent;
+}
+
+/* ---------- PDF iframe ---------- */
+iframe{
+  width:100%;height:78vh;border:0;border-radius:var(--r2);
+  background:#fff;
+  box-shadow:0 8px 32px rgba(0,0,0,.35);
+}
+
+/* ---------- Quiz ---------- */
+.q{font-size:16.5px;margin:10px 0;line-height:1.7;font-weight:600}
+.opt{
+  display:block;padding:13px 16px;
+  border:1.5px solid #2a3042;border-radius:12px;
+  margin:8px 0;cursor:pointer;
+  transition:all .2s ease;font-size:15px;
+  position:relative;
+}
+.opt:hover{border-color:rgba(106,158,255,.5);background:rgba(106,158,255,.05)}
+.opt.sel{
+  border-color:var(--acc);background:rgba(106,158,255,.12);
+  box-shadow:0 0 16px rgba(106,158,255,.15);
+}
+.opt.right{
+  border-color:var(--ok);background:rgba(62,207,142,.1);
+}
+.opt.wrong{
+  border-color:var(--bad);background:rgba(255,94,108,.1);
+}
+.timer{
+  font-variant-numeric:tabular-nums;font-weight:800;
+  color:var(--warn);font-size:17px;
+  padding:4px 12px;border-radius:10px;
+  background:rgba(255,204,102,.1);
+  border:1px solid rgba(255,204,102,.2);
+}
+
+/* ---------- Question nav ---------- */
+.nav{display:grid;grid-template-columns:repeat(10,1fr);gap:5px}
+.nav span{
+  text-align:center;font-size:12px;font-weight:700;
+  padding:8px 0;border-radius:8px;background:var(--line);
+  cursor:pointer;transition:all .2s;
+}
+.nav span:hover{background:#2d3448;transform:scale(1.08)}
+.nav span.cur{background:var(--grad2);color:#fff;box-shadow:0 0 12px rgba(79,124,255,.4)}
+.nav span.done{background:rgba(62,207,142,.25);color:var(--ok)}
+
+/* ---------- Scrollbar ---------- */
+::-webkit-scrollbar{width:8px;height:8px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:#2a3042;border-radius:8px}
+::-webkit-scrollbar-thumb:hover{background:#3a4258}
+
+/* ---------- Selection ---------- */
+::selection{background:rgba(106,158,255,.3);color:#fff}
+
+/* ---------- Responsive ---------- */
+@media(max-width:480px){
+  .grid{gap:10px}
+  .tile{padding:22px 10px;font-size:14px}
+  main{padding:16px}
+  header{padding:12px 16px}
+  header b{font-size:18px}
+  #modalBox{padding:22px 18px;border-radius:18px}
+  .btn{padding:11px 16px;font-size:14px}
+  .nav{grid-template-columns:repeat(8,1fr)}
+}
 </style>
 </head>
 <body>
@@ -108,17 +372,29 @@ async function getAll(col){ const s = await getDocs(collection(db, col)); return
 async function refresh(){ const s = await getDoc(doc(db, "users", me.uid)); profile = s.data() || {}; }
 async function getExam(id){ const s = await getDoc(doc(db, "exams", id)); if(!s.exists()) throw new Error("পরীক্ষা পাওয়া যায়নি"); return { id, ...s.data() }; }
 
-const bar = (t, to="home", c={}) => `<div class="row" style="margin-bottom:12px"><button class="btn ghost" data-act="nav" data-route="${to}" data-ctx="${esc(JSON.stringify(c))}">← ফিরে</button><b style="font-size:17px">${esc(t)}</b></div>`;
-const item = (label, r, c={}, right="›") => `<div class="item" data-act="nav" data-route="${r}" data-ctx="${esc(JSON.stringify(c))}"><span>${esc(label)}</span><span class="muted">${right}</span></div>`;
-const list = items => `<div class="card" style="padding:0">${items.join("") || '<p class="muted" style="padding:14px">কিছু নেই</p>'}</div>`;
+const bar = (t, to="home", c={}) => `<div class="row" style="margin-bottom:16px"><button class="btn ghost" data-act="nav" data-route="${to}" data-ctx="${esc(JSON.stringify(c))}">← ফিরে</button><b style="font-size:18px;font-weight:800">${esc(t)}</b></div>`;
+const item = (label, r, c={}, right="›") => `<div class="item" data-act="nav" data-route="${r}" data-ctx="${esc(JSON.stringify(c))}"><span>${esc(label)}</span><span class="muted" style="font-size:18px">${right}</span></div>`;
+const list = items => `<div class="card" style="padding:0">${items.join("") || '<p class="muted" style="padding:18px">কিছু নেই</p>'}</div>`;
 const tile = (r, t) => `<div class="tile" data-act="nav" data-route="${r}">${t}</div>`;
-const locked = () => `<div class="card" style="text-align:center"><p>এই অংশটি পেইড। আনলক করতে Buy করুন।</p><button class="btn" data-act="buy">Buy</button></div>`;
-const denied = () => `<div class="card">অনুমতি নেই</div>`;
+const locked = () => `<div class="card" style="text-align:center;padding:32px 20px"><div style="font-size:40px;margin-bottom:12px">🔒</div><p style="margin:0 0 16px;font-weight:600">এই অংশটি পেইড। আনলক করতে Buy করুন।</p><button class="btn" data-act="buy">এখনই আনলক করুন</button></div>`;
+const denied = () => `<div class="card" style="text-align:center;padding:32px 20px"><div style="font-size:40px;margin-bottom:12px">⛔</div><p style="margin:0;font-weight:600">অনুমতি নেই</p></div>`;
 
 // ---------- Login screen ----------
 function renderLogin(){
   $("#who").textContent = "";
-  $("#app").innerHTML = `<div class="card" style="text-align:center;margin-top:60px"><h2>স্বাগতম</h2><p class="muted">Google দিয়ে সাইন ইন করুন</p><button class="btn" data-act="login">Google দিয়ে লগিন</button></div>`;
+  $("#app").innerHTML = `
+    <div style="display:flex;align-items:center;justify-content:center;min-height:70vh">
+      <div class="card" style="text-align:center;padding:40px 28px;max-width:420px;width:100%;position:relative;overflow:hidden">
+        <div style="position:absolute;top:-60px;right:-60px;width:160px;height:160px;background:var(--grad);filter:blur(80px);opacity:.15;border-radius:50%"></div>
+        <div style="position:absolute;bottom:-60px;left:-60px;width:160px;height:160px;background:var(--grad);filter:blur(80px);opacity:.1;border-radius:50%"></div>
+        <div style="position:relative;z-index:1">
+          <div style="width:64px;height:64px;margin:0 auto 18px;border-radius:20px;background:var(--grad);display:flex;align-items:center;justify-content:center;font-size:28px;box-shadow:0 12px 32px rgba(106,158,255,.35)">🎓</div>
+          <h2 style="margin:0 0 6px;font-size:24px;font-weight:800;letter-spacing:-.5px">স্বাগতম</h2>
+          <p class="muted" style="margin:0 0 24px">Google দিয়ে সাইন ইন করুন এবং শেখা শুরু করুন</p>
+          <button class="btn" data-act="login" style="width:100%;padding:14px;font-size:15px">Google দিয়ে লগিন করুন</button>
+        </div>
+      </div>
+    </div>`;
 }
 
 // ---------- Auth ----------
@@ -157,12 +433,23 @@ const VIEWS = {
     const acc = hasAccess();
     const left = profile?.accessUntil ? Math.max(0, Math.ceil((profile.accessUntil.toMillis() - Date.now())/DAY)) : 0;
     return `
-    <div class="card">স্বাগতম, <b>${esc(me.displayName || me.email || "")}</b>
-      <div class="muted">${isAdmin() ? "Admin" : acc ? `অ্যাক্সেস আছে: আর ${left} দিন` : "প্রশ্নব্যাংক ও পরীক্ষা আনলক করতে Buy করুন"}</div></div>
-    <div class="grid">${tile("prq","প্রশ্নব্যাংক")}${tile("adm","Admission")}${tile("exm","Exam")}${tile("ai","AI")}</div>
-    <div class="row" style="margin-top:14px">
-      ${!acc ? `<button class="btn" data-act="buy">Buy</button>` : ""}
-      ${isAdmin() ? `<button class="btn ghost" data-act="nav" data-route="admin">Admin প্যানেল</button>` : ""}
+    <div class="card" style="position:relative;overflow:hidden">
+      <div style="position:absolute;top:-40px;right:-40px;width:120px;height:120px;background:var(--grad);filter:blur(60px);opacity:.12;border-radius:50%"></div>
+      <div style="position:relative;z-index:1">
+        <div class="row" style="justify-content:space-between;margin-bottom:6px">
+          <div>
+            <div style="font-size:13px;color:var(--mut);font-weight:600;margin-bottom:2px">স্বাগতম</div>
+            <b style="font-size:19px;font-weight:800">${esc(me.displayName || me.email || "")}</b>
+          </div>
+          <div style="width:44px;height:44px;border-radius:14px;background:var(--grad);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;color:#fff;box-shadow:0 6px 18px rgba(106,158,255,.3)">${esc((me.displayName || me.email || "U")[0].toUpperCase())}</div>
+        </div>
+        <div class="muted" style="margin-top:8px">${isAdmin() ? "👑 Admin" : acc ? `✅ অ্যাক্সেস আছে: আর ${left} দিন` : "🔒 প্রশ্নব্যাংক ও পরীক্ষা আনলক করতে Buy করুন"}</div>
+      </div>
+    </div>
+    <div class="grid">${tile("prq","📚 প্রশ্নব্যাংক")}${tile("adm","🏛️ Admission")}${tile("exm","📝 Exam")}${tile("ai","🤖 AI")}</div>
+    <div class="row" style="margin-top:16px">
+      ${!acc ? `<button class="btn" data-act="buy" style="flex:1">✨ Buy — আনলক করুন</button>` : ""}
+      ${isAdmin() ? `<button class="btn ghost" data-act="nav" data-route="admin">⚙️ Admin প্যানেল</button>` : ""}
       <button class="btn ghost" data-act="logout">লগ আউট</button>
     </div>`;
   },
@@ -216,39 +503,48 @@ const VIEWS = {
     if(!hasAccess()) return bar("পরীক্ষা", "home") + locked();
     const e = await getExam(c.id);
     return bar(e.title, c.back || "home", c.bc || {}) + `
-    <div class="card"><h3>নিয়মাবলি</h3>
-      <ul style="line-height:1.8">
-        <li>সময়: ${e.minutes} মিনিট</li>
-        <li>প্রশ্ন সংখ্যা: ${e.questions.length}টি MCQ</li>
-        <li>প্রতিটি প্রশ্নের মান ১</li>
-        <li>প্রতি ভুল উত্তরে ${e.neg ?? 0.25} মার্ক কাটা যাবে</li>
-        <li>সঠিক উত্তরে টিক দিন</li>
-        <li>সময় শেষ হলে পরীক্ষা নিজে থেকে জমা হবে</li>
-      </ul>
-      <label class="row"><input type="checkbox" data-act="agree" style="width:auto"> আমি নিয়মাবলি মেনে নিচ্ছি</label>
-      <button class="btn" id="startBtn" disabled data-act="start" data-id="${e.id}" style="margin-top:12px">পরীক্ষা শুরু করুন</button>
+    <div class="card">
+      <div style="text-align:center;margin-bottom:16px">
+        <div style="font-size:36px;margin-bottom:8px">📋</div>
+        <h3 style="margin:0;font-size:19px;font-weight:800">নিয়মাবলি</h3>
+      </div>
+      <div style="background:rgba(106,158,255,.06);border:1px solid rgba(106,158,255,.15);border-radius:14px;padding:16px;margin-bottom:16px">
+        <ul style="line-height:2;margin:0;padding-left:20px;font-size:14.5px">
+          <li>সময়: <b>${e.minutes} মিনিট</b></li>
+          <li>প্রশ্ন সংখ্যা: <b>${e.questions.length}টি MCQ</b></li>
+          <li>প্রতিটি প্রশ্নের মান <b>১</b></li>
+          <li>প্রতি ভুল উত্তরে <b>${e.neg ?? 0.25}</b> মার্ক কাটা যাবে</li>
+          <li>সঠিক উত্তরে টিক দিন</li>
+          <li>সময় শেষ হলে পরীক্ষা নিজে থেকে জমা হবে</li>
+        </ul>
+      </div>
+      <label class="row" style="cursor:pointer;padding:12px;background:rgba(255,255,255,.02);border-radius:12px;border:1px solid var(--line);margin-bottom:14px">
+        <input type="checkbox" data-act="agree">
+        <span style="font-weight:600">আমি নিয়মাবলি মেনে নিচ্ছি</span>
+      </label>
+      <button class="btn" id="startBtn" disabled data-act="start" data-id="${e.id}" style="width:100%;padding:14px">🚀 পরীক্ষা শুরু করুন</button>
     </div>`;
   },
 
   async ai(){
-    return bar("AI সহায়ক") + `<div class="card">AI চ্যাট শীঘ্রই যুক্ত হবে। এটি চালাতে একটি সার্ভার-সাইড API কী লাগবে, তাই পরে আলাদাভাবে যোগ করা হবে।</div>`;
+    return bar("AI সহায়ক") + `<div class="card" style="text-align:center;padding:32px 20px"><div style="font-size:40px;margin-bottom:12px">🤖</div><p class="muted" style="margin:0">AI চ্যাট শীঘ্রই যুক্ত হবে। এটি চালাতে একটি সার্ভার-সাইড API কী লাগবে, তাই পরে আলাদাভাবে যোগ করা হবে।</p></div>`;
   },
 
   async admin(){
     if(!isAdmin()) return denied();
-    return bar("Admin") + `<div class="grid">${tile("admPay","পেমেন্ট")}${tile("admUsers","ইউজার")}${tile("admPapers","প্রশ্নপত্র")}${tile("admExams","পরীক্ষা")}${tile("admSettings","সেটিংস")}</div>`;
+    return bar("Admin") + `<div class="grid">${tile("admPay","💳 পেমেন্ট")}${tile("admUsers","👥 ইউজার")}${tile("admPapers","📄 প্রশ্নপত্র")}${tile("admExams","📝 পরীক্ষা")}${tile("admSettings","⚙️ সেটিংস")}</div>`;
   },
   async admPay(){
     if(!isAdmin()) return denied();
     const ps = (await getAll("payments")).sort((a, b) => (b.createdAt?.toMillis?.() ?? 0) - (a.createdAt?.toMillis?.() ?? 0));
     return bar("পেমেন্ট", "admin") + (ps.map(p => `
       <div class="card">
-        <b>${esc(p.name)}</b> <span class="muted">${esc(p.email)}</span>
-        <div>${esc(p.method)} • TxID: <b>${esc(p.txId)}</b> • ৳${esc(p.amount)}</div>
-        <div class="row" style="margin-top:8px"><span class="badge ${esc(p.status)}">${esc(p.status)}</span>
-          ${p.status === "pending" ? `<button class="btn" data-act="approve" data-id="${p.id}" data-uid="${p.uid}">Approve</button><button class="btn danger" data-act="reject" data-id="${p.id}">Reject</button>` : ""}
+        <b style="font-size:15px">${esc(p.name)}</b> <span class="muted">${esc(p.email)}</span>
+        <div style="margin-top:6px;font-size:14px">${esc(p.method)} • TxID: <b style="color:var(--acc)">${esc(p.txId)}</b> • ৳${esc(p.amount)}</div>
+        <div class="row" style="margin-top:12px"><span class="badge ${esc(p.status)}">${esc(p.status)}</span>
+          ${p.status === "pending" ? `<button class="btn" data-act="approve" data-id="${p.id}" data-uid="${p.uid}" style="padding:8px 14px;font-size:13px">Approve</button><button class="btn danger" data-act="reject" data-id="${p.id}" style="padding:8px 14px;font-size:13px">Reject</button>` : ""}
         </div>
-      </div>`).join("") || `<div class="card">কোনো পেমেন্ট নেই</div>`);
+      </div>`).join("") || `<div class="card" style="text-align:center;padding:28px"><p class="muted" style="margin:0">কোনো পেমেন্ট নেই</p></div>`);
   },
   async admUsers(){
     if(!isAdmin()) return denied();
@@ -257,30 +553,30 @@ const VIEWS = {
       const active = u.accessUntil?.toMillis?.() > Date.now();
       const left = active ? Math.ceil((u.accessUntil.toMillis() - Date.now()) / DAY) : 0;
       const isAd = u.email === ADMIN_EMAIL;
-      const btn = isAd ? `<span class="muted">Admin</span>`
-        : active ? `<button class="btn danger" data-act="lock" data-uid="${u.id}">লক করুন</button>`
-        : `<button class="btn" data-act="unlock" data-uid="${u.id}">আনলক (৩০ দিন)</button>`;
-      const status = isAd ? "" : `<span class="badge ${active ? "approved" : "rejected"}">${active ? `আনলক • বাকি ${left} দিন` : "লক"}</span>`;
-      return `<div class="item"><span>${esc(u.name || "")}<br><span class="muted">${esc(u.email || "")}</span><br>${status}</span>${btn}</div>`;
+      const btn = isAd ? `<span class="muted" style="font-size:12px">Admin</span>`
+        : active ? `<button class="btn danger" data-act="lock" data-uid="${u.id}" style="padding:8px 14px;font-size:13px">লক করুন</button>`
+        : `<button class="btn" data-act="unlock" data-uid="${u.id}" style="padding:8px 14px;font-size:13px">আনলক (৩০ দিন)</button>`;
+      const status = isAd ? "" : `<span class="badge ${active ? "approved" : "rejected"}" style="margin-top:4px">${active ? `আনলক • বাকি ${left} দিন` : "লক"}</span>`;
+      return `<div class="item"><span style="font-size:14px">${esc(u.name || "")}<br><span class="muted" style="font-size:12.5px">${esc(u.email || "")}</span><br>${status}</span>${btn}</div>`;
     }));
   },
   async admPapers(){
     if(!isAdmin()) return denied();
     const ps = await getAll("papers");
     return bar("প্রশ্নপত্র", "admin") + `
-    <div class="card"><h3>নতুন পেপার</h3>
+    <div class="card"><h3 style="margin:0 0 12px;font-size:17px;font-weight:800">নতুন পেপার</h3>
       <select id="pc">${Object.entries(CATS).map(([k,v]) => `<option value="${k}">${v}</option>`).join("")}</select>
       <input id="pi" placeholder="প্রতিষ্ঠান (যেমন RUET)">
       <input id="py" placeholder="সাল (যেমন 25-26)">
       <input id="pu" placeholder="PDF লিংক (GitHub Raw)">
-      <button class="btn" data-act="addPaper">যোগ করুন</button>
-    </div>` + list(ps.map(p => `<div class="item"><span>${esc(CATS[p.category])} · ${esc(p.institution)} · ${esc(p.year)}</span><button class="btn danger" data-act="del" data-col="papers" data-id="${p.id}">মুছুন</button></div>`));
+      <button class="btn" data-act="addPaper" style="width:100%">যোগ করুন</button>
+    </div>` + list(ps.map(p => `<div class="item"><span style="font-size:14px">${esc(CATS[p.category])} · ${esc(p.institution)} · ${esc(p.year)}</span><button class="btn danger" data-act="del" data-col="papers" data-id="${p.id}" style="padding:6px 12px;font-size:12px">মুছুন</button></div>`));
   },
   async admExams(){
     if(!isAdmin()) return denied();
     const ex = await getAll("exams");
     return bar("পরীক্ষা", "admin") + `
-    <div class="card"><h3>নতুন পরীক্ষা</h3>
+    <div class="card"><h3 style="margin:0 0 12px;font-size:17px;font-weight:800">নতুন পরীক্ষা</h3>
       <select id="et"><option value="exam">Exam (বিষয়/অধ্যায়)</option><option value="admission">Admission</option></select>
       <input id="es" placeholder="বিষয় (Exam হলে, যেমন Physics)">
       <input id="ei" placeholder="বিশ্ববিদ্যালয় (Admission হলে, যেমন RU)">
@@ -288,17 +584,17 @@ const VIEWS = {
       <input id="em" type="number" placeholder="সময় (মিনিট), যেমন 60">
       <input id="en" type="number" step="0.05" placeholder="নেগেটিভ মার্ক, যেমন 0.25">
       <textarea id="eq" rows="6" placeholder='প্রশ্ন JSON: [{"q":"প্রশ্ন","o":["ক","খ","গ","ঘ"],"a":0}]  (a = সঠিক অপশনের নম্বর, ০-৩)'></textarea>
-      <button class="btn" data-act="addExam">যোগ করুন</button>
-    </div>` + list(ex.map(e => `<div class="item"><span>${esc(e.title)} <span class="muted">(${esc(e.type || "exam")}, ${e.questions?.length || 0}টি)</span></span><button class="btn danger" data-act="del" data-col="exams" data-id="${e.id}">মুছুন</button></div>`));
+      <button class="btn" data-act="addExam" style="width:100%">যোগ করুন</button>
+    </div>` + list(ex.map(e => `<div class="item"><span style="font-size:14px">${esc(e.title)} <span class="muted" style="font-size:12px">(${esc(e.type || "exam")}, ${e.questions?.length || 0}টি)</span></span><button class="btn danger" data-act="del" data-col="exams" data-id="${e.id}" style="padding:6px 12px;font-size:12px">মুছুন</button></div>`));
   },
   async admSettings(){
     if(!isAdmin()) return denied();
     const s = (await getDoc(doc(db, "settings", "payment"))).data() || {};
     return bar("সেটিংস", "admin") + `
-    <div class="card"><h3>পেমেন্ট</h3>
+    <div class="card"><h3 style="margin:0 0 12px;font-size:17px;font-weight:800">পেমেন্ট</h3>
       <input id="sp" type="number" value="${esc(s.price ?? 100)}" placeholder="মূল্য (টাকা)">
       <input id="sn" value="${esc(s.number ?? "")}" placeholder="bKash/Nagad নম্বর">
-      <button class="btn" data-act="saveSettings">সংরক্ষণ করুন</button>
+      <button class="btn" data-act="saveSettings" style="width:100%">সংরক্ষণ করুন</button>
     </div>`;
   }
 };
@@ -310,10 +606,12 @@ async function openBuy(){
   $("#modalBox").innerHTML = `
     <h3>Buy — ৳${esc(payInfo.price)}</h3>
     <p class="muted">নিচের নম্বরে ৳${esc(payInfo.price)} Send Money করুন:</p>
-    <div class="card" style="text-align:center"><b style="font-size:20px;user-select:text">${esc(payInfo.number)}</b></div>
+    <div class="card" style="text-align:center;padding:16px;background:rgba(106,158,255,.06);border-color:rgba(106,158,255,.2)">
+      <b style="font-size:22px;user-select:text;letter-spacing:1px;color:var(--acc)">${esc(payInfo.number)}</b>
+    </div>
     <select id="mth"><option>bKash</option><option>Nagad</option></select>
-    <input id="tx" placeholder="Transaction ID">
-    <div class="row" style="margin-top:8px"><button class="btn" data-act="sendTx">পাঠান</button><button class="btn ghost" data-act="closeModal">বাতিল</button></div>`;
+    <input id="tx" placeholder="Transaction ID (কমপক্ষে ৬ অক্ষর)">
+    <div class="row" style="margin-top:12px"><button class="btn" data-act="sendTx" style="flex:1">পাঠান</button><button class="btn ghost" data-act="closeModal">বাতিল</button></div>`;
   $("#modal").style.display = "flex";
 }
 async function sendTx(){
@@ -339,15 +637,18 @@ async function startTest(id){
 function draw(){
   const n = T.e.questions.length, q = T.e.questions[T.idx], cur = T.ans[T.idx];
   $("#app").innerHTML = `
-  <div class="row" style="justify-content:space-between"><b>${esc(T.e.title)}</b><span class="timer" id="tm">${fmt(T.end - Date.now())}</span></div>
+  <div class="row" style="justify-content:space-between;margin-bottom:14px">
+    <b style="font-size:17px;font-weight:800">${esc(T.e.title)}</b>
+    <span class="timer" id="tm">${fmt(T.end - Date.now())}</span>
+  </div>
   <div class="card">
-    <div class="muted">প্রশ্ন ${T.idx+1} / ${n}</div>
+    <div class="muted" style="font-size:12.5px;margin-bottom:6px">প্রশ্ন ${T.idx+1} / ${n}</div>
     <div class="q">${esc(q.q)}</div>
     ${q.o.map((o, i) => `<div class="opt ${cur === i ? "sel" : ""}" data-act="pick" data-id="${i}">${BN[i]}. ${esc(o)}</div>`).join("")}
-    <div class="row" style="justify-content:space-between;margin-top:10px">
-      <button class="btn ghost" data-act="prev">আগের</button>
-      <button class="btn ghost" data-act="next">পরের</button>
-      <button class="btn danger" data-act="submit">জমা দিন</button>
+    <div class="row" style="justify-content:space-between;margin-top:14px">
+      <button class="btn ghost" data-act="prev" style="padding:9px 14px;font-size:13px">← আগের</button>
+      <button class="btn ghost" data-act="next" style="padding:9px 14px;font-size:13px">পরের →</button>
+      <button class="btn danger" data-act="submit" style="padding:9px 14px;font-size:13px">জমা দিন</button>
     </div>
   </div>
   <div class="card"><div class="nav">${T.ans.map((a, i) => `<span class="${i === T.idx ? "cur" : a >= 0 ? "done" : ""}" data-act="jump" data-id="${i}">${i+1}</span>`).join("")}</div></div>`;
@@ -364,21 +665,25 @@ function submit(){
   const rows = T.e.questions.map((q, i) => {
     const a = T.ans[i];
     if(a < 0) skip++; else if(a === q.a) right++; else wrong++;
-    return `<div class="card"><div>${i+1}. ${esc(q.q)}</div>${q.o.map((o, j) => `<div class="opt ${j === q.a ? "right" : a === j ? "wrong" : ""}">${BN[j]}. ${esc(o)}</div>`).join("")}</div>`;
+    return `<div class="card"><div style="font-weight:600;margin-bottom:8px">${i+1}. ${esc(q.q)}</div>${q.o.map((o, j) => `<div class="opt ${j === q.a ? "right" : a === j ? "wrong" : ""}">${BN[j]}. ${esc(o)}</div>`).join("")}</div>`;
   }).join("");
   const marks = right - wrong * neg;
   route = "result";
   $("#app").innerHTML = `
-    <div class="card" style="text-align:center"><h2>ফলাফল</h2>
-      <p>মোট মার্ক: <b>${marks.toFixed(2)}</b> / ${T.e.questions.length}</p>
-      <p class="muted">সঠিক: ${right} | ভুল: ${wrong} | উত্তর দেননি: ${skip}</p>
-      <button class="btn" data-act="nav" data-route="home">হোমে যান</button>
+    <div class="card" style="text-align:center;padding:28px 20px;position:relative;overflow:hidden">
+      <div style="position:absolute;top:-30px;left:50%;transform:translateX(-50%);width:200px;height:100px;background:var(--grad);filter:blur(70px);opacity:.12;border-radius:50%"></div>
+      <div style="position:relative;z-index:1">
+        <div style="font-size:36px;margin-bottom:8px">🏆</div>
+        <h2 style="margin:0 0 6px;font-size:22px;font-weight:800">ফলাফল</h2>
+        <p style="margin:0;font-size:15px">মোট মার্ক: <b style="font-size:22px;color:var(--acc)">${marks.toFixed(2)}</b> / ${T.e.questions.length}</p>
+        <p class="muted" style="margin:6px 0 16px">সঠিক: ${right} | ভুল: ${wrong} | উত্তর দেননি: ${skip}</p>
+        <button class="btn" data-act="nav" data-route="home">হোমে যান</button>
+      </div>
     </div>` + rows;
 }
 
 // ---------- Actions ----------
 const A = {
-  // Popup first (works reliably on mobile Chrome); redirect only if the popup is blocked
   async login(){
     try {
       await signInWithPopup(auth, provider);
@@ -415,7 +720,6 @@ const A = {
     await updateDoc(doc(db, "payments", el.dataset.id), { status: "rejected" });
     go("admPay");
   },
-  // Admin unlocks a user: 30 days countdown starts now (or extends an active one)
   async unlock(el){
     const ref = doc(db, "users", el.dataset.uid);
     const u = (await getDoc(ref)).data() || {};
@@ -423,7 +727,6 @@ const A = {
     await updateDoc(ref, { accessUntil: Timestamp.fromMillis(base + 30*DAY) });
     go("admUsers");
   },
-  // Admin locks a user immediately
   async lock(el){
     if(!confirm("এই ইউজারকে লক করবেন?")) return;
     await updateDoc(doc(db, "users", el.dataset.uid), { accessUntil: Timestamp.fromMillis(Date.now() - 1000) });
@@ -471,7 +774,6 @@ document.addEventListener("change", e => {
 });
 document.addEventListener("contextmenu", e => e.preventDefault());
 
-// Catch errors returned after a redirect login (used only when the popup was blocked)
 getRedirectResult(auth).catch(showErr);
 </script>
 </body>
