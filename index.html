@@ -252,11 +252,16 @@ const VIEWS = {
   },
   async admUsers(){
     if(!isAdmin()) return denied();
-    const us = await getAll("users");
+    const us = (await getAll("users")).sort((a, b) => (a.email || "").localeCompare(b.email || ""));
     return bar("ইউজার", "admin") + list(us.map(u => {
-      const left = u.accessUntil ? Math.max(0, Math.ceil((u.accessUntil.toMillis() - Date.now())/DAY)) : 0;
-      return `<div class="item"><span>${esc(u.name)}<br><span class="muted">${esc(u.email)} • বাকি ${left} দিন</span></span>
-        ${left > 0 ? `<button class="btn danger" data-act="revoke" data-uid="${u.id}">বন্ধ করুন</button>` : ""}</div>`;
+      const active = u.accessUntil?.toMillis?.() > Date.now();
+      const left = active ? Math.ceil((u.accessUntil.toMillis() - Date.now()) / DAY) : 0;
+      const isAd = u.email === ADMIN_EMAIL;
+      const btn = isAd ? `<span class="muted">Admin</span>`
+        : active ? `<button class="btn danger" data-act="lock" data-uid="${u.id}">লক করুন</button>`
+        : `<button class="btn" data-act="unlock" data-uid="${u.id}">আনলক (৩০ দিন)</button>`;
+      const status = isAd ? "" : `<span class="badge ${active ? "approved" : "rejected"}">${active ? `আনলক • বাকি ${left} দিন` : "লক"}</span>`;
+      return `<div class="item"><span>${esc(u.name || "")}<br><span class="muted">${esc(u.email || "")}</span><br>${status}</span>${btn}</div>`;
     }));
   },
   async admPapers(){
@@ -410,8 +415,17 @@ const A = {
     await updateDoc(doc(db, "payments", el.dataset.id), { status: "rejected" });
     go("admPay");
   },
-  async revoke(el){
-    if(!confirm("এই ইউজারের অ্যাক্সেস বন্ধ করবেন?")) return;
+  // Admin unlocks a user: 30 days countdown starts now (or extends an active one)
+  async unlock(el){
+    const ref = doc(db, "users", el.dataset.uid);
+    const u = (await getDoc(ref)).data() || {};
+    const base = Math.max(Date.now(), u.accessUntil?.toMillis?.() || 0);
+    await updateDoc(ref, { accessUntil: Timestamp.fromMillis(base + 30*DAY) });
+    go("admUsers");
+  },
+  // Admin locks a user immediately
+  async lock(el){
+    if(!confirm("এই ইউজারকে লক করবেন?")) return;
     await updateDoc(doc(db, "users", el.dataset.uid), { accessUntil: Timestamp.fromMillis(Date.now() - 1000) });
     go("admUsers");
   },
