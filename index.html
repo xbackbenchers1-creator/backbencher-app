@@ -6,27 +6,29 @@
 <title>Backbencher — Premium Learning</title>
 <style>
 :root{
-  --bg:#0a0c12;--bg2:#101320;--card:#161a28;--card2:#1c2134;
-  --fg:#f0f2f8;--mut:#8b93a7;--acc:#6a9eff;--acc2:#4f7cff;
-  --ok:#3ecf8e;--bad:#ff5e6c;--warn:#ffcc66;--line:#242a3d;
-  --r:18px;--r2:14px;
-  --grad:linear-gradient(135deg,#6a9eff 0%,#a06aff 100%);
-  --grad2:linear-gradient(135deg,#6a9eff 0%,#4f7cff 100%);
-  --grad-bad:linear-gradient(135deg,#ff5e6c 0%,#ff8a5e 100%);
-  --grad-ok:linear-gradient(135deg,#3ecf8e 0%,#2fb37a 100%);
-  --glass:rgba(22,26,40,.72);
-  --shadow:0 8px 28px rgba(0,0,0,.28);
+  --bg:#080a10;--bg2:#0e1119;--card:#131722;--card2:#1a1f2e;
+  --fg:#f2f4fa;--mut:#8e96ac;--acc:#7c9eff;--acc2:#5b7cff;
+  --ok:#4ade80;--bad:#ff6b7a;--warn:#fbbf24;--line:#1f2536;
+  --r:20px;--r2:14px;
+  --grad:linear-gradient(135deg,#7c9eff 0%,#c084fc 100%);
+  --grad2:linear-gradient(135deg,#5b7cff 0%,#7c9eff 100%);
+  --grad-bad:linear-gradient(135deg,#ff6b7a 0%,#ff9a6b 100%);
+  --grad-ok:linear-gradient(135deg,#4ade80 0%,#22c55e 100%);
+  --glass:rgba(19,23,34,.78);
+  --shadow:0 12px 40px rgba(0,0,0,.35);
+  --shadow-lg:0 24px 64px rgba(0,0,0,.5);
 }
 [data-theme="light"]{
-  --bg:#f4f6fb;--bg2:#e9ecf5;--card:#ffffff;--card2:#f8f9fd;
-  --fg:#141824;--mut:#5c657a;--acc:#3b6ef5;--acc2:#2b5ce0;
-  --ok:#149c6a;--bad:#e5454f;--warn:#c98a00;--line:#dfe4ef;
-  --grad:linear-gradient(135deg,#3b6ef5 0%,#7a5af5 100%);
-  --grad2:linear-gradient(135deg,#3b6ef5 0%,#2b5ce0 100%);
+  --bg:#f6f7fb;--bg2:#eceff7;--card:#ffffff;--card2:#f9fafd;
+  --fg:#111624;--mut:#5a6379;--acc:#4b6ef5;--acc2:#3b5de0;
+  --ok:#149c6a;--bad:#e5454f;--warn:#c98a00;--line:#e0e5f0;
+  --grad:linear-gradient(135deg,#4b6ef5 0%,#8b6ef5 100%);
+  --grad2:linear-gradient(135deg,#4b6ef5 0%,#3b5de0 100%);
   --grad-bad:linear-gradient(135deg,#e5454f 0%,#f07a4a 100%);
   --grad-ok:linear-gradient(135deg,#149c6a 0%,#0e7d54 100%);
-  --glass:rgba(255,255,255,.78);
-  --shadow:0 8px 28px rgba(20,24,36,.08);
+  --glass:rgba(255,255,255,.82);
+  --shadow:0 12px 40px rgba(20,24,36,.1);
+  --shadow-lg:0 24px 64px rgba(20,24,36,.16);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{scroll-behavior:smooth}
@@ -36,178 +38,283 @@ body{
   -webkit-user-select:none;user-select:none;
   min-height:100vh;position:relative;
   transition:background .35s,color .35s;
+  background-image:
+    radial-gradient(ellipse 60% 40% at 80% -10%,rgba(124,158,255,.08),transparent),
+    radial-gradient(ellipse 50% 40% at 20% 110%,rgba(192,132,252,.06),transparent);
 }
 input,select,textarea{user-select:text;-webkit-user-select:text}
 
-/* PREMIUM LOGIN (compact) */
-.login-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;position:relative;overflow:hidden}
-.login-bg{position:absolute;inset:0;z-index:0;pointer-events:none}
-.login-bg .orb{position:absolute;border-radius:50%;filter:blur(100px);opacity:.35}
-.login-bg .orb.o1{width:360px;height:360px;background:#6a9eff;top:-140px;left:-120px;opacity:.18}
-.login-bg .orb.o2{width:320px;height:320px;background:#a06aff;bottom:-120px;right:-100px;opacity:.14}
-.login-card{
-  position:relative;z-index:2;width:100%;max-width:360px;
-  background:linear-gradient(160deg,var(--card),var(--card2));
-  border:1px solid var(--line);border-radius:24px;
-  padding:36px 28px 28px;
-  box-shadow:0 24px 64px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.05);
-  text-align:center;animation:loginIn .55s cubic-bezier(.22,1,.36,1);
+/* ============ ULTRA-PREMIUM LOGIN ============ */
+.login-wrap{
+  min-height:100vh;display:flex;align-items:center;justify-content:center;
+  padding:20px;position:relative;overflow:hidden;
 }
-[data-theme="light"] .login-card{box-shadow:0 24px 64px rgba(20,24,36,.12),inset 0 1px 0 rgba(255,255,255,.9)}
-@keyframes loginIn{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+.login-bg{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.login-bg .orb{position:absolute;border-radius:50%;filter:blur(110px)}
+.login-bg .orb.o1{width:420px;height:420px;background:#7c9eff;top:-160px;left:-140px;opacity:.22;animation:drift1 18s ease-in-out infinite}
+.login-bg .orb.o2{width:380px;height:380px;background:#c084fc;bottom:-140px;right:-120px;opacity:.18;animation:drift2 20s ease-in-out infinite}
+.login-bg .orb.o3{width:260px;height:260px;background:#4ade80;top:35%;right:18%;opacity:.08;animation:drift3 22s ease-in-out infinite}
+@keyframes drift1{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(50px,40px) scale(1.1)}}
+@keyframes drift2{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-40px,-30px) scale(1.08)}}
+@keyframes drift3{0%,100%{transform:translate(0,0)}50%{transform:translate(30px,-40px)}}
+.login-bg::before{
+  content:'';position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(124,158,255,.035) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(124,158,255,.035) 1px,transparent 1px);
+  background-size:56px 56px;
+  mask-image:radial-gradient(ellipse 75% 65% at 50% 50%,#000 30%,transparent 100%);
+  -webkit-mask-image:radial-gradient(ellipse 75% 65% at 50% 50%,#000 30%,transparent 100%);
+}
+.login-card{
+  position:relative;z-index:2;width:100%;max-width:380px;
+  background:linear-gradient(160deg,rgba(19,23,34,.92),rgba(26,31,46,.88));
+  backdrop-filter:blur(28px) saturate(1.3);
+  -webkit-backdrop-filter:blur(28px) saturate(1.3);
+  border:1px solid rgba(124,158,255,.18);
+  border-radius:30px;
+  padding:40px 32px 32px;
+  box-shadow:0 40px 100px rgba(0,0,0,.6),0 0 80px rgba(124,158,255,.12),inset 0 1px 0 rgba(255,255,255,.08);
+  text-align:center;
+  animation:loginIn .7s cubic-bezier(.22,1,.36,1);
+}
+[data-theme="light"] .login-card{
+  background:linear-gradient(160deg,rgba(255,255,255,.96),rgba(249,250,253,.92));
+  border-color:rgba(75,110,245,.22);
+  box-shadow:0 40px 100px rgba(20,24,36,.16),0 0 80px rgba(75,110,245,.1),inset 0 1px 0 rgba(255,255,255,.9);
+}
+@keyframes loginIn{from{opacity:0;transform:translateY(24px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
 .login-card::before{
-  content:'';position:absolute;inset:0;border-radius:24px;padding:1px;
-  background:linear-gradient(135deg,rgba(106,158,255,.4),transparent 50%,rgba(160,106,255,.3));
+  content:'';position:absolute;inset:-1px;border-radius:30px;padding:1.5px;
+  background:linear-gradient(135deg,rgba(124,158,255,.6),transparent 35%,transparent 65%,rgba(192,132,252,.5));
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
-  -webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;opacity:.6;
+  -webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;opacity:.8;
 }
 .login-logo{
-  width:64px;height:64px;margin:0 auto 16px;border-radius:20px;
-  background:var(--grad);display:flex;align-items:center;justify-content:center;
-  box-shadow:0 12px 32px rgba(106,158,255,.35),inset 0 2px 0 rgba(255,255,255,.22);
+  width:74px;height:74px;margin:0 auto 20px;
+  border-radius:24px;background:var(--grad);
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 16px 44px rgba(124,158,255,.5),inset 0 2px 0 rgba(255,255,255,.28);
+  position:relative;
 }
-.login-logo svg{width:30px;height:30px;stroke:#fff;fill:none;stroke-width:1.9}
+.login-logo::after{content:'';position:absolute;inset:-8px;border-radius:30px;background:var(--grad);filter:blur(24px);opacity:.45;z-index:-1}
+.login-logo svg{width:34px;height:34px;stroke:#fff;fill:none;stroke-width:1.9}
 .login-brand{
-  font-size:22px;font-weight:800;letter-spacing:-.5px;
+  font-size:25px;font-weight:800;letter-spacing:-.7px;
   background:var(--grad);-webkit-background-clip:text;background-clip:text;
-  -webkit-text-fill-color:transparent;color:transparent;margin:0 0 4px;
+  -webkit-text-fill-color:transparent;color:transparent;margin:0 0 6px;
 }
-.login-tag{font-size:12.5px;color:var(--mut);margin:0 0 22px;font-weight:500}
+.login-tag{font-size:13px;color:var(--mut);margin:0 0 8px;font-weight:500;letter-spacing:.2px}
+.login-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:5px 12px;border-radius:99px;
+  background:rgba(124,158,255,.1);border:1px solid rgba(124,158,255,.24);
+  font-size:11px;font-weight:700;color:var(--acc);letter-spacing:.4px;
+  margin-bottom:26px;
+}
+.login-badge::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--ok);box-shadow:0 0 8px var(--ok)}
 .login-btn{
-  width:100%;padding:14px;font-size:14.5px;font-weight:700;
-  border-radius:14px;border:0;cursor:pointer;background:var(--grad2);color:#fff;
-  box-shadow:0 10px 26px rgba(79,124,255,.35);
-  transition:all .25s cubic-bezier(.22,1,.36,1);
-  display:flex;align-items:center;justify-content:center;gap:9px;font-family:inherit;
+  width:100%;padding:15px;font-size:15px;font-weight:800;
+  border-radius:16px;border:0;cursor:pointer;
+  background:var(--grad2);color:#fff;
+  box-shadow:0 14px 36px rgba(91,124,255,.45);
+  transition:all .3s cubic-bezier(.22,1,.36,1);
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  font-family:inherit;position:relative;overflow:hidden;
 }
-.login-btn:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(79,124,255,.5)}
-.login-btn:active{transform:translateY(0) scale(.98)}
-.login-btn svg{width:18px;height:18px;flex-shrink:0}
-.login-foot{margin-top:16px;font-size:11px;color:var(--mut);line-height:1.5}
+.login-btn::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(255,255,255,.28),transparent 55%);
+  opacity:0;transition:opacity .3s;
+}
+.login-btn:hover{transform:translateY(-3px);box-shadow:0 20px 48px rgba(91,124,255,.58)}
+.login-btn:hover::before{opacity:1}
+.login-btn:active{transform:translateY(-1px) scale(.99)}
+.login-btn svg{width:19px;height:19px;flex-shrink:0}
+.login-foot{margin-top:22px;font-size:11px;color:var(--mut);line-height:1.6}
 
 /* Header */
 header{
-  position:sticky;top:0;z-index:30;background:var(--glass);
-  backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3);
+  position:sticky;top:0;z-index:30;
+  background:var(--glass);
+  backdrop-filter:blur(22px) saturate(1.4);
+  -webkit-backdrop-filter:blur(22px) saturate(1.4);
   padding:12px 18px;display:flex;align-items:center;justify-content:space-between;
-  border-bottom:1px solid var(--line);transition:background .35s,border-color .35s;
+  border-bottom:1px solid var(--line);
+  transition:background .35s,border-color .35s;
 }
 header b{
-  font-size:19px;font-weight:800;letter-spacing:-.3px;
+  font-size:19px;font-weight:800;letter-spacing:-.4px;
   background:var(--grad);-webkit-background-clip:text;background-clip:text;
-  -webkit-text-fill-color:transparent;color:transparent;display:flex;align-items:center;gap:8px;
+  -webkit-text-fill-color:transparent;color:transparent;
+  display:flex;align-items:center;gap:9px;
 }
-header b::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--acc);box-shadow:0 0 10px var(--acc);display:inline-block}
+header b::before{
+  content:'';width:9px;height:9px;border-radius:50%;
+  background:var(--grad);box-shadow:0 0 12px var(--acc);
+  display:inline-block;
+}
 .hdr-right{display:flex;align-items:center;gap:10px}
 #who{font-size:12px;font-weight:600;color:var(--mut);letter-spacing:.2px}
-.menu-btn{width:40px;height:40px;border-radius:12px;background:transparent;border:1.5px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer;transition:all .25s;padding:0}
-.menu-btn:hover{border-color:var(--acc);background:rgba(106,158,255,.08)}
+.menu-btn{
+  width:40px;height:40px;border-radius:13px;
+  background:transparent;border:1.5px solid var(--line);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:4px;cursor:pointer;transition:all .25s;padding:0;
+}
+.menu-btn:hover{border-color:var(--acc);background:rgba(124,158,255,.08);transform:scale(1.05)}
 .menu-btn span{display:block;width:16px;height:2px;border-radius:2px;background:var(--fg);transition:all .3s}
 .menu-btn:hover span{background:var(--acc)}
 
 /* Drawer */
-.drawer-overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);z-index:40;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+.drawer-overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);z-index:40;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
 .drawer-overlay.open{opacity:1;visibility:visible}
-.drawer{position:fixed;top:0;right:0;bottom:0;width:300px;max-width:85vw;background:var(--card);border-left:1px solid var(--line);z-index:45;transform:translateX(100%);transition:transform .35s cubic-bezier(.22,1,.36,1);display:flex;flex-direction:column;box-shadow:-12px 0 40px rgba(0,0,0,.35)}
+.drawer{
+  position:fixed;top:0;right:0;bottom:0;width:310px;max-width:85vw;
+  background:linear-gradient(180deg,var(--card),var(--card2));
+  border-left:1px solid var(--line);z-index:45;transform:translateX(100%);
+  transition:transform .4s cubic-bezier(.22,1,.36,1);
+  display:flex;flex-direction:column;box-shadow:-16px 0 48px rgba(0,0,0,.4);
+}
 .drawer.open{transform:translateX(0)}
-.drawer-head{padding:20px 18px 16px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px;background:linear-gradient(160deg,var(--card) 0%,var(--card2) 100%)}
-.drawer-avatar{width:48px;height:48px;border-radius:14px;background:var(--grad);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;color:#fff;flex-shrink:0;overflow:hidden;position:relative;box-shadow:0 6px 18px rgba(106,158,255,.3)}
+.drawer-head{
+  padding:22px 18px 18px;border-bottom:1px solid var(--line);
+  display:flex;align-items:center;gap:12px;
+  background:linear-gradient(160deg,var(--card) 0%,var(--card2) 100%);
+  position:relative;overflow:hidden;
+}
+.drawer-head::before{content:'';position:absolute;top:-30px;right:-30px;width:100px;height:100px;background:var(--grad);filter:blur(50px);opacity:.2;border-radius:50%}
+.drawer-avatar{
+  width:52px;height:52px;border-radius:16px;background:var(--grad);
+  display:flex;align-items:center;justify-content:center;
+  font-weight:800;font-size:19px;color:#fff;flex-shrink:0;
+  overflow:hidden;position:relative;box-shadow:0 8px 22px rgba(124,158,255,.35);
+  z-index:1;
+}
 .drawer-avatar img{width:100%;height:100%;object-fit:cover}
-.drawer-name{font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:160px}
-.drawer-email{font-size:12px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:160px}
-.drawer-body{flex:1;overflow-y:auto;padding:8px 0}
-.drawer-item{display:flex;align-items:center;gap:12px;padding:13px 18px;cursor:pointer;font-size:14.5px;font-weight:500;transition:background .2s,padding-left .25s;border-left:3px solid transparent}
-.drawer-item:hover{background:rgba(106,158,255,.07);padding-left:22px;border-left-color:var(--acc)}
+.drawer-name{font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:170px;position:relative;z-index:1}
+.drawer-email{font-size:12px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:170px;position:relative;z-index:1}
+.drawer-body{flex:1;overflow-y:auto;padding:10px 0}
+.drawer-item{
+  display:flex;align-items:center;gap:13px;padding:14px 18px;
+  cursor:pointer;font-size:14.5px;font-weight:500;
+  transition:all .25s;border-left:3px solid transparent;
+}
+.drawer-item:hover{background:rgba(124,158,255,.08);padding-left:23px;border-left-color:var(--acc)}
 .drawer-item .ico{width:22px;height:22px;flex-shrink:0;display:flex;align-items:center;justify-content:center}
 .drawer-item .ico svg{width:18px;height:18px;stroke:var(--mut);fill:none;stroke-width:1.8;transition:stroke .2s}
 .drawer-item:hover .ico svg{stroke:var(--acc)}
 .drawer-item .lbl{flex:1}
 .drawer-item .val{font-size:12px;color:var(--mut)}
-.drawer-sep{height:1px;background:var(--line);margin:8px 18px}
+.drawer-sep{height:1px;background:var(--line);margin:10px 18px}
 .drawer-item.danger .lbl{color:var(--bad)}
 .drawer-item.danger .ico svg{stroke:var(--bad)}
-.drawer-item.danger:hover{background:rgba(255,94,108,.08);border-left-color:var(--bad)}
+.drawer-item.danger:hover{background:rgba(255,107,122,.08);border-left-color:var(--bad)}
 
 /* Error box */
 #errBox{max-width:760px;margin:14px auto 0;padding:0 20px;color:var(--bad);font-size:13.5px;line-height:1.7;word-break:break-word;position:relative;z-index:1}
 #errBox:empty{display:none}
 
 /* Main */
-main{padding:20px;max-width:760px;margin:auto;position:relative;z-index:1;animation:fadeUp .45s cubic-bezier(.22,1,.36,1)}
-@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+main{padding:20px;max-width:760px;margin:auto;position:relative;z-index:1;animation:fadeUp .5s cubic-bezier(.22,1,.36,1)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
 
 /* Cards */
 .card{
   background:linear-gradient(160deg,var(--card) 0%,var(--card2) 100%);
   border:1px solid var(--line);border-radius:var(--r);
-  padding:18px;margin-bottom:14px;
+  padding:20px;margin-bottom:14px;
   box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.03);
-  transition:border-color .25s,box-shadow .25s;
+  transition:border-color .3s,box-shadow .3s;
+  position:relative;
 }
-.card:hover{border-color:rgba(106,158,255,.22)}
+.card:hover{border-color:rgba(124,158,255,.24);box-shadow:var(--shadow),0 0 24px rgba(124,158,255,.06)}
 
 /* Grid & Tiles */
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .tile{
   background:linear-gradient(160deg,var(--card) 0%,var(--card2) 100%);
   border:1px solid var(--line);border-radius:var(--r);
-  padding:24px 14px;text-align:center;font-weight:700;font-size:14.5px;
+  padding:26px 14px;text-align:center;font-weight:700;font-size:14.5px;
   cursor:pointer;position:relative;overflow:hidden;
-  transition:all .3s cubic-bezier(.22,1,.36,1);color:var(--fg);
-  display:flex;flex-direction:column;align-items:center;gap:10px;
+  transition:all .35s cubic-bezier(.22,1,.36,1);color:var(--fg);
+  display:flex;flex-direction:column;align-items:center;gap:11px;
 }
-.tile .tile-ico{width:44px;height:44px;border-radius:13px;background:rgba(106,158,255,.1);display:flex;align-items:center;justify-content:center;transition:all .3s}
-.tile .tile-ico svg{width:22px;height:22px;stroke:var(--acc);fill:none;stroke-width:1.8}
-.tile::before{content:'';position:absolute;inset:0;background:var(--grad);opacity:0;transition:opacity .3s;border-radius:inherit}
-.tile:hover{transform:translateY(-4px) scale(1.02);border-color:rgba(106,158,255,.45);box-shadow:0 18px 44px rgba(106,158,255,.16)}
-.tile:hover::before{opacity:.08}
-.tile:hover .tile-ico{background:rgba(106,158,255,.2);transform:scale(1.08)}
-.tile:active{transform:translateY(-1px) scale(.99)}
+.tile .tile-ico{
+  width:48px;height:48px;border-radius:15px;
+  background:rgba(124,158,255,.1);
+  display:flex;align-items:center;justify-content:center;transition:all .35s;
+}
+.tile .tile-ico svg{width:24px;height:24px;stroke:var(--acc);fill:none;stroke-width:1.8}
+.tile::before{
+  content:'';position:absolute;inset:0;
+  background:var(--grad);opacity:0;transition:opacity .35s;border-radius:inherit;
+}
+.tile:hover{
+  transform:translateY(-5px) scale(1.02);
+  border-color:rgba(124,158,255,.5);
+  box-shadow:0 22px 52px rgba(124,158,255,.2);
+}
+.tile:hover::before{opacity:.09}
+.tile:hover .tile-ico{background:rgba(124,158,255,.22);transform:scale(1.1) rotate(-3deg)}
+.tile:active{transform:translateY(-2px) scale(.99)}
 
 /* List items */
 .item{
   display:flex;justify-content:space-between;align-items:center;
-  gap:10px;padding:16px 18px;border-bottom:1px solid var(--line);
+  gap:10px;padding:17px 20px;border-bottom:1px solid var(--line);
   cursor:pointer;position:relative;overflow:hidden;
-  transition:background .2s,padding-left .25s;font-weight:500;
+  transition:all .25s;font-weight:500;
 }
 .item:last-child{border-bottom:0}
-.item::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--grad);opacity:0;transition:opacity .25s;border-radius:0 3px 3px 0}
-.item:hover{background:rgba(106,158,255,.06);padding-left:22px}
+.item::before{
+  content:'';position:absolute;left:0;top:0;bottom:0;width:3px;
+  background:var(--grad);opacity:0;transition:opacity .3s;
+  border-radius:0 3px 3px 0;
+}
+.item:hover{background:rgba(124,158,255,.06);padding-left:24px}
 .item:hover::before{opacity:1}
-.item:active{background:rgba(106,158,255,.1)}
+.item:active{background:rgba(124,158,255,.1)}
 
 /* Buttons */
 .btn{
   background:var(--grad2);color:#fff;border:0;
-  border-radius:12px;padding:12px 20px;
+  border-radius:13px;padding:13px 22px;
   font-weight:700;cursor:pointer;font-size:14.5px;
-  letter-spacing:.2px;box-shadow:0 6px 20px rgba(79,124,255,.28);
-  transition:all .25s cubic-bezier(.22,1,.36,1);
+  letter-spacing:.2px;box-shadow:0 8px 24px rgba(91,124,255,.32);
+  transition:all .3s cubic-bezier(.22,1,.36,1);
   position:relative;overflow:hidden;font-family:inherit;
 }
-.btn::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.18),transparent 60%);opacity:0;transition:opacity .25s}
-.btn:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(79,124,255,.42)}
+.btn::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(255,255,255,.22),transparent 60%);
+  opacity:0;transition:opacity .3s;
+}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(91,124,255,.48)}
 .btn:hover::before{opacity:1}
 .btn:active{transform:translateY(0) scale(.98)}
 .btn:disabled{opacity:.4;cursor:not-allowed;transform:none;box-shadow:none}
-.btn.ghost{background:transparent;color:var(--acc);border:1.5px solid rgba(106,158,255,.45);box-shadow:none}
-.btn.ghost:hover{background:rgba(106,158,255,.1);border-color:var(--acc);box-shadow:0 0 20px rgba(106,158,255,.18)}
-.btn.danger{background:var(--grad-bad);color:#fff;box-shadow:0 6px 20px rgba(255,94,108,.28)}
-.btn.danger:hover{box-shadow:0 10px 28px rgba(255,94,108,.42)}
-.btn.sm{padding:8px 14px;font-size:13px;border-radius:10px}
-.btn.ok{background:var(--grad-ok);box-shadow:0 6px 20px rgba(62,207,142,.28)}
+.btn.ghost{background:transparent;color:var(--acc);border:1.5px solid rgba(124,158,255,.5);box-shadow:none}
+.btn.ghost:hover{background:rgba(124,158,255,.1);border-color:var(--acc);box-shadow:0 0 22px rgba(124,158,255,.2)}
+.btn.danger{background:var(--grad-bad);color:#fff;box-shadow:0 8px 24px rgba(255,107,122,.32)}
+.btn.danger:hover{box-shadow:0 12px 32px rgba(255,107,122,.48)}
+.btn.sm{padding:9px 15px;font-size:13px;border-radius:11px}
+.btn.ok{background:var(--grad-ok);box-shadow:0 8px 24px rgba(74,222,128,.32)}
 
 /* Inputs */
 input,select,textarea{
   width:100%;background:var(--bg2);color:var(--fg);
-  border:1.5px solid var(--line);border-radius:12px;
-  padding:12px 14px;font-size:15px;margin:6px 0;
+  border:1.5px solid var(--line);border-radius:13px;
+  padding:13px 15px;font-size:15px;margin:6px 0;
   font-family:inherit;transition:border-color .25s,box-shadow .25s,background .35s;outline:none;
 }
-input:focus,select:focus,textarea:focus{border-color:var(--acc);box-shadow:0 0 0 3px rgba(106,158,255,.12)}
+input:focus,select:focus,textarea:focus{border-color:var(--acc);box-shadow:0 0 0 3px rgba(124,158,255,.14)}
 input::placeholder,textarea::placeholder{color:var(--mut);opacity:.7}
-select{cursor:pointer;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%238b93a7' d='M6 8L2 4h8z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:38px}
+select{
+  cursor:pointer;appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%238e96ac' d='M6 8L2 4h8z'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 15px center;padding-right:40px;
+}
 textarea{resize:vertical;min-height:80px;font-size:14px;line-height:1.6}
 input[type="checkbox"]{width:auto;margin:0;accent-color:var(--acc);transform:scale(1.15);cursor:pointer}
 
@@ -225,150 +332,234 @@ input[type="checkbox"]{width:auto;margin:0;accent-color:var(--acc);transform:sca
 
 /* Badges */
 .badge{font-size:11.5px;padding:4px 10px;border-radius:99px;background:var(--line);font-weight:700;letter-spacing:.3px;display:inline-block}
-.badge.pending{color:var(--warn);background:rgba(255,204,102,.12);border:1px solid rgba(255,204,102,.25)}
-.badge.approved{color:var(--ok);background:rgba(62,207,142,.12);border:1px solid rgba(62,207,142,.25)}
-.badge.rejected{color:var(--bad);background:rgba(255,94,108,.12);border:1px solid rgba(255,94,108,.25)}
-.badge.mod{color:#b48cff;background:rgba(180,140,255,.12);border:1px solid rgba(180,140,255,.3)}
+.badge.pending{color:var(--warn);background:rgba(251,191,36,.12);border:1px solid rgba(251,191,36,.28)}
+.badge.approved{color:var(--ok);background:rgba(74,222,128,.12);border:1px solid rgba(74,222,128,.28)}
+.badge.rejected{color:var(--bad);background:rgba(255,107,122,.12);border:1px solid rgba(255,107,122,.28)}
+.badge.mod{color:#c4a0ff;background:rgba(196,160,255,.12);border:1px solid rgba(196,160,255,.3)}
 
 /* Modal */
-#modal{position:fixed;inset:0;background:rgba(5,7,12,.82);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:20px;z-index:60;animation:fadeIn .25s ease}
+#modal{position:fixed;inset:0;background:rgba(4,6,10,.85);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:none;align-items:center;justify-content:center;padding:20px;z-index:60;animation:fadeIn .25s ease}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
-#modalBox{background:linear-gradient(160deg,var(--card) 0%,var(--card2) 100%);border:1px solid var(--line);border-radius:22px;padding:26px;max-width:440px;width:100%;box-shadow:0 24px 60px rgba(0,0,0,.5),0 0 40px rgba(106,158,255,.08);animation:popIn .35s cubic-bezier(.22,1,.36,1);max-height:90vh;overflow-y:auto}
-@keyframes popIn{from{opacity:0;transform:scale(.94) translateY(12px)}to{opacity:1;transform:scale(1) translateY(0)}}
-#modalBox h3{margin:0 0 14px;font-size:20px;font-weight:800;background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+#modalBox{
+  background:linear-gradient(160deg,var(--card) 0%,var(--card2) 100%);
+  border:1px solid var(--line);border-radius:24px;
+  padding:28px;max-width:440px;width:100%;
+  box-shadow:var(--shadow-lg),0 0 60px rgba(124,158,255,.1);
+  animation:popIn .4s cubic-bezier(.22,1,.36,1);
+  max-height:90vh;overflow-y:auto;
+}
+@keyframes popIn{from{opacity:0;transform:scale(.94) translateY(14px)}to{opacity:1;transform:scale(1) translateY(0)}}
+#modalBox h3{
+  margin:0 0 14px;font-size:20px;font-weight:800;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;color:transparent;
+}
 
 /* PDF iframe */
-iframe{width:100%;height:78vh;border:0;border-radius:var(--r2);background:#fff;box-shadow:0 8px 32px rgba(0,0,0,.35)}
+iframe{width:100%;height:78vh;border:0;border-radius:var(--r2);background:#fff;box-shadow:0 12px 40px rgba(0,0,0,.4)}
 
 /* Quiz */
 .q{font-size:16.5px;margin:10px 0;line-height:1.7;font-weight:600}
-.opt{display:block;padding:13px 16px;border:1.5px solid var(--line);border-radius:12px;margin:8px 0;cursor:pointer;transition:all .2s ease;font-size:15px;position:relative}
-.opt:hover{border-color:rgba(106,158,255,.5);background:rgba(106,158,255,.05)}
-.opt.sel{border-color:var(--acc);background:rgba(106,158,255,.12);box-shadow:0 0 16px rgba(106,158,255,.15)}
-.opt.right{border-color:var(--ok);background:rgba(62,207,142,.1)}
-.opt.wrong{border-color:var(--bad);background:rgba(255,94,108,.1)}
-.timer{font-variant-numeric:tabular-nums;font-weight:800;color:var(--warn);font-size:17px;padding:4px 12px;border-radius:10px;background:rgba(255,204,102,.1);border:1px solid rgba(255,204,102,.2)}
+.opt{display:block;padding:14px 17px;border:1.5px solid var(--line);border-radius:13px;margin:8px 0;cursor:pointer;transition:all .25s;font-size:15px;position:relative}
+.opt:hover{border-color:rgba(124,158,255,.55);background:rgba(124,158,255,.05)}
+.opt.sel{border-color:var(--acc);background:rgba(124,158,255,.14);box-shadow:0 0 20px rgba(124,158,255,.18)}
+.opt.right{border-color:var(--ok);background:rgba(74,222,128,.12)}
+.opt.wrong{border-color:var(--bad);background:rgba(255,107,122,.12)}
+.timer{
+  font-variant-numeric:tabular-nums;font-weight:800;color:var(--warn);
+  font-size:17px;padding:5px 14px;border-radius:11px;
+  background:rgba(251,191,36,.12);border:1px solid rgba(251,191,36,.24);
+}
 
 /* Question nav */
-.nav{display:grid;grid-template-columns:repeat(10,1fr);gap:5px}
-.nav span{text-align:center;font-size:12px;font-weight:700;padding:8px 0;border-radius:8px;background:var(--line);cursor:pointer;transition:all .2s}
-.nav span:hover{background:var(--card2);transform:scale(1.08)}
-.nav span.cur{background:var(--grad2);color:#fff;box-shadow:0 0 12px rgba(79,124,255,.4)}
-.nav span.done{background:rgba(62,207,142,.25);color:var(--ok)}
+.nav{display:grid;grid-template-columns:repeat(10,1fr);gap:6px}
+.nav span{
+  text-align:center;font-size:12px;font-weight:700;
+  padding:9px 0;border-radius:9px;background:var(--line);
+  cursor:pointer;transition:all .2s;
+}
+.nav span:hover{background:var(--card2);transform:scale(1.09)}
+.nav span.cur{background:var(--grad2);color:#fff;box-shadow:0 0 14px rgba(91,124,255,.45)}
+.nav span.done{background:rgba(74,222,128,.28);color:var(--ok)}
 
 /* Profile */
-.profile-avatar-lg{width:100px;height:100px;border-radius:30px;background:var(--grad);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:36px;color:#fff;margin:0 auto 14px;overflow:hidden;position:relative;box-shadow:0 12px 36px rgba(106,158,255,.35)}
+.profile-avatar-lg{
+  width:104px;height:104px;border-radius:32px;background:var(--grad);
+  display:flex;align-items:center;justify-content:center;
+  font-weight:800;font-size:38px;color:#fff;margin:0 auto 14px;
+  overflow:hidden;position:relative;box-shadow:0 16px 42px rgba(124,158,255,.4);
+}
 .profile-avatar-lg img{width:100%;height:100%;object-fit:cover}
-.avatar-edit{position:absolute;bottom:-4px;right:-4px;width:32px;height:32px;border-radius:50%;background:var(--card2);border:2px solid var(--card);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .2s}
-.avatar-edit:hover{transform:scale(1.1)}
-.avatar-edit svg{width:14px;height:14px;stroke:var(--acc);fill:none;stroke-width:2}
+.avatar-edit{position:absolute;bottom:-4px;right:-4px;width:34px;height:34px;border-radius:50%;background:var(--card2);border:2.5px solid var(--card);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .2s}
+.avatar-edit:hover{transform:scale(1.12)}
+.avatar-edit svg{width:14px;height:14px;stroke:var(--acc);fill:none;stroke-width:2.2}
 
 /* Filter chips */
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
-.chip{padding:8px 16px;border-radius:99px;font-size:13px;font-weight:600;background:var(--card2);border:1px solid var(--line);cursor:pointer;transition:all .25s;color:var(--mut)}
-.chip:hover{border-color:var(--acc);color:var(--acc)}
-.chip.active{background:var(--grad2);color:#fff;border-color:transparent;box-shadow:0 4px 14px rgba(79,124,255,.3)}
+.chip{padding:9px 17px;border-radius:99px;font-size:13px;font-weight:600;background:var(--card2);border:1px solid var(--line);cursor:pointer;transition:all .25s;color:var(--mut)}
+.chip:hover{border-color:var(--acc);color:var(--acc);transform:translateY(-1px)}
+.chip.active{background:var(--grad2);color:#fff;border-color:transparent;box-shadow:0 6px 18px rgba(91,124,255,.35)}
 
 /* Toast */
-.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 20px;font-size:13.5px;font-weight:600;box-shadow:0 12px 40px rgba(0,0,0,.4);z-index:80;opacity:0;transition:all .35s cubic-bezier(.22,1,.36,1);pointer-events:none;max-width:90vw;text-align:center}
+.toast{
+  position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);
+  background:var(--card);border:1px solid var(--line);
+  border-radius:15px;padding:13px 22px;font-size:13.5px;font-weight:600;
+  box-shadow:0 16px 48px rgba(0,0,0,.45);z-index:80;
+  opacity:0;transition:all .4s cubic-bezier(.22,1,.36,1);
+  pointer-events:none;max-width:90vw;text-align:center;
+}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
 /* Premium Alert */
-.alert-overlay{position:fixed;inset:0;background:rgba(5,7,12,.85);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;padding:20px;z-index:100;opacity:0;visibility:hidden;transition:opacity .3s ease,visibility .3s}
+.alert-overlay{
+  position:fixed;inset:0;background:rgba(4,6,10,.88);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  display:flex;align-items:center;justify-content:center;
+  padding:20px;z-index:100;opacity:0;visibility:hidden;
+  transition:opacity .3s ease,visibility .3s;
+}
 .alert-overlay.show{opacity:1;visibility:visible}
-.alert-box{background:linear-gradient(160deg,var(--card) 0%,var(--card2) 100%);border:1px solid var(--line);border-radius:24px;padding:32px 28px;max-width:380px;width:100%;text-align:center;box-shadow:0 28px 70px rgba(0,0,0,.55),0 0 50px rgba(106,158,255,.1);transform:scale(.92) translateY(14px);transition:transform .4s cubic-bezier(.22,1,.36,1);position:relative;overflow:hidden}
+.alert-box{
+  background:linear-gradient(160deg,var(--card) 0%,var(--card2) 100%);
+  border:1px solid var(--line);border-radius:26px;
+  padding:34px 30px;max-width:390px;width:100%;text-align:center;
+  box-shadow:0 32px 80px rgba(0,0,0,.65),0 0 60px rgba(124,158,255,.12);
+  transform:scale(.92) translateY(16px);
+  transition:transform .4s cubic-bezier(.22,1,.36,1);
+  position:relative;overflow:hidden;
+}
 .alert-overlay.show .alert-box{transform:scale(1) translateY(0)}
-.alert-box::before{content:'';position:absolute;top:-60px;left:50%;transform:translateX(-50%);width:200px;height:120px;background:var(--grad);filter:blur(70px);opacity:.18;border-radius:50%}
-.alert-ico{width:64px;height:64px;margin:0 auto 16px;border-radius:20px;display:flex;align-items:center;justify-content:center;background:var(--grad);position:relative;z-index:1;box-shadow:0 12px 32px rgba(106,158,255,.4)}
-.alert-ico svg{width:30px;height:30px;stroke:#fff;fill:none;stroke-width:2.2}
-.alert-ico.success{background:var(--grad-ok);box-shadow:0 12px 32px rgba(62,207,142,.4)}
-.alert-ico.error{background:var(--grad-bad);box-shadow:0 12px 32px rgba(255,94,108,.4)}
-.alert-ico.warn{background:linear-gradient(135deg,#ffcc66 0%,#ff9f43 100%);box-shadow:0 12px 32px rgba(255,204,102,.4)}
-.alert-title{font-size:19px;font-weight:800;margin:0 0 8px;position:relative;z-index:1}
-.alert-msg{font-size:14px;color:var(--mut);line-height:1.7;margin:0 0 22px;position:relative;z-index:1}
+.alert-box::before{
+  content:'';position:absolute;top:-70px;left:50%;transform:translateX(-50%);
+  width:220px;height:130px;background:var(--grad);filter:blur(75px);opacity:.22;border-radius:50%;
+}
+.alert-ico{
+  width:68px;height:68px;margin:0 auto 18px;border-radius:22px;
+  display:flex;align-items:center;justify-content:center;
+  background:var(--grad);position:relative;z-index:1;
+  box-shadow:0 14px 36px rgba(124,158,255,.45);
+}
+.alert-ico svg{width:32px;height:32px;stroke:#fff;fill:none;stroke-width:2.2}
+.alert-ico.success{background:var(--grad-ok);box-shadow:0 14px 36px rgba(74,222,128,.45)}
+.alert-ico.error{background:var(--grad-bad);box-shadow:0 14px 36px rgba(255,107,122,.45)}
+.alert-ico.warn{background:linear-gradient(135deg,#fbbf24 0%,#f59e0b 100%);box-shadow:0 14px 36px rgba(251,191,36,.45)}
+.alert-title{font-size:20px;font-weight:800;margin:0 0 8px;position:relative;z-index:1}
+.alert-msg{font-size:14px;color:var(--mut);line-height:1.7;margin:0 0 24px;position:relative;z-index:1}
 .alert-btns{display:flex;gap:10px;position:relative;z-index:1}
-.alert-btns .btn{flex:1;padding:12px}
+.alert-btns .btn{flex:1;padding:13px}
 
 /* Countdown */
-.countdown{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
-.cd-box{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:12px 10px;min-width:64px;text-align:center;position:relative;overflow:hidden}
-.cd-box::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--grad);opacity:.7}
-.cd-num{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums;background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;line-height:1.2}
+.countdown{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.cd-box{
+  background:var(--bg2);border:1px solid var(--line);
+  border-radius:15px;padding:13px 11px;min-width:66px;
+  text-align:center;position:relative;overflow:hidden;
+}
+.cd-box::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--grad);opacity:.8}
+.cd-num{
+  font-size:23px;font-weight:800;font-variant-numeric:tabular-nums;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;color:transparent;line-height:1.2;
+}
 .cd-lbl{font-size:10.5px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.5px;margin-top:4px}
 
 /* Detail row */
-.detail-row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.detail-row{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--line);font-size:14px}
 .detail-row:last-child{border-bottom:0}
 .detail-row .dl{color:var(--mut);font-weight:600}
 .detail-row .dv{font-weight:700;text-align:right}
 
 /* Exam Builder */
-.q-card{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px;position:relative;transition:border-color .25s}
-.q-card:hover{border-color:rgba(106,158,255,.3)}
-.q-num{position:absolute;top:-10px;left:14px;background:var(--grad2);color:#fff;font-size:11px;font-weight:800;padding:3px 10px;border-radius:99px;box-shadow:0 4px 12px rgba(79,124,255,.3)}
+.q-card{background:var(--bg2);border:1px solid var(--line);border-radius:17px;padding:17px;margin-bottom:13px;position:relative;transition:border-color .25s}
+.q-card:hover{border-color:rgba(124,158,255,.35)}
+.q-num{position:absolute;top:-10px;left:14px;background:var(--grad2);color:#fff;font-size:11px;font-weight:800;padding:3px 11px;border-radius:99px;box-shadow:0 4px 14px rgba(91,124,255,.35)}
 .q-opt-row{display:flex;align-items:center;gap:8px;margin:6px 0}
 .q-opt-row input[type="radio"]{width:20px;height:20px;flex-shrink:0;accent-color:var(--ok);cursor:pointer}
 .q-opt-row input[type="text"]{margin:0;flex:1}
-.q-opt-row .opt-letter{width:26px;height:26px;border-radius:8px;background:var(--card2);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:var(--mut);flex-shrink:0}
+.q-opt-row .opt-letter{width:28px;height:28px;border-radius:9px;background:var(--card2);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:var(--mut);flex-shrink:0}
 
 /* Image upload */
-.img-up{display:flex;align-items:center;gap:10px;margin:8px 0;padding:10px 14px;border-radius:12px;background:var(--bg2);border:1.5px dashed var(--line);cursor:pointer;transition:all .25s}
-.img-up:hover{border-color:var(--acc);background:rgba(106,158,255,.05)}
-.img-up .up-ico{width:34px;height:34px;border-radius:10px;flex-shrink:0;background:rgba(106,158,255,.12);display:flex;align-items:center;justify-content:center}
-.img-up .up-ico svg{width:17px;height:17px;stroke:var(--acc);fill:none;stroke-width:1.9}
+.img-up{
+  display:flex;align-items:center;gap:10px;margin:8px 0;
+  padding:11px 15px;border-radius:13px;
+  background:var(--bg2);border:1.5px dashed var(--line);
+  cursor:pointer;transition:all .25s;
+}
+.img-up:hover{border-color:var(--acc);background:rgba(124,158,255,.05)}
+.img-up .up-ico{width:36px;height:36px;border-radius:11px;flex-shrink:0;background:rgba(124,158,255,.12);display:flex;align-items:center;justify-content:center}
+.img-up .up-ico svg{width:18px;height:18px;stroke:var(--acc);fill:none;stroke-width:1.9}
 .img-up .up-txt{font-size:13px;font-weight:600;color:var(--mut)}
 .img-prev{position:relative;display:inline-block;margin:6px 0}
-.img-prev img{max-width:120px;max-height:90px;border-radius:10px;border:1px solid var(--line);display:block}
-.img-prev .rm{position:absolute;top:-6px;right:-6px;width:22px;height:22px;border-radius:50%;background:var(--bad);color:#fff;border:0;font-size:13px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;line-height:1}
+.img-prev img{max-width:120px;max-height:90px;border-radius:11px;border:1px solid var(--line);display:block}
+.img-prev .rm{position:absolute;top:-6px;right:-6px;width:24px;height:24px;border-radius:50%;background:var(--bad);color:#fff;border:0;font-size:13px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;line-height:1}
 
 /* Marks picker */
-.marks-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
-.marks-btn{background:var(--bg2);border:1.5px solid var(--line);border-radius:14px;padding:16px 8px;text-align:center;cursor:pointer;transition:all .25s cubic-bezier(.22,1,.36,1);position:relative;overflow:hidden}
-.marks-btn:hover{border-color:var(--acc);transform:translateY(-3px);box-shadow:0 10px 24px rgba(106,158,255,.18)}
-.marks-btn .m-num{font-size:22px;font-weight:800;line-height:1.1;background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+.marks-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin-top:14px}
+.marks-btn{
+  background:var(--bg2);border:1.5px solid var(--line);
+  border-radius:16px;padding:17px 8px;text-align:center;
+  cursor:pointer;transition:all .3s cubic-bezier(.22,1,.36,1);
+  position:relative;overflow:hidden;
+}
+.marks-btn:hover{border-color:var(--acc);transform:translateY(-3px);box-shadow:0 12px 28px rgba(124,158,255,.2)}
+.marks-btn .m-num{font-size:23px;font-weight:800;line-height:1.1;background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
 .marks-btn .m-lbl{font-size:11px;font-weight:700;color:var(--mut);margin-top:4px;text-transform:uppercase;letter-spacing:.4px}
 .marks-btn .m-time{font-size:11px;font-weight:600;color:var(--acc);margin-top:6px}
 .marks-btn.disabled{opacity:.35;cursor:not-allowed;pointer-events:none}
 
 /* Chapter check chips */
-.chk-list{display:flex;flex-direction:column;gap:8px;margin-top:12px}
-.chk-item{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:12px;background:var(--bg2);border:1.5px solid var(--line);cursor:pointer;transition:all .2s}
-.chk-item:hover{border-color:rgba(106,158,255,.4)}
-.chk-item.sel{border-color:var(--acc);background:rgba(106,158,255,.08)}
+.chk-list{display:flex;flex-direction:column;gap:9px;margin-top:12px}
+.chk-item{display:flex;align-items:center;gap:12px;padding:13px 15px;border-radius:13px;background:var(--bg2);border:1.5px solid var(--line);cursor:pointer;transition:all .25s}
+.chk-item:hover{border-color:rgba(124,158,255,.45)}
+.chk-item.sel{border-color:var(--acc);background:rgba(124,158,255,.09)}
 .chk-item input{width:20px;height:20px;margin:0;accent-color:var(--acc);cursor:pointer;flex-shrink:0}
 .chk-item .chk-lbl{font-weight:600;font-size:14px;flex:1}
 .chk-item .chk-cnt{font-size:12px;color:var(--mut);font-weight:600}
+
+/* Chapter card for admin */
+.chapter-card{
+  display:flex;justify-content:space-between;align-items:center;
+  gap:10px;padding:15px 17px;border-bottom:1px solid var(--line);
+  cursor:pointer;transition:all .25s;position:relative;
+}
+.chapter-card:last-child{border-bottom:0}
+.chapter-card:hover{background:rgba(124,158,255,.06);padding-left:20px}
+.chapter-card .ch-info{flex:1;min-width:0}
+.chapter-card .ch-name{font-weight:700;font-size:15px;margin-bottom:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chapter-card .ch-meta{font-size:12px;color:var(--mut);font-weight:500}
+.chapter-card .ch-acts{display:flex;gap:8px;align-items:center;flex-shrink:0}
 
 /* Scrollbar */
 ::-webkit-scrollbar{width:8px;height:8px}
 ::-webkit-scrollbar-track{background:var(--bg)}
 ::-webkit-scrollbar-thumb{background:var(--line);border-radius:8px}
 ::-webkit-scrollbar-thumb:hover{background:var(--card2)}
-::selection{background:rgba(106,158,255,.3);color:var(--fg)}
+::selection{background:rgba(124,158,255,.35);color:var(--fg)}
 
 /* Responsive */
 @media(max-width:480px){
   .grid{gap:10px}
-  .tile{padding:20px 10px;font-size:13.5px}
-  .tile .tile-ico{width:38px;height:38px}
-  .tile .tile-ico svg{width:19px;height:19px}
+  .tile{padding:22px 10px;font-size:13.5px}
+  .tile .tile-ico{width:40px;height:40px}
+  .tile .tile-ico svg{width:20px;height:20px}
   main{padding:16px}
   header{padding:10px 14px}
   header b{font-size:17px}
-  #modalBox{padding:22px 18px;border-radius:18px}
-  .btn{padding:11px 16px;font-size:14px}
+  #modalBox{padding:22px 18px;border-radius:20px}
+  .btn{padding:12px 17px;font-size:14px}
   .nav{grid-template-columns:repeat(8,1fr)}
-  .drawer{width:280px}
-  .alert-box{padding:28px 22px}
-  .cd-box{min-width:56px;padding:10px 8px}
-  .cd-num{font-size:18px}
-  .login-card{padding:30px 22px 24px;max-width:320px}
-  .login-logo{width:56px;height:56px;border-radius:18px}
-  .login-logo svg{width:26px;height:26px}
-  .login-brand{font-size:20px}
+  .drawer{width:290px}
+  .alert-box{padding:30px 24px}
+  .cd-box{min-width:58px;padding:11px 9px}
+  .cd-num{font-size:19px}
+  .login-card{padding:32px 24px 26px;max-width:340px}
+  .login-logo{width:60px;height:60px;border-radius:20px}
+  .login-logo svg{width:28px;height:28px}
+  .login-brand{font-size:21px}
   .marks-grid{gap:8px}
-  .marks-btn{padding:14px 6px}
-  .marks-btn .m-num{font-size:19px}
+  .marks-btn{padding:15px 6px}
+  .marks-btn .m-num{font-size:20px}
 }
 </style>
 </head>
@@ -459,7 +650,6 @@ const ADM_INST = ["ঢাবি","রাবি","চবি","জাবি","শ�
 const SUBJECTS = ["Physics","Chemistry","Math","Biology","ICT"];
 const BN = ["ক","খ","গ","ঘ"];
 
-/* Subjects with papers */
 const EXAM_SUBJECTS = {
   "Physics": ["1st Paper","2nd Paper"],
   "Chemistry": ["1st Paper","2nd Paper"],
@@ -468,7 +658,6 @@ const EXAM_SUBJECTS = {
   "ICT": ["Single Paper"]
 };
 
-/* Marks → time mapping */
 const MARKS_TABLE = [
   { m: 20,  t: 15 },
   { m: 25,  t: 18 },
@@ -553,7 +742,8 @@ const I18N = {
     manageChapters:"অধ্যায় ম্যানেজ করুন",questionCount:"প্রশ্ন সংখ্যা",
     paper:"পত্র",subject:"বিষয়",selectPaper:"পত্র নির্বাচন করুন",
     examMode:"পরীক্ষার ধরন",chapterMode:"Chapter Wise",manualMode:"Manual",
-    selectedChapters:"সিলেক্টেড অধ্যায়",questionsFrom:"প্রশ্ন থেকে"
+    selectedChapters:"সিলেক্টেড অধ্যায়",questionsFrom:"প্রশ্ন থেকে",
+    noPermission:"অনুমতি নেই",goBack:"ফিরে যান"
   },
   en:{
     profile:"Profile",payHistory:"Payment History",support:"Support",theme:"Dark / Light",
@@ -619,7 +809,8 @@ const I18N = {
     manageChapters:"Manage Chapters",questionCount:"Questions",
     paper:"Paper",subject:"Subject",selectPaper:"Select Paper",
     examMode:"Exam Mode",chapterMode:"Chapter Wise",manualMode:"Manual",
-    selectedChapters:"Selected Chapters",questionsFrom:"from"
+    selectedChapters:"Selected Chapters",questionsFrom:"from",
+    noPermission:"Access Denied",goBack:"Go Back"
   }
 };
 let LANG = localStorage.getItem("bb_lang") || "bn";
@@ -724,7 +915,7 @@ function clearErr(){ $("#errBox").textContent = ""; }
 let me = null, profile = {}, route = "home", ctx = {}, payInfo = {}, T = {}, draftExam = null;
 let countdownTimer = null;
 let draftQImg = "", draftOptImg = ["","","",""];
-let selectedChapters = []; // for manual/chapter selection
+let selectedChapters = [];
 
 const isAdmin = () => !!me && me.email === ADMIN_EMAIL;
 const isMod = () => isAdmin() || profile?.role === "moderator";
@@ -736,10 +927,10 @@ async function getUser(id){ const s = await getDoc(doc(db, "users", id)); if(!s.
 
 const bar = (title, to="home", c={}) => `<div class="row" style="margin-bottom:16px"><button class="btn ghost" data-act="nav" data-route="${to}" data-ctx="${esc(JSON.stringify(c))}">${t("back")}</button><b style="font-size:18px;font-weight:800">${esc(title)}</b></div>`;
 const item = (label, r, c={}, right="›") => `<div class="item" data-act="nav" data-route="${r}" data-ctx="${esc(JSON.stringify(c))}"><span>${esc(label)}</span><span class="muted" style="font-size:18px">${right}</span></div>`;
-const list = items => `<div class="card" style="padding:0">${items.join("") || `<p class="muted" style="padding:18px">${t("nothing")}</p>`}</div>`;
+const list = items => `<div class="card" style="padding:0">${items.join("") || `<p class="muted" style="padding:20px">${t("nothing")}</p>`}</div>`;
 const tile = (r, label, ico) => `<div class="tile" data-act="nav" data-route="${r}"><div class="tile-ico">${ico}</div><span>${esc(label)}</span></div>`;
-const locked = () => `<div class="card" style="text-align:center;padding:32px 20px"><p style="margin:0 0 16px;font-weight:600">${t("locked")}</p><button class="btn" data-act="buy">${t("buyNow")}</button></div>`;
-const denied = () => `<div class="card" style="text-align:center;padding:32px 20px"><p style="margin:0;font-weight:600">${t("denied")}</p></div>`;
+const locked = () => `<div class="card" style="text-align:center;padding:34px 22px"><p style="margin:0 0 18px;font-weight:600">${t("locked")}</p><button class="btn" data-act="buy">${t("buyNow")}</button></div>`;
+const denied = () => `<div class="card" style="text-align:center;padding:34px 22px"><p style="margin:0;font-weight:600">${t("denied")}</p></div>`;
 
 const SVG = {
   qbank:'<svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>',
@@ -785,12 +976,16 @@ function startCountdowns(){
   countdownTimer = setInterval(tick, 1000);
 }
 
-/* ============ LOGIN ============ */
+/* ============ ULTRA-PREMIUM LOGIN ============ */
 function renderLogin(){
   $("#who").textContent = "";
   $("#app").innerHTML = `
   <div class="login-wrap">
-    <div class="login-bg"><div class="orb o1"></div><div class="orb o2"></div></div>
+    <div class="login-bg">
+      <div class="orb o1"></div>
+      <div class="orb o2"></div>
+      <div class="orb o3"></div>
+    </div>
     <div class="login-card">
       <div class="login-logo">
         <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
@@ -800,6 +995,7 @@ function renderLogin(){
       </div>
       <h1 class="login-brand">Backbencher</h1>
       <p class="login-tag">${t("loginTag")}</p>
+      <div class="login-badge">${LANG==="bn"?"সবকিছু এক জায়গায়":"All in one place"}</div>
       <button class="login-btn" data-act="login">
         <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/>
@@ -838,7 +1034,9 @@ async function go(r, c = {}){
   $("#app").innerHTML = `<p class="muted">${t("loading")}</p>`;
   try {
     await refresh();
-    $("#app").innerHTML = await VIEWS[r](c);
+    const fn = VIEWS[r];
+    if(!fn) throw new Error("Route not found: " + r);
+    $("#app").innerHTML = await fn(c);
     drawerFill();
     if(r === "support") loadSupport();
     if(r === "prq" && hasAccess()){
@@ -864,7 +1062,7 @@ const VIEWS = {
     const roleTag = isAdmin() ? t("admin") : (profile?.role === "moderator" ? t("moderator") : "");
     return `
     <div class="card" style="position:relative;overflow:hidden">
-      <div style="position:absolute;top:-40px;right:-40px;width:130px;height:130px;background:var(--grad);filter:blur(65px);opacity:.14;border-radius:50%"></div>
+      <div style="position:absolute;top:-50px;right:-50px;width:150px;height:150px;background:var(--grad);filter:blur(70px);opacity:.16;border-radius:50%"></div>
       <div style="position:relative;z-index:1">
         <div class="row" style="justify-content:space-between;margin-bottom:6px">
           <div>
@@ -872,7 +1070,7 @@ const VIEWS = {
             <b style="font-size:19px;font-weight:800">${esc(profile.name || me.displayName || me.email || "")}</b>
             ${roleTag ? `<span class="badge mod" style="margin-left:6px">${esc(roleTag)}</span>` : ""}
           </div>
-          <div style="width:46px;height:46px;border-radius:14px;background:var(--grad);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;color:#fff;box-shadow:0 6px 18px rgba(106,158,255,.3);overflow:hidden">${profile.photo ? `<img src="${esc(profile.photo)}" style="width:100%;height:100%;object-fit:cover">` : esc((profile.name || me.displayName || me.email || "U")[0].toUpperCase())}</div>
+          <div style="width:48px;height:48px;border-radius:15px;background:var(--grad);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:19px;color:#fff;box-shadow:0 8px 22px rgba(124,158,255,.35);overflow:hidden">${profile.photo ? `<img src="${esc(profile.photo)}" style="width:100%;height:100%;object-fit:cover">` : esc((profile.name || me.displayName || me.email || "U")[0].toUpperCase())}</div>
         </div>
         <div class="muted" style="margin-top:8px">${isAdmin() ? t("admin") : acc ? t("accessActive",{d:left}) : t("accessLocked")}</div>
       </div>
@@ -910,16 +1108,16 @@ const VIEWS = {
     const photo = profile.photo ? `<img src="${esc(profile.photo)}" alt="">` : esc((profile.name || me.displayName || "U")[0].toUpperCase());
     return bar(t("profileTitle")) + `
     <div class="card" style="text-align:center;position:relative;overflow:hidden">
-      <div style="position:absolute;top:-50px;left:50%;transform:translateX(-50%);width:200px;height:120px;background:var(--grad);filter:blur(70px);opacity:.14;border-radius:50%"></div>
+      <div style="position:absolute;top:-60px;left:50%;transform:translateX(-50%);width:220px;height:140px;background:var(--grad);filter:blur(75px);opacity:.16;border-radius:50%"></div>
       <div style="position:relative;z-index:1">
-        <div style="position:relative;width:100px;height:100px;margin:0 auto 14px">
+        <div style="position:relative;width:104px;height:104px;margin:0 auto 14px">
           <div class="profile-avatar-lg" style="margin:0">${photo}</div>
           <div class="avatar-edit" data-act="editPhoto"><svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></div>
         </div>
-        <div style="font-weight:800;font-size:18px">${esc(profile.name || me.displayName || "User")}</div>
+        <div style="font-weight:800;font-size:19px">${esc(profile.name || me.displayName || "User")}</div>
         <div class="muted" style="margin-top:2px">${esc(me.email || "")}</div>
-        ${isAdmin() ? `<span class="badge mod" style="margin-top:8px">${t("admin")}</span>` : profile?.role === "moderator" ? `<span class="badge mod" style="margin-top:8px">${t("moderator")}</span>` : ""}
-        ${profile.bio ? `<p class="muted" style="margin-top:10px;font-style:italic">"${esc(profile.bio)}"</p>` : ""}
+        ${isAdmin() ? `<span class="badge mod" style="margin-top:10px">${t("admin")}</span>` : profile?.role === "moderator" ? `<span class="badge mod" style="margin-top:10px">${t("moderator")}</span>` : ""}
+        ${profile.bio ? `<p class="muted" style="margin-top:12px;font-style:italic">"${esc(profile.bio)}"</p>` : ""}
       </div>
     </div>
 
@@ -929,7 +1127,7 @@ const VIEWS = {
         ? `<p class="muted" style="margin:0">${t("admin")}</p>`
         : active
           ? `${buildCountdownHTML(until)}
-             <div style="margin-top:14px">
+             <div style="margin-top:16px">
                <div class="detail-row"><span class="dl">${t("approvedOn")}</span><span class="dv">${fmtDate(approvedAt || profile?.createdAt?.toMillis?.())}</span></div>
                <div class="detail-row"><span class="dl">${t("lockedOn")}</span><span class="dv">${fmtDate(until)}</span></div>
              </div>`
@@ -965,13 +1163,13 @@ const VIEWS = {
     const photo = u.photo ? `<img src="${esc(u.photo)}" alt="">` : esc((u.name || "U")[0].toUpperCase());
     return bar(t("userDetails"), "admUsers") + `
     <div class="card" style="text-align:center;position:relative;overflow:hidden">
-      <div style="position:absolute;top:-50px;left:50%;transform:translateX(-50%);width:200px;height:120px;background:var(--grad);filter:blur(70px);opacity:.14;border-radius:50%"></div>
+      <div style="position:absolute;top:-60px;left:50%;transform:translateX(-50%);width:220px;height:140px;background:var(--grad);filter:blur(75px);opacity:.16;border-radius:50%"></div>
       <div style="position:relative;z-index:1">
         <div class="profile-avatar-lg" style="margin:0 auto 14px">${photo}</div>
-        <div style="font-weight:800;font-size:18px">${esc(u.name || "User")}</div>
+        <div style="font-weight:800;font-size:19px">${esc(u.name || "User")}</div>
         <div class="muted" style="margin-top:2px">${esc(u.email || "")}</div>
-        ${u.email === ADMIN_EMAIL ? `<span class="badge mod" style="margin-top:8px">${t("admin")}</span>` : u.role === "moderator" ? `<span class="badge mod" style="margin-top:8px">${t("moderator")}</span>` : ""}
-        ${u.bio ? `<p class="muted" style="margin-top:10px;font-style:italic">"${esc(u.bio)}"</p>` : ""}
+        ${u.email === ADMIN_EMAIL ? `<span class="badge mod" style="margin-top:10px">${t("admin")}</span>` : u.role === "moderator" ? `<span class="badge mod" style="margin-top:10px">${t("moderator")}</span>` : ""}
+        ${u.bio ? `<p class="muted" style="margin-top:12px;font-style:italic">"${esc(u.bio)}"</p>` : ""}
       </div>
     </div>
     <div class="card">
@@ -1040,10 +1238,8 @@ const VIEWS = {
     return bar(c.title, "prqYear", { cat: c.cat, inst: c.inst }) + `<iframe src="${esc(c.url)}#toolbar=0"></iframe>`;
   },
 
-  /* ============ EXAM — NEW SYSTEM ============ */
   async exm(){
     if(!hasAccess()) return bar(t("exam")) + locked();
-    /* Mode chooser: Chapter Wise / Manual */
     return bar(t("exam")) + `
     <div class="card" style="text-align:center">
       <h3 style="margin:0 0 6px;font-size:18px;font-weight:800">${t("examMode")}</h3>
@@ -1063,24 +1259,21 @@ const VIEWS = {
     </div>`;
   },
 
-  /* Chapter Wise → Subjects */
   async cwSubjects(){
     if(!hasAccess()) return bar(t("exam")) + locked();
     const subs = Object.keys(EXAM_SUBJECTS);
     return bar(t("chapterWise"), "exm") + list(subs.map(s => item(s, "cwPapers", { subject: s })));
   },
-  /* Chapter Wise → Papers */
   async cwPapers(c){
     if(!hasAccess()) return bar(c.subject, "cwSubjects") + locked();
     const papers = EXAM_SUBJECTS[c.subject] || [];
     return bar(c.subject, "cwSubjects") + list(papers.map(p => item(p, "cwChapters", { subject: c.subject, paper: p })));
   },
-  /* Chapter Wise → Chapters list */
   async cwChapters(c){
     if(!hasAccess()) return bar(c.paper, "cwPapers", { subject: c.subject }) + locked();
     const chapters = await getAll("chapters");
     const list_ = chapters.filter(ch => ch.subject === c.subject && ch.paper === c.paper);
-    if(!list_.length) return bar(c.paper, "cwPapers", { subject: c.subject }) + `<div class="card" style="text-align:center;padding:28px"><p class="muted" style="margin:0">${t("noChapters")}</p></div>`;
+    if(!list_.length) return bar(c.paper, "cwPapers", { subject: c.subject }) + `<div class="card" style="text-align:center;padding:30px"><p class="muted" style="margin:0">${t("noChapters")}</p></div>`;
     return bar(c.paper, "cwPapers", { subject: c.subject }) + list(list_.map(ch => {
       const qcnt = ch.questions?.length || 0;
       return `<div class="item" data-act="nav" data-route="marksPickChapter" data-ctx="${esc(JSON.stringify({ chapterId: ch.id, back: "cwChapters", bc: { subject: c.subject, paper: c.paper } }))}">
@@ -1090,7 +1283,6 @@ const VIEWS = {
     }));
   },
 
-  /* Marks picker for single chapter */
   async marksPickChapter(c){
     if(!hasAccess()) return bar(t("exam"), "home") + locked();
     const chDoc = await getDoc(doc(db, "chapters", c.chapterId));
@@ -1098,14 +1290,12 @@ const VIEWS = {
     const ch = { id: chDoc.id, ...chDoc.data() };
     const qn = ch.questions?.length || 0;
     return bar(ch.name, c.back || "exm", c.bc || {}) + `
-    <div class="card">
-      <div class="card" style="background:rgba(106,158,255,.06);border-color:rgba(106,158,255,.15);margin-bottom:0">
-        <div class="row" style="justify-content:space-between">
-          <span class="muted" style="font-size:12.5px">${esc(ch.subject)} • ${esc(ch.paper)}</span>
-          <span class="badge">${t("availableQ")}: ${qn}</span>
-        </div>
-        <b style="display:block;margin-top:6px;font-size:16px">${esc(ch.name)}</b>
+    <div class="card" style="background:rgba(124,158,255,.06);border-color:rgba(124,158,255,.18);margin-bottom:14px">
+      <div class="row" style="justify-content:space-between">
+        <span class="muted" style="font-size:12.5px">${esc(ch.subject)} • ${esc(ch.paper)}</span>
+        <span class="badge">${t("availableQ")}: ${qn}</span>
       </div>
+      <b style="display:block;margin-top:6px;font-size:16px">${esc(ch.name)}</b>
     </div>
     <div class="card">
       <div style="text-align:center;margin-bottom:6px">
@@ -1115,7 +1305,7 @@ const VIEWS = {
       <div class="marks-grid">
         ${MARKS_TABLE.map(o => {
           const ok = qn >= o.m;
-          return `<div class="marks-btn ${ok ? "" : "disabled"}" data-act="startChapterExam" data-chapter="${ch.id}" data-m="${o.m}" data-t="${o.t}">
+          return `<div class="marks-btn ${ok ? "" : "disabled"}" data-act="startChapterExam" data-chapter="${ch.id}" data-m="${o.m}" data-t="${o.t}" data-back="${c.back || "exm"}" data-bc='${esc(JSON.stringify(c.bc || {}))}'>
             <div class="m-num">${o.m}</div>
             <div class="m-lbl">${t("totalMarks").split(" ")[0]}</div>
             <div class="m-time">${o.t} ${t("mins")}</div>
@@ -1125,13 +1315,10 @@ const VIEWS = {
     </div>`;
   },
 
-  /* Manual → Subjects */
   async manualSubjects(){
     if(!hasAccess()) return bar(t("exam")) + locked();
     const subs = Object.keys(EXAM_SUBJECTS);
-    return bar(t("manual"), "exm") + `
-    <div class="card"><p class="muted" style="margin:0">${t("manualDesc")}</p></div>` +
-    list(subs.map(s => item(s, "manualPapers", { subject: s })));
+    return bar(t("manual"), "exm") + `<div class="card"><p class="muted" style="margin:0">${t("manualDesc")}</p></div>` + list(subs.map(s => item(s, "manualPapers", { subject: s })));
   },
   async manualPapers(c){
     if(!hasAccess()) return bar(c.subject, "manualSubjects") + locked();
@@ -1142,7 +1329,7 @@ const VIEWS = {
     if(!hasAccess()) return bar(c.paper, "manualPapers", { subject: c.subject }) + locked();
     const chapters = await getAll("chapters");
     const list_ = chapters.filter(ch => ch.subject === c.subject && ch.paper === c.paper);
-    if(!list_.length) return bar(c.paper, "manualPapers", { subject: c.subject }) + `<div class="card" style="text-align:center;padding:28px"><p class="muted" style="margin:0">${t("noChapters")}</p></div>`;
+    if(!list_.length) return bar(c.paper, "manualPapers", { subject: c.subject }) + `<div class="card" style="text-align:center;padding:30px"><p class="muted" style="margin:0">${t("noChapters")}</p></div>`;
     selectedChapters = [];
     return bar(c.paper, "manualPapers", { subject: c.subject }) + `
     <div class="card"><p class="muted" style="margin:0">${t("chooseChapters")}</p></div>
@@ -1162,17 +1349,15 @@ const VIEWS = {
       <div style="padding:14px 18px">
         <div class="row" style="justify-content:space-between">
           <span class="muted" style="font-size:12.5px" id="selInfo">${t("selectedChapters")}: 0</span>
-          <button class="btn" data-act="manualGoMarks" data-subject="${c.subject}" data-paper="${c.paper}" data-back-ctx="${esc(JSON.stringify({ subject: c.subject, paper: c.paper }))}">${t("continueBtn") || "Continue"} →</button>
+          <button class="btn" data-act="manualGoMarks" data-subject="${c.subject}" data-paper="${c.paper}">${LANG==="bn"?"চালিয়ে যান":"Continue"} →</button>
         </div>
       </div>
     </div>`;
   },
 
-  /* Marks picker for manual (multiple chapters) */
   async marksPickManual(c){
     if(!hasAccess()) return bar(t("exam"), "home") + locked();
     if(!selectedChapters.length) return bar(t("exam"), "exm") + `<div class="card">${t("selectChapterFirst")}</div>`;
-    /* count total questions */
     let totalQ = 0;
     const chNames = [];
     for(const chId of selectedChapters){
@@ -1184,10 +1369,10 @@ const VIEWS = {
       }
     }
     return bar(t("manual"), "manualSubjects") + `
-    <div class="card" style="background:rgba(106,158,255,.06);border-color:rgba(106,158,255,.15)">
+    <div class="card" style="background:rgba(124,158,255,.06);border-color:rgba(124,158,255,.18)">
       <div style="font-size:12.5px;color:var(--mut);font-weight:600">${t("selectedChapters")}</div>
       <div style="margin-top:6px;font-weight:700;font-size:14px">${esc(chNames.join(", "))}</div>
-      <div style="margin-top:6px" class="badge">${t("availableQ")}: ${totalQ}</div>
+      <div style="margin-top:8px" class="badge">${t("availableQ")}: ${totalQ}</div>
     </div>
     <div class="card">
       <div style="text-align:center;margin-bottom:6px">
@@ -1207,33 +1392,29 @@ const VIEWS = {
     </div>`;
   },
 
-  /* Rules page for chapter/manual exams (before starting) */
   async examRules(c){
     if(!hasAccess()) return bar(t("exam"), "home") + locked();
-    /* c = { chapterIds: [...], marks, time } */
-    const qCount = c.marks;
-    const mins = c.time;
     return bar(t("rules"), "exm") + `
     <div class="card">
       <div style="text-align:center;margin-bottom:16px">
         <h3 style="margin:0;font-size:19px;font-weight:800">${t("rules")}</h3>
-        <p class="muted" style="margin:6px 0 0;font-size:13px">${c.marks} ${LANG==="bn"?"মার্ক":"marks"} • ${mins} ${t("mins")}</p>
+        <p class="muted" style="margin:6px 0 0;font-size:13px">${c.marks} ${LANG==="bn"?"মার্ক":"marks"} • ${c.time} ${t("mins")}</p>
       </div>
-      <div style="background:rgba(106,158,255,.06);border:1px solid rgba(106,158,255,.15);border-radius:14px;padding:16px;margin-bottom:16px">
+      <div style="background:rgba(124,158,255,.06);border:1px solid rgba(124,158,255,.18);border-radius:15px;padding:16px;margin-bottom:16px">
         <ul style="line-height:2;margin:0;padding-left:20px;font-size:14.5px">
-          <li>${LANG==="bn"?"সময়":"Time"}: <b>${mins} ${t("mins")}</b></li>
-          <li>${LANG==="bn"?"প্রশ্ন সংখ্যা":"Questions"}: <b>${qCount} MCQ</b></li>
+          <li>${LANG==="bn"?"সময়":"Time"}: <b>${c.time} ${t("mins")}</b></li>
+          <li>${LANG==="bn"?"প্রশ্ন সংখ্যা":"Questions"}: <b>${c.marks} MCQ</b></li>
           <li>${LANG==="bn"?"প্রশ্ন র‍্যান্ডমলি নির্বাচিত হবে":"Questions are randomly selected"}</li>
           <li>${LANG==="bn"?"প্রতি সঠিক উত্তরে ১ মার্ক":"Each correct answer = 1 mark"}</li>
           <li>${LANG==="bn"?"প্রতি ভুল উত্তরে":"Negative marking"}: <b>0.25</b></li>
           <li>${LANG==="bn"?"মাঝপথে বাতিল বা জমা দিতে পারবেন":"You can cancel or submit anytime"}</li>
         </ul>
       </div>
-      <label class="row" style="cursor:pointer;padding:12px;background:rgba(255,255,255,.02);border-radius:12px;border:1px solid var(--line);margin-bottom:14px">
+      <label class="row" style="cursor:pointer;padding:13px;background:rgba(124,158,255,.04);border-radius:13px;border:1px solid var(--line);margin-bottom:14px">
         <input type="checkbox" data-act="agree">
         <span style="font-weight:600">${t("agree")}</span>
       </label>
-      <button class="btn" id="startBtn" disabled data-act="actuallyStartExam" data-chapters='${esc(JSON.stringify(c.chapterIds))}' data-marks="${c.marks}" data-time="${c.time}" style="width:100%;padding:14px">${t("startExam")}</button>
+      <button class="btn" id="startBtn" disabled data-act="actuallyStartExam" data-chapters='${esc(JSON.stringify(c.chapterIds))}' data-marks="${c.marks}" data-time="${c.time}" style="width:100%;padding:15px">${t("startExam")}</button>
     </div>`;
   },
 
@@ -1258,23 +1439,23 @@ const VIEWS = {
       <div style="text-align:center;margin-bottom:16px">
         <h3 style="margin:0;font-size:19px;font-weight:800">${t("rules")}</h3>
       </div>
-      <div style="background:rgba(106,158,255,.06);border:1px solid rgba(106,158,255,.15);border-radius:14px;padding:16px;margin-bottom:16px">
+      <div style="background:rgba(124,158,255,.06);border:1px solid rgba(124,158,255,.18);border-radius:15px;padding:16px;margin-bottom:16px">
         <ul style="line-height:2;margin:0;padding-left:20px;font-size:14.5px">
           <li>${LANG==="bn"?"সময়":"Time"}: <b>${e.minutes} ${LANG==="bn"?"মিনিট":"min"}</b></li>
           <li>${LANG==="bn"?"প্রশ্ন সংখ্যা":"Questions"}: <b>${e.questions.length} MCQ</b></li>
           <li>${LANG==="bn"?"প্রতি ভুল উত্তরে":"Negative marking"}: <b>${e.neg ?? 0.25}</b></li>
         </ul>
       </div>
-      <label class="row" style="cursor:pointer;padding:12px;background:rgba(255,255,255,.02);border-radius:12px;border:1px solid var(--line);margin-bottom:14px">
+      <label class="row" style="cursor:pointer;padding:13px;background:rgba(124,158,255,.04);border-radius:13px;border:1px solid var(--line);margin-bottom:14px">
         <input type="checkbox" data-act="agree">
         <span style="font-weight:600">${t("agree")}</span>
       </label>
-      <button class="btn" id="startBtn" disabled data-act="start" data-id="${e.id}" style="width:100%;padding:14px">${t("startExam")}</button>
+      <button class="btn" id="startBtn" disabled data-act="start" data-id="${e.id}" style="width:100%;padding:15px">${t("startExam")}</button>
     </div>`;
   },
 
   async ai(){
-    return bar(t("ai")) + `<div class="card" style="text-align:center;padding:32px 20px"><p class="muted" style="margin:0">${LANG==="bn"?"AI চ্যাট শীঘ্রই যুক্ত হবে।":"AI chat coming soon."}</p></div>`;
+    return bar(t("ai")) + `<div class="card" style="text-align:center;padding:34px 22px"><p class="muted" style="margin:0">${LANG==="bn"?"AI চ্যাট শীঘ্রই যুক্ত হবে।":"AI chat coming soon."}</p></div>`;
   },
 
   async admPay(){
@@ -1306,46 +1487,21 @@ const VIEWS = {
     </div>` + list(ps.map(p => `<div class="item"><span style="font-size:14px">${esc(CATS[p.category])} · ${esc(p.institution)} · ${esc(p.year)}</span><button class="btn danger sm" data-act="del" data-col="papers" data-id="${p.id}">${LANG==="bn"?"মুছুন":"Delete"}</button></div>`));
   },
 
-  /* Admin: manage subjects → papers → chapters */
+  /* ============ ADMIN EXAMS — CHAPTER SYSTEM ============ */
   async admExams(){
     if(!isMod()) return denied();
     return bar(t("exams"), "modPanel") + `
     <div class="card">
-      <h3 style="margin:0 0 12px;font-size:16px;font-weight:800">${t("manageChapters")}</h3>
-      <p class="muted" style="margin:0 0 12px;font-size:13px">${LANG==="bn"?"বিষয় ও পত্র নির্বাচন করে অধ্যায় যোগ করুন।":"Select subject & paper, then add chapters."}</p>
-      <div class="chips">
+      <h3 style="margin:0 0 6px;font-size:16px;font-weight:800">${t("manageChapters")}</h3>
+      <p class="muted" style="margin:0 0 14px;font-size:13px">${LANG==="bn"?"বিষয় ও পত্র নির্বাচন করে অধ্যায় যোগ করুন এবং প্রশ্ন দিন।":"Select subject & paper, add chapters and questions."}</p>
+      <div class="chips" id="admSubChips">
         ${Object.keys(EXAM_SUBJECTS).map(s => `<span class="chip" data-act="admSubChip" data-sub="${s}">${s}</span>`).join("")}
       </div>
       <div id="admPaperChips"></div>
-      <div id="admChaptersList"></div>
-    </div>`;
-  },
-  async admChapters(c){
-    if(!isMod()) return denied();
-    const chapters = (await getAll("chapters")).filter(ch => ch.subject === c.subject && ch.paper === c.paper);
-    return bar(c.paper, "admExams") + `
-    <div class="card">
-      <h3 style="margin:0 0 12px;font-size:16px;font-weight:800">${LANG==="bn"?"অধ্যায় যোগ করুন":"Add Chapter"}</h3>
-      <div class="muted" style="font-size:12.5px;margin-bottom:8px">${esc(c.subject)} • ${esc(c.paper)}</div>
-      <input id="chName" placeholder="${t("chapterName")}">
-      <button class="btn" data-act="addChapter" data-subject="${c.subject}" data-paper="${c.paper}" style="width:100%">${t("addChapter")}</button>
     </div>
-    ${list(chapters.map(ch => {
-      const qcnt = ch.questions?.length || 0;
-      return `<div class="item" data-act="nav" data-route="admChapterQuestions" data-ctx="${esc(JSON.stringify({ chapterId: ch.id, subject: c.subject, paper: c.paper }))}">
-        <span>
-          ${esc(ch.name)}<br>
-          <span class="muted" style="font-size:12px">${qcnt} ${t("questionCount")}</span>
-        </span>
-        <span class="row" style="gap:6px">
-          <button class="btn danger sm" data-act="delChapter" data-id="${ch.id}" data-subject="${c.subject}" data-paper="${c.paper}" onclick="event.stopPropagation()">${LANG==="bn"?"মুছুন":"Delete"}</button>
-          <span class="muted" style="font-size:18px">›</span>
-        </span>
-      </div>`;
-    }))}`;
+    <div id="admChaptersList"></div>`;
   },
 
-  /* Admin: add questions to a chapter */
   async admChapterQuestions(c){
     if(!isMod()) return denied();
     const chDoc = await getDoc(doc(db, "chapters", c.chapterId));
@@ -1467,13 +1623,13 @@ async function loadSupport(){
   const el = $("#supList");
   if(!el) return;
   el.innerHTML = ms.map(m => `
-    <div style="padding:12px;border-bottom:1px solid var(--line)">
+    <div style="padding:13px;border-bottom:1px solid var(--line)">
       <div class="row" style="justify-content:space-between">
         <b style="font-size:14px">${esc(m.subject)}</b>
         <span class="badge ${m.status === "replied" ? "approved" : "pending"}">${esc(m.status || "pending")}</span>
       </div>
       <div class="muted" style="margin-top:6px;font-size:13px">${esc(m.message)}</div>
-      ${m.reply ? `<div style="margin-top:8px;padding:10px;background:rgba(106,158,255,.06);border-radius:10px;font-size:13px;border-left:3px solid var(--acc)"><b>${LANG==="bn"?"উত্তর":"Reply"}:</b> ${esc(m.reply)}</div>` : ""}
+      ${m.reply ? `<div style="margin-top:8px;padding:11px;background:rgba(124,158,255,.06);border-radius:11px;font-size:13px;border-left:3px solid var(--acc)"><b>${LANG==="bn"?"উত্তর":"Reply"}:</b> ${esc(m.reply)}</div>` : ""}
     </div>`).join("") || `<p class="muted" style="margin:0">${t("nothing")}</p>`;
 }
 
@@ -1492,7 +1648,7 @@ async function openBuy(){
   $("#modalBox").innerHTML = `
     <h3>${t("buy")} — ৳${esc(payInfo.price)}</h3>
     <p class="muted">${LANG==="bn"?`নিচের নম্বরে ৳${payInfo.price} Send Money করুন:`:`Send ৳${payInfo.price} to the number below:`}</p>
-    <div class="card" style="text-align:center;padding:16px;background:rgba(106,158,255,.06);border-color:rgba(106,158,255,.2)">
+    <div class="card" style="text-align:center;padding:16px;background:rgba(124,158,255,.06);border-color:rgba(124,158,255,.2)">
       <b style="font-size:22px;user-select:text;letter-spacing:1px;color:var(--acc)">${esc(payInfo.number)}</b>
     </div>
     <select id="mth"><option>bKash</option><option>Nagad</option></select>
@@ -1511,7 +1667,6 @@ async function sendTx(){
   alertOk(t("success"), t("paymentSubmitted"), "success");
 }
 
-/* Shuffle */
 function shuffle(arr){
   const a = arr.slice();
   for(let i = a.length - 1; i > 0; i--){
@@ -1521,9 +1676,7 @@ function shuffle(arr){
   return a;
 }
 
-/* Build exam from chapters (randomly select M questions) */
 async function buildExamFromChapters(chapterIds, marks, minutes){
-  /* Gather all questions from all selected chapters */
   let pool = [];
   for(const chId of chapterIds){
     const s = await getDoc(doc(db, "chapters", chId));
@@ -1536,7 +1689,6 @@ async function buildExamFromChapters(chapterIds, marks, minutes){
     await alertOk(t("notEnoughQ"), t("notEnoughQMsg", { n: pool.length, m: marks }), "warn");
     return null;
   }
-  /* Randomly pick `marks` questions */
   const picked = shuffle(pool).slice(0, marks);
   clearInterval(T.tm);
   T = {
@@ -1590,12 +1742,12 @@ function submit(){
   const marks = right - wrong * neg;
   route = "result";
   $("#app").innerHTML = `
-    <div class="card" style="text-align:center;padding:28px 20px;position:relative;overflow:hidden">
-      <div style="position:absolute;top:-30px;left:50%;transform:translateX(-50%);width:200px;height:100px;background:var(--grad);filter:blur(70px);opacity:.12;border-radius:50%"></div>
+    <div class="card" style="text-align:center;padding:30px 22px;position:relative;overflow:hidden">
+      <div style="position:absolute;top:-40px;left:50%;transform:translateX(-50%);width:220px;height:110px;background:var(--grad);filter:blur(75px);opacity:.14;border-radius:50%"></div>
       <div style="position:relative;z-index:1">
         <h2 style="margin:0 0 6px;font-size:22px;font-weight:800">${t("result")}</h2>
         <p style="margin:0;font-size:15px">${t("totalMarks")}: <b style="font-size:22px;color:var(--acc)">${marks.toFixed(2)}</b> / ${T.questions.length}</p>
-        <p class="muted" style="margin:6px 0 16px">${t("correct")}: ${right} | ${t("wrong")}: ${wrong} | ${t("skipped")}: ${skip}</p>
+        <p class="muted" style="margin:6px 0 18px">${t("correct")}: ${right} | ${t("wrong")}: ${wrong} | ${t("skipped")}: ${skip}</p>
         <button class="btn" data-act="nav" data-route="home">${t("goHome")}</button>
       </div>
     </div>` + rows;
@@ -1606,7 +1758,6 @@ function cancelExam(){
   go("home");
 }
 
-/* Admin exam builder (legacy manual exam creation - kept for admission exams) */
 async function startTest(id){
   const s = await getDoc(doc(db, "exams", id));
   if(!s.exists()) return;
@@ -1624,7 +1775,6 @@ async function startTest(id){
   draw();
 }
 
-/* Image picker */
 function pickImage(input, cb){
   const f = input.files[0];
   if(!f) return;
@@ -1770,44 +1920,27 @@ const A = {
     alertOk(t("success"), t("paperAdded"), "success");
     go("admPapers");
   },
-  /* Chapter system actions */
+  /* ============ CHAPTER ACTIONS — FIXED ============ */
   async admSubChip(el){
-    document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
+    document.querySelectorAll("#admSubChips .chip").forEach(c => c.classList.remove("active"));
     el.classList.add("active");
     const sub = el.dataset.sub;
     const papers = EXAM_SUBJECTS[sub] || [];
-    $("#admPaperChips").innerHTML = `<div class="chips" style="margin-top:8px">${papers.map(p => `<span class="chip" data-act="admPaperChip" data-sub="${sub}" data-paper="${p}">${p}</span>`).join("")}</div>`;
+    $("#admPaperChips").innerHTML = `<div class="chips" style="margin-top:10px">${papers.map(p => `<span class="chip" data-act="admPaperChip" data-sub="${sub}" data-paper="${p}">${p}</span>`).join("")}</div>`;
     $("#admChaptersList").innerHTML = "";
   },
   async admPaperChip(el){
+    const subject = el.dataset.sub, paper = el.dataset.paper;
     document.querySelectorAll("#admPaperChips .chip").forEach(c => c.classList.remove("active"));
     el.classList.add("active");
-    const subject = el.dataset.sub, paper = el.dataset.paper;
-    const chapters = (await getAll("chapters")).filter(ch => ch.subject === subject && ch.paper === paper);
-    $("#admChaptersList").innerHTML = `
-      <div class="card" style="margin-top:12px">
-        <h3 style="margin:0 0 12px;font-size:15px;font-weight:800">${t("addChapter")} — ${esc(subject)} ${esc(paper)}</h3>
-        <input id="chName" placeholder="${t("chapterName")}">
-        <button class="btn" data-act="addChapter" data-subject="${subject}" data-paper="${paper}" style="width:100%">${t("addChapter")}</button>
-      </div>
-      <div class="card" style="padding:0;margin-top:12px">
-        ${chapters.length ? chapters.map(ch => {
-          const qcnt = ch.questions?.length || 0;
-          return `<div class="item" data-act="nav" data-route="admChapterQuestions" data-ctx="${esc(JSON.stringify({ chapterId: ch.id, subject, paper }))}">
-            <span>${esc(ch.name)}<br><span class="muted" style="font-size:12px">${qcnt} ${t("questionCount")}</span></span>
-            <span class="row" style="gap:6px">
-              <button class="btn danger sm" data-act="delChapter" data-id="${ch.id}" data-subject="${subject}" data-paper="${paper}" onclick="event.stopPropagation()">${LANG==="bn"?"মুছুন":"Delete"}</button>
-              <span class="muted" style="font-size:18px">›</span>
-            </span>
-          </div>`;
-        }).join("") : `<p class="muted" style="padding:18px;margin:0">${t("noChapters")}</p>`}
-      </div>`;
+    await refreshAdmChapters(subject, paper);
   },
   async addChapter(el){
     const subject = el.dataset.subject, paper = el.dataset.paper;
-    const name = $("#chName").value.trim();
+    const nameEl = $("#chName");
+    if(!nameEl) return alertOk(t("error"), "Chapter input not found", "error");
+    const name = nameEl.value.trim();
     if(!name) return alertOk(t("error"), t("fillAllFields"), "warn");
-    /* prevent duplicate */
     const chapters = await getAll("chapters");
     if(chapters.some(ch => ch.subject === subject && ch.paper === paper && ch.name === name)){
       return alertOk(t("error"), LANG==="bn"?"এই নামে অধ্যায় আছে":"Chapter already exists", "warn");
@@ -1816,24 +1949,29 @@ const A = {
       subject, paper, name, questions: [], createdAt: serverTimestamp()
     });
     alertOk(t("success"), LANG==="bn"?"অধ্যায় যোগ হয়েছে":"Chapter added", "success");
-    /* Refresh paper chip view */
-    const fakeEl = { dataset: { sub: subject, paper } };
-    await A.admPaperChip(fakeEl);
+    await refreshAdmChapters(subject, paper);
   },
   async delChapter(el){
     if(!await alertConfirm(t("confirmDelete"), LANG==="bn"?"এই অধ্যায়ের সব প্রশ্ন মুছে যাবে":"This will delete all questions in the chapter", "warn", t("yesDelete"))) return;
     await deleteDoc(doc(db, "chapters", el.dataset.id));
     alertOk(t("success"), t("deleted"), "success");
-    const fakeEl = { dataset: { sub: el.dataset.subject, paper: el.dataset.paper } };
-    await A.admPaperChip(fakeEl);
+    await refreshAdmChapters(el.dataset.subject, el.dataset.paper);
   },
   rmQImg(){ draftQImg = ""; go(route, ctx); },
   rmOptImg(el){ draftOptImg[Number(el.dataset.idx)] = ""; go(route, ctx); },
   async addChapterQuestion(el){
     const chId = el.dataset.chapter;
-    const q = $("#newQ").value.trim();
+    if(!chId) return alertOk(t("error"), "Chapter ID missing", "error");
+    const qEl = $("#newQ");
+    if(!qEl) return alertOk(t("error"), "Question input not found", "error");
+    const q = qEl.value.trim();
     if(!q) return alertOk(t("error"), LANG==="bn"?"প্রশ্ন লিখুন":"Enter a question", "warn");
-    const opts = [0,1,2,3].map(i => $("#newO"+i).value.trim());
+    const opts = [];
+    for(let i = 0; i < 4; i++){
+      const oEl = $("#newO" + i);
+      if(!oEl) return alertOk(t("error"), "Option input not found", "error");
+      opts.push(oEl.value.trim());
+    }
     if(opts.some(o => !o)) return alertOk(t("error"), t("fillAllFields"), "warn");
     const correctEl = document.querySelector('input[name="correctOpt"]:checked');
     if(!correctEl) return alertOk(t("error"), t("selectCorrect"), "warn");
@@ -1863,13 +2001,11 @@ const A = {
     await updateDoc(ref, { questions: qs });
     go(route, ctx);
   },
-  /* Chapter exam actions */
   async startChapterExam(el){
     const chapterId = el.dataset.chapter;
     const marks = Number(el.dataset.m);
     const time = Number(el.dataset.t);
-    /* Show rules page */
-    go("examRules", { chapterIds: [chapterId], marks, time, back: "cwChapters" });
+    go("examRules", { chapterIds: [chapterId], marks, time, back: el.dataset.back || "exm", bc: JSON.parse(el.dataset.bc || "{}") });
   },
   async toggleChapter(el){
     const chId = el.dataset.chId;
@@ -1879,12 +2015,10 @@ const A = {
     } else {
       selectedChapters = selectedChapters.filter(x => x !== chId);
     }
-    /* Update UI */
     const parent = el.closest(".chk-item");
     if(parent) parent.classList.toggle("sel", el.checked);
     const info = $("#selInfo");
     if(info){
-      /* Sum selected questions */
       let total = 0;
       document.querySelectorAll("#manualChkList input[type=checkbox]:checked").forEach(cb => {
         total += Number(cb.dataset.q || 0);
@@ -1908,59 +2042,6 @@ const A = {
     const started = await buildExamFromChapters(chapters, marks, time);
     if(!started) go("exm");
   },
-  async startExamBuilder(){
-    const type = $("#et").value;
-    const title = $("#etl").value.trim();
-    const subject = $("#es").value.trim();
-    const institution = $("#ei").value.trim();
-    const minutes = Number($("#em").value) || 60;
-    const neg = Number($("#en").value) || 0.25;
-    if(!title) return alertOk(t("error"), t("fillAllFields"), "warn");
-    if(type === "exam" && !subject) return alertOk(t("error"), t("fillAllFields"), "warn");
-    if(type === "admission" && !institution) return alertOk(t("error"), t("fillAllFields"), "warn");
-    draftExam = { type, title, subject, institution, minutes, neg, questions: [] };
-    draftQImg = ""; draftOptImg = ["","","",""];
-    go("admExamBuilder");
-  },
-  async addQuestionToDraft(){
-    if(!draftExam) return;
-    const q = $("#newQ").value.trim();
-    if(!q) return alertOk(t("error"), LANG==="bn"?"প্রশ্ন লিখুন":"Enter a question", "warn");
-    const opts = [0,1,2,3].map(i => $("#newO"+i).value.trim());
-    if(opts.some(o => !o)) return alertOk(t("error"), t("fillAllFields"), "warn");
-    const correctEl = document.querySelector('input[name="correctOpt"]:checked');
-    if(!correctEl) return alertOk(t("error"), t("selectCorrect"), "warn");
-    const a = Number(correctEl.value);
-    const entry = { q, o: opts, a };
-    if(draftQImg) entry.img = draftQImg;
-    if(draftOptImg.some(x => x)) entry.oimg = draftOptImg.slice();
-    draftExam.questions.push(entry);
-    draftQImg = ""; draftOptImg = ["","","",""];
-    alertOk(t("success"), t("questionAdded"), "success");
-    go("admExamBuilder");
-  },
-  async removeDraftQ(el){
-    if(!draftExam) return;
-    draftExam.questions.splice(Number(el.dataset.idx), 1);
-    go("admExamBuilder");
-  },
-  async saveExam(){
-    if(!draftExam) return;
-    if(!draftExam.questions.length) return alertOk(t("error"), t("atLeastOneQuestion"), "warn");
-    await addDoc(collection(db, "exams"), {
-      type: draftExam.type, subject: draftExam.subject, institution: draftExam.institution,
-      title: draftExam.title, minutes: draftExam.minutes, neg: draftExam.neg,
-      questions: draftExam.questions, createdAt: serverTimestamp()
-    });
-    draftExam = null;
-    alertOk(t("success"), t("examCreated"), "success");
-    go("admExams");
-  },
-  async cancelExamBuilder(){
-    if(!await alertConfirm(t("cancel"), LANG==="bn"?"খসড়া বাতিল করবেন?":"Discard draft?", "warn", t("yesDelete"))) return;
-    draftExam = null;
-    go("admExams");
-  },
   async saveSettings(){
     await setDoc(doc(db, "settings", "payment"), { price: Number($("#sp").value) || 100, number: $("#sn").value.trim() });
     alertOk(t("success"), t("saved"), "success");
@@ -1979,6 +2060,32 @@ const A = {
     }
   }
 };
+
+/* ============ REFRESH ADM CHAPTERS VIEW ============ */
+async function refreshAdmChapters(subject, paper){
+  const chapters = (await getAll("chapters")).filter(ch => ch.subject === subject && ch.paper === paper);
+  $("#admChaptersList").innerHTML = `
+    <div class="card">
+      <h3 style="margin:0 0 12px;font-size:16px;font-weight:800">${t("addChapter")} — ${esc(subject)} · ${esc(paper)}</h3>
+      <input id="chName" placeholder="${t("chapterName")}">
+      <button class="btn" data-act="addChapter" data-subject="${subject}" data-paper="${paper}" style="width:100%">${t("addChapter")}</button>
+    </div>
+    <div class="card" style="padding:0">
+      ${chapters.length ? chapters.map(ch => {
+        const qcnt = ch.questions?.length || 0;
+        return `<div class="chapter-card" data-act="nav" data-route="admChapterQuestions" data-ctx="${esc(JSON.stringify({ chapterId: ch.id, subject, paper }))}">
+          <div class="ch-info">
+            <div class="ch-name">${esc(ch.name)}</div>
+            <div class="ch-meta">${qcnt} ${t("questionCount")}</div>
+          </div>
+          <div class="ch-acts">
+            <button class="btn danger sm" data-act="delChapter" data-id="${ch.id}" data-subject="${subject}" data-paper="${paper}" onclick="event.stopPropagation()">${LANG==="bn"?"মুছুন":"Delete"}</button>
+            <span class="muted" style="font-size:18px">›</span>
+          </div>
+        </div>`;
+      }).join("") : `<p class="muted" style="padding:20px;margin:0">${t("noChapters")}</p>`}
+    </div>`;
+}
 
 /* Drawer */
 function openDrawer(){ $("#drawer").classList.add("open"); $("#drawerOverlay").classList.add("open"); }
