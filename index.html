@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<title>Backbencher</title>
+<title>Backbencher — Premium Learning</title>
 <style>
 :root{
   --bg:#0a0c12;--bg2:#101320;--card:#161a28;--card2:#1c2134;
@@ -38,6 +38,146 @@ body{
   transition:background .35s,color .35s;
 }
 input,select,textarea{user-select:text;-webkit-user-select:text}
+
+/* ============ LOGIN PAGE ============ */
+.login-wrap{
+  min-height:100vh;display:flex;align-items:center;justify-content:center;
+  padding:24px;position:relative;overflow:hidden;
+}
+.login-bg{
+  position:absolute;inset:0;z-index:0;pointer-events:none;
+}
+.login-bg .orb{
+  position:absolute;border-radius:50%;filter:blur(90px);opacity:.5;
+  animation:float 14s ease-in-out infinite;
+}
+.login-bg .orb.o1{width:420px;height:420px;background:linear-gradient(135deg,#6a9eff,#a06aff);top:-140px;left:-120px;opacity:.22}
+.login-bg .orb.o2{width:380px;height:380px;background:linear-gradient(135deg,#a06aff,#ff6a9e);bottom:-140px;right:-120px;opacity:.18;animation-delay:-4s}
+.login-bg .orb.o3{width:260px;height:260px;background:linear-gradient(135deg,#3ecf8e,#6a9eff);top:40%;right:20%;opacity:.1;animation-delay:-8s}
+@keyframes float{
+  0%,100%{transform:translate(0,0) scale(1)}
+  33%{transform:translate(30px,-30px) scale(1.08)}
+  66%{transform:translate(-20px,20px) scale(.94)}
+}
+.login-grid{
+  position:absolute;inset:0;z-index:0;pointer-events:none;
+  background-image:linear-gradient(rgba(106,158,255,.04) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(106,158,255,.04) 1px,transparent 1px);
+  background-size:52px 52px;
+  mask-image:radial-gradient(ellipse 70% 60% at 50% 50%,#000 40%,transparent 100%);
+  -webkit-mask-image:radial-gradient(ellipse 70% 60% at 50% 50%,#000 40%,transparent 100%);
+}
+.login-card{
+  position:relative;z-index:2;width:100%;max-width:440px;
+  background:linear-gradient(160deg,rgba(22,26,40,.9),rgba(28,33,52,.85));
+  backdrop-filter:blur(24px) saturate(1.3);
+  -webkit-backdrop-filter:blur(24px) saturate(1.3);
+  border:1px solid rgba(106,158,255,.18);
+  border-radius:28px;
+  padding:44px 36px 38px;
+  box-shadow:0 32px 80px rgba(0,0,0,.55),0 0 60px rgba(106,158,255,.1),inset 0 1px 0 rgba(255,255,255,.06);
+  animation:loginIn .7s cubic-bezier(.22,1,.36,1);
+  text-align:center;
+}
+[data-theme="light"] .login-card{
+  background:linear-gradient(160deg,rgba(255,255,255,.95),rgba(248,249,253,.9));
+  border-color:rgba(59,110,245,.2);
+  box-shadow:0 32px 80px rgba(20,24,36,.14),0 0 60px rgba(59,110,245,.08),inset 0 1px 0 rgba(255,255,255,.8);
+}
+@keyframes loginIn{
+  from{opacity:0;transform:translateY(28px) scale(.96)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+.login-card::before{
+  content:'';position:absolute;inset:-1px;border-radius:28px;padding:1px;
+  background:linear-gradient(135deg,rgba(106,158,255,.5),transparent 40%,transparent 60%,rgba(160,106,255,.4));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;
+  pointer-events:none;opacity:.7;
+}
+.login-logo{
+  width:84px;height:84px;margin:0 auto 22px;
+  border-radius:26px;
+  background:var(--grad);
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 18px 48px rgba(106,158,255,.45),inset 0 2px 0 rgba(255,255,255,.25);
+  position:relative;
+  animation:logoPulse 3.5s ease-in-out infinite;
+}
+.login-logo::after{
+  content:'';position:absolute;inset:-6px;border-radius:32px;
+  background:var(--grad);filter:blur(20px);opacity:.4;z-index:-1;
+}
+@keyframes logoPulse{
+  0%,100%{transform:scale(1)}
+  50%{transform:scale(1.04)}
+}
+.login-logo svg{width:40px;height:40px;stroke:#fff;fill:none;stroke-width:1.8}
+.login-brand{
+  font-size:26px;font-weight:800;letter-spacing:-.6px;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;color:transparent;
+  margin:0 0 6px;
+}
+.login-tag{
+  font-size:13.5px;color:var(--mut);margin:0 0 28px;
+  font-weight:500;letter-spacing:.2px;
+}
+.login-features{
+  display:flex;flex-direction:column;gap:10px;margin:0 0 28px;text-align:left;
+}
+.login-feat{
+  display:flex;align-items:center;gap:12px;
+  padding:11px 14px;border-radius:14px;
+  background:rgba(106,158,255,.05);
+  border:1px solid rgba(106,158,255,.12);
+  transition:all .3s;
+  animation:featIn .6s cubic-bezier(.22,1,.36,1) backwards;
+}
+.login-feat:nth-child(1){animation-delay:.15s}
+.login-feat:nth-child(2){animation-delay:.25s}
+.login-feat:nth-child(3){animation-delay:.35s}
+@keyframes featIn{
+  from{opacity:0;transform:translateX(-14px)}
+  to{opacity:1;transform:translateX(0)}
+}
+.login-feat:hover{
+  background:rgba(106,158,255,.09);
+  border-color:rgba(106,158,255,.28);
+  transform:translateX(4px);
+}
+.login-feat .f-ico{
+  width:34px;height:34px;border-radius:10px;flex-shrink:0;
+  background:var(--grad2);
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 4px 14px rgba(79,124,255,.3);
+}
+.login-feat .f-ico svg{width:17px;height:17px;stroke:#fff;fill:none;stroke-width:2.2}
+.login-feat .f-txt{font-size:13.5px;font-weight:600;line-height:1.4}
+.login-feat .f-txt small{display:block;font-size:11.5px;color:var(--mut);font-weight:500;margin-top:1px}
+.login-btn{
+  width:100%;padding:16px;font-size:15.5px;font-weight:800;
+  border-radius:16px;border:0;cursor:pointer;
+  background:var(--grad2);color:#fff;
+  box-shadow:0 12px 32px rgba(79,124,255,.4);
+  transition:all .3s cubic-bezier(.22,1,.36,1);
+  position:relative;overflow:hidden;
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  font-family:inherit;
+}
+.login-btn::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(255,255,255,.25),transparent 55%);
+  opacity:0;transition:opacity .3s;
+}
+.login-btn:hover{transform:translateY(-3px);box-shadow:0 18px 44px rgba(79,124,255,.55)}
+.login-btn:hover::before{opacity:1}
+.login-btn:active{transform:translateY(-1px) scale(.99)}
+.login-btn svg{width:20px;height:20px;flex-shrink:0}
+.login-foot{
+  margin-top:22px;font-size:11.5px;color:var(--mut);line-height:1.6;
+}
+.login-foot b{color:var(--acc);font-weight:700}
 
 /* Header */
 header{
@@ -326,95 +466,40 @@ iframe{width:100%;height:78vh;border:0;border-radius:var(--r2);background:#fff;b
 .alert-btns .btn{flex:1;padding:12px}
 
 /* Countdown */
-.countdown{
-  display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px;
-}
+.countdown{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
 .cd-box{
   background:var(--bg2);border:1px solid var(--line);
   border-radius:14px;padding:12px 10px;min-width:64px;
   text-align:center;position:relative;overflow:hidden;
 }
-.cd-box::before{
-  content:'';position:absolute;top:0;left:0;right:0;height:2px;
-  background:var(--grad);opacity:.7;
-}
+.cd-box::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--grad);opacity:.7}
 .cd-num{
   font-size:22px;font-weight:800;font-variant-numeric:tabular-nums;
   background:var(--grad);-webkit-background-clip:text;background-clip:text;
-  -webkit-text-fill-color:transparent;color:transparent;
-  line-height:1.2;
+  -webkit-text-fill-color:transparent;color:transparent;line-height:1.2;
 }
 .cd-lbl{font-size:10.5px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.5px;margin-top:4px}
 
-/* Marks picker */
-.marks-grid{
-  display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px;
-}
-.marks-btn{
-  background:var(--bg2);border:1.5px solid var(--line);
-  border-radius:14px;padding:14px 6px;
-  text-align:center;cursor:pointer;
-  transition:all .25s cubic-bezier(.22,1,.36,1);
-  position:relative;overflow:hidden;
-}
-.marks-btn:hover{
-  border-color:var(--acc);transform:translateY(-2px);
-  box-shadow:0 8px 20px rgba(106,158,255,.15);
-}
-.marks-btn.sel{
-  background:var(--grad2);border-color:transparent;color:#fff;
-  box-shadow:0 8px 24px rgba(79,124,255,.35);
-}
-.marks-btn .m-num{font-size:20px;font-weight:800;line-height:1.1}
-.marks-btn .m-lbl{font-size:11px;font-weight:600;opacity:.75;margin-top:2px}
-.marks-btn.sel .m-lbl{opacity:.9}
-.marks-btn .m-time{font-size:10px;font-weight:600;opacity:.6;margin-top:4px}
-
 /* User detail row */
-.detail-row{
-  display:flex;justify-content:space-between;padding:10px 0;
-  border-bottom:1px solid var(--line);font-size:14px;
-}
+.detail-row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
 .detail-row:last-child{border-bottom:0}
 .detail-row .dl{color:var(--mut);font-weight:600}
 .detail-row .dv{font-weight:700;text-align:right}
 
 /* Exam Builder */
-.q-card{
-  background:var(--bg2);border:1px solid var(--line);
-  border-radius:16px;padding:16px;margin-bottom:12px;
-  position:relative;transition:border-color .25s;
-}
+.q-card{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px;position:relative;transition:border-color .25s}
 .q-card:hover{border-color:rgba(106,158,255,.3)}
-.q-num{
-  position:absolute;top:-10px;left:14px;
-  background:var(--grad2);color:#fff;font-size:11px;font-weight:800;
-  padding:3px 10px;border-radius:99px;
-  box-shadow:0 4px 12px rgba(79,124,255,.3);
-}
+.q-num{position:absolute;top:-10px;left:14px;background:var(--grad2);color:#fff;font-size:11px;font-weight:800;padding:3px 10px;border-radius:99px;box-shadow:0 4px 12px rgba(79,124,255,.3)}
 .q-opt-row{display:flex;align-items:center;gap:8px;margin:6px 0}
 .q-opt-row input[type="radio"]{width:20px;height:20px;flex-shrink:0;accent-color:var(--ok);cursor:pointer}
 .q-opt-row input[type="text"]{margin:0;flex:1}
-.q-opt-row .opt-letter{
-  width:26px;height:26px;border-radius:8px;
-  background:var(--card2);display:flex;align-items:center;justify-content:center;
-  font-size:12px;font-weight:800;color:var(--mut);flex-shrink:0;
-}
+.q-opt-row .opt-letter{width:26px;height:26px;border-radius:8px;background:var(--card2);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:var(--mut);flex-shrink:0}
 
-/* Exam info alert premium */
-.exam-type-card{
-  display:flex;gap:12px;margin:14px 0;
-}
-.exam-type-opt{
-  flex:1;background:var(--bg2);border:1.5px solid var(--line);
-  border-radius:16px;padding:16px 12px;text-align:center;cursor:pointer;
-  transition:all .25s;position:relative;overflow:hidden;
-}
+/* Exam type chooser */
+.exam-type-card{display:flex;gap:12px;margin:14px 0}
+.exam-type-opt{flex:1;background:var(--bg2);border:1.5px solid var(--line);border-radius:16px;padding:16px 12px;text-align:center;cursor:pointer;transition:all .25s;position:relative;overflow:hidden}
 .exam-type-opt:hover{border-color:var(--acc);transform:translateY(-2px)}
-.exam-type-opt.sel{
-  border-color:var(--acc);background:rgba(106,158,255,.1);
-  box-shadow:0 0 20px rgba(106,158,255,.15);
-}
+.exam-type-opt.sel{border-color:var(--acc);background:rgba(106,158,255,.1);box-shadow:0 0 20px rgba(106,158,255,.15)}
 .exam-type-opt .et-title{font-weight:800;font-size:14px;margin-bottom:4px}
 .exam-type-opt .et-desc{font-size:11.5px;color:var(--mut);line-height:1.5}
 
@@ -439,9 +524,12 @@ iframe{width:100%;height:78vh;border:0;border-radius:var(--r2);background:#fff;b
   .nav{grid-template-columns:repeat(8,1fr)}
   .drawer{width:280px}
   .alert-box{padding:28px 22px}
-  .marks-grid{grid-template-columns:repeat(3,1fr)}
   .cd-box{min-width:56px;padding:10px 8px}
   .cd-num{font-size:18px}
+  .login-card{padding:36px 26px 32px}
+  .login-logo{width:72px;height:72px;border-radius:22px}
+  .login-logo svg{width:34px;height:34px}
+  .login-brand{font-size:22px}
 }
 </style>
 </head>
@@ -532,17 +620,6 @@ const ADM_INST = ["ঢাবি","রাবি","চবি","জাবি","শ�
 const SUBJECTS = ["Physics","Chemistry","Math","Biology","ICT"];
 const BN = ["ক","খ","গ","ঘ"];
 
-/* Marks options and auto-time mapping */
-const MARKS_OPTIONS = [
-  { m: 10, t: 10 },
-  { m: 20, t: 15 },
-  { m: 30, t: 20 },
-  { m: 45, t: 30 },
-  { m: 50, t: 35 },
-  { m: 60, t: 40 },
-  { m: 100, t: 60 }
-];
-
 const ERR = {
   "auth/unauthorized-domain": "Firebase → Authentication → Settings → Authorized domains-এ xbackbenchers1-creator.github.io যোগ করুন।",
   "auth/operation-not-allowed": "Firebase → Authentication → Sign-in method-এ Google চালু করুন।",
@@ -602,17 +679,10 @@ const I18N = {
     messageSent:"মেসেজ পাঠানো হয়েছে",accessGranted:"অ্যাক্সেস দেওয়া হয়েছে",
     accountDeleted:"অ্যাকাউন্ট ডিলিট হয়েছে",
     modPanel:"মডারেটর প্যানেল",modHint:"আপনি মডারেটর হিসেবে পরীক্ষা ও প্রশ্নপত্র যোগ করতে পারবেন।",
-    chooseMarks:"কত মার্কের পরীক্ষা দিতে চান?",
-    chooseMarksDesc:"নিচ থেকে মার্ক সিলেক্ট করুন, স্বয়ংক্রিয়ভাবে সময় সেট হবে।",
-    availableQuestions:"উপলব্ধ প্রশ্ন",
-    startNow:"পরীক্ষা শুরু করুন",
-    autoTime:"স্বয়ংক্রিয় সময়",
-    minutes:"মিনিট",
     cancelExam:"বাতিল করুন",
     cancelExamConfirm:"পরীক্ষা বাতিল করবেন?",
     cancelExamWarn:"আপনার সব উত্তর মুছে যাবে।",
     yesCancel:"হ্যাঁ, বাতিল",
-    keepGoing:"চালিয়ে যান",
     days:"দিন",hours:"ঘন্টা",mins:"মিনিট",secs:"সেকেন্ড",
     approvedOn:"Approved হয়েছে",
     lockedOn:"লক হবে",
@@ -622,16 +692,21 @@ const I18N = {
     status:"স্ট্যাটাস",
     active:"সক্রিয়",
     locked:"লক",
-    viewProfile:"প্রোফাইল দেখুন",
-    notEnoughQuestions:"পর্যাপ্ত প্রশ্ন নেই",
-    notEnoughQuestionsMsg:"এই পরীক্ষায় {n}টি প্রশ্ন আছে, আপনি {m}টি চেয়েছেন।",
     examTypeTitle:"পরীক্ষার ধরন নির্বাচন করুন",
     examTypeDesc:"আপনি কোন ধরনের পরীক্ষা তৈরি করতে চান?",
     examSubjectTitle:"Exam (বিষয়/অধ্যায়)",
     examSubjectDesc:"বিষয়ভিত্তিক পরীক্ষা, যেমন Physics, Chemistry",
     examAdmissionTitle:"Admission (বিশ্ববিদ্যালয়)",
     examAdmissionDesc:"বিশ্ববিদ্যালয় ভর্তি পরীক্ষা, যেমন ঢাবি, রাবি",
-    continueBtn:"চালিয়ে যান"
+    continueBtn:"চালিয়ে যান",
+    loginFeature1:"প্রশ্নব্যাংক ও পরীক্ষা",
+    loginFeature1Sub:"ইঞ্জিনিয়ারিং, মেডিকেল, বিশ্ববিদ্যালয়",
+    loginFeature2:"স্মার্ট পরীক্ষা সিস্টেম",
+    loginFeature2Sub:"টাইমার, নেগেটিভ মার্কিং, ফলাফল",
+    loginFeature3:"সব ডিভাইসে সিঙ্ক",
+    loginFeature3Sub:"মোবাইল, ট্যাব, ডেস্কটপ",
+    loginTag:"প্রিমিয়াম লার্নিং প্ল্যাটফর্ম",
+    loginFoot:"সাইন ইন করলে আপনি আমাদের শর্তাবলি মেনে নিচ্ছেন"
   },
   en:{
     profile:"Profile",payHistory:"Payment History",support:"Support",theme:"Dark / Light",
@@ -681,17 +756,10 @@ const I18N = {
     messageSent:"Message sent",accessGranted:"Access granted",
     accountDeleted:"Account deleted",
     modPanel:"Moderator Panel",modHint:"As a moderator you can add exams and papers.",
-    chooseMarks:"How many marks do you want?",
-    chooseMarksDesc:"Select marks below, time will be set automatically.",
-    availableQuestions:"Available questions",
-    startNow:"Start Exam",
-    autoTime:"Auto time",
-    minutes:"minutes",
     cancelExam:"Cancel",
     cancelExamConfirm:"Cancel exam?",
     cancelExamWarn:"All your answers will be lost.",
     yesCancel:"Yes, Cancel",
-    keepGoing:"Keep Going",
     days:"Days",hours:"Hours",mins:"Mins",secs:"Secs",
     approvedOn:"Approved on",
     lockedOn:"Locks on",
@@ -701,16 +769,21 @@ const I18N = {
     status:"Status",
     active:"Active",
     locked:"Locked",
-    viewProfile:"View Profile",
-    notEnoughQuestions:"Not enough questions",
-    notEnoughQuestionsMsg:"This exam has {n} questions, you requested {m}.",
     examTypeTitle:"Select Exam Type",
     examTypeDesc:"What type of exam do you want to create?",
     examSubjectTitle:"Exam (Subject/Chapter)",
     examSubjectDesc:"Subject-based exam, e.g. Physics, Chemistry",
     examAdmissionTitle:"Admission (University)",
     examAdmissionDesc:"University admission exam, e.g. DU, RU",
-    continueBtn:"Continue"
+    continueBtn:"Continue",
+    loginFeature1:"Question Bank & Exams",
+    loginFeature1Sub:"Engineering, Medical, University",
+    loginFeature2:"Smart Exam System",
+    loginFeature2Sub:"Timer, Negative marking, Results",
+    loginFeature3:"Sync Across Devices",
+    loginFeature3Sub:"Mobile, Tablet, Desktop",
+    loginTag:"Premium Learning Platform",
+    loginFoot:"By signing in you agree to our terms"
   }
 };
 let LANG = localStorage.getItem("bb_lang") || "bn";
@@ -882,24 +955,55 @@ function startCountdowns(){
   countdownTimer = setInterval(tick, 1000);
 }
 
-/* Login */
+/* ============ PREMIUM LOGIN PAGE ============ */
 function renderLogin(){
   $("#who").textContent = "";
+  document.body.style.overflow = "";
   $("#app").innerHTML = `
-    <div style="display:flex;align-items:center;justify-content:center;min-height:70vh">
-      <div class="card" style="text-align:center;padding:44px 30px;max-width:430px;width:100%;position:relative;overflow:hidden">
-        <div style="position:absolute;top:-70px;right:-70px;width:180px;height:180px;background:var(--grad);filter:blur(90px);opacity:.18;border-radius:50%"></div>
-        <div style="position:absolute;bottom:-70px;left:-70px;width:180px;height:180px;background:var(--grad);filter:blur(90px);opacity:.12;border-radius:50%"></div>
-        <div style="position:relative;z-index:1">
-          <div style="width:72px;height:72px;margin:0 auto 20px;border-radius:22px;background:var(--grad);display:flex;align-items:center;justify-content:center;box-shadow:0 14px 36px rgba(106,158,255,.4)">
-            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
-          </div>
-          <h2 style="margin:0 0 6px;font-size:25px;font-weight:800;letter-spacing:-.6px">${t("welcome")}</h2>
-          <p class="muted" style="margin:0 0 26px;font-size:14px">${LANG === "bn" ? "শেখা শুরু করতে Google দিয়ে সাইন ইন করুন" : "Sign in with Google to start learning"}</p>
-          <button class="btn" data-act="login" style="width:100%;padding:15px;font-size:15px">${t("login")}</button>
+  <div class="login-wrap">
+    <div class="login-bg">
+      <div class="orb o1"></div>
+      <div class="orb o2"></div>
+      <div class="orb o3"></div>
+    </div>
+    <div class="login-grid"></div>
+    <div class="login-card">
+      <div class="login-logo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+          <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+        </svg>
+      </div>
+      <h1 class="login-brand">Backbencher</h1>
+      <p class="login-tag">${t("loginTag")}</p>
+
+      <div class="login-features">
+        <div class="login-feat">
+          <div class="f-ico"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>
+          <div class="f-txt">${t("loginFeature1")}<small>${t("loginFeature1Sub")}</small></div>
+        </div>
+        <div class="login-feat">
+          <div class="f-ico"><svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div>
+          <div class="f-txt">${t("loginFeature2")}<small>${t("loginFeature2Sub")}</small></div>
+        </div>
+        <div class="login-feat">
+          <div class="f-ico"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
+          <div class="f-txt">${t("loginFeature3")}<small>${t("loginFeature3Sub")}</small></div>
         </div>
       </div>
-    </div>`;
+
+      <button class="login-btn" data-act="login">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/>
+          <polyline points="10 17 15 12 10 7"/>
+          <line x1="15" y1="12" x2="3" y2="12"/>
+        </svg>
+        ${t("login")}
+      </button>
+
+      <p class="login-foot">${t("loginFoot")}</p>
+    </div>
+  </div>`;
 }
 
 /* Auth */
@@ -1129,6 +1233,7 @@ const VIEWS = {
     return bar(c.title, "prqYear", { cat: c.cat, inst: c.inst }) + `<iframe src="${esc(c.url)}#toolbar=0"></iframe>`;
   },
 
+  /* ===== EXAM SYSTEM (restored to previous style) ===== */
   async exm(){
     if(!hasAccess()) return bar(t("exam")) + locked();
     const ex = await getAll("exams");
@@ -1138,7 +1243,7 @@ const VIEWS = {
   async exmList(c){
     if(!hasAccess()) return bar(c.subject, "exm") + locked();
     const ex = (await getAll("exams")).filter(e => (e.type || "exam") === "exam" && e.subject === c.subject);
-    return bar(c.subject, "exm") + list(ex.map(e => item(`${e.title} (${e.questions?.length || 0} ${LANG==="bn"?"প্রশ্ন":"Q"})`, "marksPicker", { id: e.id, back: "exmList", bc: { subject: c.subject } }, t("start"))));
+    return bar(c.subject, "exm") + list(ex.map(e => item(e.title, "rules", { id: e.id, back: "exmList", bc: { subject: c.subject } }, t("start"))));
   },
 
   async adm(){
@@ -1150,46 +1255,8 @@ const VIEWS = {
   async admList(c){
     if(!hasAccess()) return bar(c.inst, "adm") + locked();
     const ex = (await getAll("exams")).filter(e => e.type === "admission" && e.institution === c.inst);
-    return bar(c.inst, "adm") + list(ex.map(e => item(`${e.title} (${e.questions?.length || 0} ${LANG==="bn"?"প্রশ্ন":"Q"})`, "marksPicker", { id: e.id, back: "admList", bc: { inst: c.inst } }, t("start"))));
+    return bar(c.inst, "adm") + list(ex.map(e => item(e.title, "rules", { id: e.id, back: "admList", bc: { inst: c.inst } }, t("start"))));
   },
-
-  async marksPicker(c){
-    if(!hasAccess()) return bar(t("exam"), "home") + locked();
-    const e = await getExam(c.id);
-    const totalQ = e.questions?.length || 0;
-    const opts = MARKS_OPTIONS.filter(o => o.m <= totalQ);
-    return bar(e.title, c.back || "home", c.bc || {}) + `
-    <div class="card">
-      <div style="text-align:center;margin-bottom:6px">
-        <h3 style="margin:0;font-size:18px;font-weight:800">${t("chooseMarks")}</h3>
-        <p class="muted" style="margin:6px 0 0;font-size:13px">${t("chooseMarksDesc")}</p>
-      </div>
-      <div style="text-align:center;margin-top:10px">
-        <span class="badge">${t("availableQuestions")}: ${totalQ}</span>
-      </div>
-      ${opts.length === 0
-        ? `<p class="muted" style="text-align:center;margin-top:16px">${t("notEnoughQuestions")}</p>`
-        : `<div class="marks-grid" id="marksGrid">
-            ${opts.map(o => `
-              <div class="marks-btn" data-act="pickMarks" data-id="${e.id}" data-m="${o.m}" data-t="${o.t}" data-back="${c.back || "home"}" data-bc='${esc(JSON.stringify(c.bc || {}))}'>
-                <div class="m-num">${o.m}</div>
-                <div class="m-lbl">${t("totalMarks").split(" ")[0]}</div>
-                <div class="m-time">${o.t} ${t("minutes")}</div>
-              </div>`).join("")}
-          </div>`}
-    </div>
-    <div class="card">
-      <h3 style="margin:0 0 8px;font-size:15px;font-weight:800">${t("rules")}</h3>
-      <ul style="line-height:1.9;margin:0;padding-left:20px;font-size:13.5px">
-        <li>${LANG==="bn"?"প্রশ্ন র‍্যান্ডমলি নির্বাচিত হবে":"Questions are randomly selected"}</li>
-        <li>${LANG==="bn"?"প্রতি সঠিক উত্তরে ১ মার্ক":"Each correct answer = 1 mark"}</li>
-        <li>${LANG==="bn"?"প্রতি ভুল উত্তরে":"Negative marking"}: ${e.neg ?? 0.25}</li>
-        <li>${LANG==="bn"?"সময় স্বয়ংক্রিয়ভাবে সেট হবে":"Time is set automatically"}</li>
-        <li>${LANG==="bn"?"মাঝপথে বাতিল বা জমা দিতে পারবেন":"You can cancel or submit anytime"}</li>
-      </ul>
-    </div>`;
-  },
-
   async rules(c){
     if(!hasAccess()) return bar(t("exam"), "home") + locked();
     const e = await getExam(c.id);
@@ -1204,6 +1271,8 @@ const VIEWS = {
           <li>${LANG==="bn"?"প্রশ্ন সংখ্যা":"Questions"}: <b>${e.questions.length} MCQ</b></li>
           <li>${LANG==="bn"?"প্রতিটি প্রশ্নের মান ১":"Each question = 1 mark"}</li>
           <li>${LANG==="bn"?"প্রতি ভুল উত্তরে":"Negative marking"}: <b>${e.neg ?? 0.25}</b></li>
+          <li>${LANG==="bn"?"সঠিক উত্তরে টিক দিন":"Select the correct answer"}</li>
+          <li>${LANG==="bn"?"সময় শেষ হলে পরীক্ষা নিজে থেকে জমা হবে":"Auto-submit when time ends"}</li>
         </ul>
       </div>
       <label class="row" style="cursor:pointer;padding:12px;background:rgba(255,255,255,.02);border-radius:12px;border:1px solid var(--line);margin-bottom:14px">
@@ -1414,38 +1483,21 @@ async function sendTx(){
   alertOk(t("success"), t("paymentSubmitted"), "success");
 }
 
-/* Shuffle */
-function shuffle(arr){
-  const a = arr.slice();
-  for(let i = a.length - 1; i > 0; i--){
-    const j = Math.floor(Math.random() * (i + 1));
-    [a[i], a[j]] = [a[j], a[i]];
-  }
-  return a;
-}
-
-/* Test — random selection & auto-time */
-async function startTestFromMarks(id, marks){
+/* ===== Test (previous style: fixed marks, all questions) ===== */
+async function startTest(id){
   const e = await getExam(id);
-  const total = e.questions?.length || 0;
-  const opt = MARKS_OPTIONS.find(o => o.m === marks);
-  if(!opt || total < marks){
-    return alertOk(t("error"), t("notEnoughQuestionsMsg", {n: total, m: marks}), "warn");
-  }
-  const picked = shuffle(e.questions).slice(0, marks);
   clearInterval(T.tm);
   T = {
-    e: { ...e, title: e.title + ` • ${marks} ${LANG==="bn"?"প্রশ্ন":"Q"}`, neg: e.neg, minutes: opt.t },
-    questions: picked,
-    ans: Array(picked.length).fill(-1),
+    e,
+    questions: e.questions,
+    ans: Array(e.questions.length).fill(-1),
     idx: 0,
-    end: Date.now() + opt.t * 60000
+    end: Date.now() + e.minutes * 60000
   };
   route = "test";
   T.tm = setInterval(tick, 1000);
   draw();
 }
-
 function draw(){
   const n = T.questions.length, q = T.questions[T.idx], cur = T.ans[T.idx];
   $("#app").innerHTML = `
@@ -1493,7 +1545,6 @@ function submit(){
       </div>
     </div>` + rows;
 }
-
 function cancelExam(){
   clearInterval(T.tm);
   T = {};
@@ -1533,7 +1584,7 @@ function chooseExamTypeModal(){
   });
 }
 
-/* Read exam basic info (from admExams form) */
+/* Read exam basic info */
 function readExamBasic(){
   const title = $("#etl").value.trim();
   const minutes = Number($("#em").value) || 60;
@@ -1559,8 +1610,7 @@ const A = {
   closeModal: () => { $("#modal").style.display = "none"; },
   sendTx: () => sendTx(),
   agree: el => { const sb = $("#startBtn"); if(sb) sb.disabled = !el.checked; },
-  start: el => startTestFromMarks(el.dataset.id, 0), // legacy — not used
-  pickMarks: el => startTestFromMarks(el.dataset.id, Number(el.dataset.m)),
+  start: el => startTest(el.dataset.id),
   pick: el => { T.ans[T.idx] = +el.dataset.id; draw(); },
   prev: () => { T.idx = Math.max(0, T.idx - 1); draw(); },
   next: () => { T.idx = Math.min(T.questions.length - 1, T.idx + 1); draw(); },
