@@ -9,7 +9,6 @@
   --bg:#0a0c12;--bg2:#101320;--card:#161a28;--card2:#1c2134;
   --fg:#f0f2f8;--mut:#8b93a7;--acc:#6a9eff;--acc2:#4f7cff;
   --ok:#3ecf8e;--bad:#ff5e6c;--warn:#ffcc66;--line:#242a3d;
-  --glow:0 0 24px rgba(106,158,255,.18);
   --r:18px;--r2:14px;
   --grad:linear-gradient(135deg,#6a9eff 0%,#a06aff 100%);
   --grad2:linear-gradient(135deg,#6a9eff 0%,#4f7cff 100%);
@@ -22,7 +21,6 @@
   --bg:#f4f6fb;--bg2:#e9ecf5;--card:#ffffff;--card2:#f8f9fd;
   --fg:#141824;--mut:#5c657a;--acc:#3b6ef5;--acc2:#2b5ce0;
   --ok:#149c6a;--bad:#e5454f;--warn:#c98a00;--line:#dfe4ef;
-  --glow:0 0 24px rgba(59,110,245,.14);
   --grad:linear-gradient(135deg,#3b6ef5 0%,#7a5af5 100%);
   --grad2:linear-gradient(135deg,#3b6ef5 0%,#2b5ce0 100%);
   --grad-bad:linear-gradient(135deg,#e5454f 0%,#f07a4a 100%);
@@ -38,19 +36,10 @@ body{
   -webkit-user-select:none;user-select:none;
   min-height:100vh;position:relative;
   transition:background .35s,color .35s;
-  background-image:radial-gradient(ellipse 80% 50% at 50% -10%,rgba(106,158,255,.08),transparent);
-}
-[data-theme="light"] body{
-  background-image:radial-gradient(ellipse 80% 50% at 50% -10%,rgba(59,110,245,.06),transparent);
-}
-body::before{
-  content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
-  background-image:radial-gradient(circle at 20% 20%,rgba(106,158,255,.04) 0,transparent 40%),
-    radial-gradient(circle at 80% 70%,rgba(160,106,255,.04) 0,transparent 40%);
 }
 input,select,textarea{user-select:text;-webkit-user-select:text}
 
-/* ---------- Header ---------- */
+/* Header */
 header{
   position:sticky;top:0;z-index:30;
   background:var(--glass);
@@ -67,11 +56,7 @@ header b{
   -webkit-text-fill-color:transparent;color:transparent;
   display:flex;align-items:center;gap:8px;
 }
-header b::before{
-  content:'';width:8px;height:8px;border-radius:50%;
-  background:var(--acc);box-shadow:0 0 10px var(--acc);
-  display:inline-block;
-}
+header b::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--acc);box-shadow:0 0 10px var(--acc);display:inline-block}
 .hdr-right{display:flex;align-items:center;gap:10px}
 #who{font-size:12px;font-weight:600;color:var(--mut);letter-spacing:.2px}
 .menu-btn{
@@ -81,24 +66,15 @@ header b::before{
   gap:4px;cursor:pointer;transition:all .25s;padding:0;
 }
 .menu-btn:hover{border-color:var(--acc);background:rgba(106,158,255,.08)}
-.menu-btn span{
-  display:block;width:16px;height:2px;border-radius:2px;
-  background:var(--fg);transition:all .3s;
-}
+.menu-btn span{display:block;width:16px;height:2px;border-radius:2px;background:var(--fg);transition:all .3s}
 .menu-btn:hover span{background:var(--acc)}
 
-/* ---------- Side Drawer ---------- */
-.drawer-overlay{
-  position:fixed;inset:0;background:rgba(0,0,0,.55);
-  backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);
-  z-index:40;opacity:0;visibility:hidden;
-  transition:opacity .3s,visibility .3s;
-}
+/* Drawer */
+.drawer-overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);z-index:40;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
 .drawer-overlay.open{opacity:1;visibility:visible}
 .drawer{
   position:fixed;top:0;right:0;bottom:0;width:300px;max-width:85vw;
-  background:var(--card);
-  border-left:1px solid var(--line);
+  background:var(--card);border-left:1px solid var(--line);
   z-index:45;transform:translateX(100%);
   transition:transform .35s cubic-bezier(.22,1,.36,1);
   display:flex;flex-direction:column;
@@ -106,14 +82,13 @@ header b::before{
 }
 .drawer.open{transform:translateX(0)}
 .drawer-head{
-  padding:20px 18px 16px;
-  border-bottom:1px solid var(--line);
+  padding:20px 18px 16px;border-bottom:1px solid var(--line);
   display:flex;align-items:center;gap:12px;
   background:linear-gradient(160deg,var(--card) 0%,var(--card2) 100%);
 }
 .drawer-avatar{
-  width:48px;height:48px;border-radius:14px;
-  background:var(--grad);display:flex;align-items:center;justify-content:center;
+  width:48px;height:48px;border-radius:14px;background:var(--grad);
+  display:flex;align-items:center;justify-content:center;
   font-weight:800;font-size:18px;color:#fff;flex-shrink:0;
   overflow:hidden;position:relative;
   box-shadow:0 6px 18px rgba(106,158,255,.3);
@@ -123,17 +98,13 @@ header b::before{
 .drawer-email{font-size:12px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:160px}
 .drawer-body{flex:1;overflow-y:auto;padding:8px 0}
 .drawer-item{
-  display:flex;align-items:center;gap:12px;
-  padding:13px 18px;cursor:pointer;
-  font-size:14.5px;font-weight:500;
+  display:flex;align-items:center;gap:12px;padding:13px 18px;
+  cursor:pointer;font-size:14.5px;font-weight:500;
   transition:background .2s,padding-left .25s;
   border-left:3px solid transparent;
 }
 .drawer-item:hover{background:rgba(106,158,255,.07);padding-left:22px;border-left-color:var(--acc)}
-.drawer-item .ico{
-  width:22px;height:22px;flex-shrink:0;
-  display:flex;align-items:center;justify-content:center;
-}
+.drawer-item .ico{width:22px;height:22px;flex-shrink:0;display:flex;align-items:center;justify-content:center}
 .drawer-item .ico svg{width:18px;height:18px;stroke:var(--mut);fill:none;stroke-width:1.8;transition:stroke .2s}
 .drawer-item:hover .ico svg{stroke:var(--acc)}
 .drawer-item .lbl{flex:1}
@@ -143,99 +114,60 @@ header b::before{
 .drawer-item.danger .ico svg{stroke:var(--bad)}
 .drawer-item.danger:hover{background:rgba(255,94,108,.08);border-left-color:var(--bad)}
 
-/* ---------- Error box ---------- */
-#errBox{
-  max-width:760px;margin:14px auto 0;padding:0 20px;
-  color:var(--bad);font-size:13.5px;line-height:1.7;
-  word-break:break-word;position:relative;z-index:1;
-}
+/* Error box */
+#errBox{max-width:760px;margin:14px auto 0;padding:0 20px;color:var(--bad);font-size:13.5px;line-height:1.7;word-break:break-word;position:relative;z-index:1}
 #errBox:empty{display:none}
 
-/* ---------- Main ---------- */
-main{
-  padding:20px;max-width:760px;margin:auto;
-  position:relative;z-index:1;
-  animation:fadeUp .45s cubic-bezier(.22,1,.36,1);
-}
-@keyframes fadeUp{
-  from{opacity:0;transform:translateY(14px)}
-  to{opacity:1;transform:translateY(0)}
-}
+/* Main */
+main{padding:20px;max-width:760px;margin:auto;position:relative;z-index:1;animation:fadeUp .45s cubic-bezier(.22,1,.36,1)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
 
-/* ---------- Cards ---------- */
+/* Cards */
 .card{
   background:linear-gradient(160deg,var(--card) 0%,var(--card2) 100%);
-  border:1px solid var(--line);
-  border-radius:var(--r);
+  border:1px solid var(--line);border-radius:var(--r);
   padding:18px;margin-bottom:14px;
   box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.03);
   transition:border-color .25s,box-shadow .25s;
 }
-[data-theme="light"] .card{inset 0 1px 0 rgba(255,255,255,.6)}
 .card:hover{border-color:rgba(106,158,255,.22)}
 
-/* ---------- Grid & Tiles ---------- */
+/* Grid & Tiles */
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .tile{
   background:linear-gradient(160deg,var(--card) 0%,var(--card2) 100%);
-  border:1px solid var(--line);
-  border-radius:var(--r);padding:24px 14px;
-  text-align:center;font-weight:700;font-size:14.5px;
+  border:1px solid var(--line);border-radius:var(--r);
+  padding:24px 14px;text-align:center;font-weight:700;font-size:14.5px;
   cursor:pointer;position:relative;overflow:hidden;
-  transition:all .3s cubic-bezier(.22,1,.36,1);
-  color:var(--fg);
+  transition:all .3s cubic-bezier(.22,1,.36,1);color:var(--fg);
   display:flex;flex-direction:column;align-items:center;gap:10px;
 }
 .tile .tile-ico{
   width:44px;height:44px;border-radius:13px;
   background:rgba(106,158,255,.1);
-  display:flex;align-items:center;justify-content:center;
-  transition:all .3s;
+  display:flex;align-items:center;justify-content:center;transition:all .3s;
 }
 .tile .tile-ico svg{width:22px;height:22px;stroke:var(--acc);fill:none;stroke-width:1.8}
-.tile::before{
-  content:'';position:absolute;inset:0;
-  background:var(--grad);opacity:0;transition:opacity .3s;
-  border-radius:inherit;
-}
-.tile::after{
-  content:'';position:absolute;inset:0;
-  background:radial-gradient(circle at 50% 0%,rgba(255,255,255,.12),transparent 70%);
-  opacity:0;transition:opacity .3s;
-}
-.tile:hover{
-  transform:translateY(-4px) scale(1.02);
-  border-color:rgba(106,158,255,.45);
-  box-shadow:0 18px 44px rgba(106,158,255,.16);
-}
+.tile::before{content:'';position:absolute;inset:0;background:var(--grad);opacity:0;transition:opacity .3s;border-radius:inherit}
+.tile:hover{transform:translateY(-4px) scale(1.02);border-color:rgba(106,158,255,.45);box-shadow:0 18px 44px rgba(106,158,255,.16)}
 .tile:hover::before{opacity:.08}
-.tile:hover::after{opacity:1}
 .tile:hover .tile-ico{background:rgba(106,158,255,.2);transform:scale(1.08)}
 .tile:active{transform:translateY(-1px) scale(.99)}
 
-/* ---------- List items ---------- */
+/* List items */
 .item{
   display:flex;justify-content:space-between;align-items:center;
-  gap:10px;padding:16px 18px;
-  border-bottom:1px solid var(--line);
+  gap:10px;padding:16px 18px;border-bottom:1px solid var(--line);
   cursor:pointer;position:relative;overflow:hidden;
-  transition:background .2s,padding-left .25s;
-  font-weight:500;
+  transition:background .2s,padding-left .25s;font-weight:500;
 }
 .item:last-child{border-bottom:0}
-.item::before{
-  content:'';position:absolute;left:0;top:0;bottom:0;width:3px;
-  background:var(--grad);opacity:0;transition:opacity .25s;
-  border-radius:0 3px 3px 0;
-}
-.item:hover{
-  background:rgba(106,158,255,.06);
-  padding-left:22px;
-}
+.item::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--grad);opacity:0;transition:opacity .25s;border-radius:0 3px 3px 0}
+.item:hover{background:rgba(106,158,255,.06);padding-left:22px}
 .item:hover::before{opacity:1}
 .item:active{background:rgba(106,158,255,.1)}
 
-/* ---------- Buttons ---------- */
+/* Buttons */
 .btn{
   background:var(--grad2);color:#fff;border:0;
   border-radius:12px;padding:12px 20px;
@@ -243,192 +175,107 @@ main{
   letter-spacing:.2px;
   box-shadow:0 6px 20px rgba(79,124,255,.28);
   transition:all .25s cubic-bezier(.22,1,.36,1);
-  position:relative;overflow:hidden;
-  font-family:inherit;
+  position:relative;overflow:hidden;font-family:inherit;
 }
-.btn::before{
-  content:'';position:absolute;inset:0;
-  background:linear-gradient(135deg,rgba(255,255,255,.18),transparent 60%);
-  opacity:0;transition:opacity .25s;
-}
-.btn:hover{
-  transform:translateY(-2px);
-  box-shadow:0 10px 28px rgba(79,124,255,.42);
-}
+.btn::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.18),transparent 60%);opacity:0;transition:opacity .25s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(79,124,255,.42)}
 .btn:hover::before{opacity:1}
 .btn:active{transform:translateY(0) scale(.98)}
 .btn:disabled{opacity:.4;cursor:not-allowed;transform:none;box-shadow:none}
-
-.btn.ghost{
-  background:transparent;color:var(--acc);
-  border:1.5px solid rgba(106,158,255,.45);
-  box-shadow:none;
-}
-.btn.ghost:hover{
-  background:rgba(106,158,255,.1);
-  border-color:var(--acc);
-  box-shadow:0 0 20px rgba(106,158,255,.18);
-}
-
-.btn.danger{
-  background:var(--grad-bad);color:#fff;
-  box-shadow:0 6px 20px rgba(255,94,108,.28);
-}
+.btn.ghost{background:transparent;color:var(--acc);border:1.5px solid rgba(106,158,255,.45);box-shadow:none}
+.btn.ghost:hover{background:rgba(106,158,255,.1);border-color:var(--acc);box-shadow:0 0 20px rgba(106,158,255,.18)}
+.btn.danger{background:var(--grad-bad);color:#fff;box-shadow:0 6px 20px rgba(255,94,108,.28)}
 .btn.danger:hover{box-shadow:0 10px 28px rgba(255,94,108,.42)}
-
 .btn.sm{padding:8px 14px;font-size:13px;border-radius:10px}
+.btn.ok{background:var(--grad-ok);box-shadow:0 6px 20px rgba(62,207,142,.28)}
 
-/* ---------- Inputs ---------- */
+/* Inputs */
 input,select,textarea{
   width:100%;background:var(--bg2);color:var(--fg);
   border:1.5px solid var(--line);border-radius:12px;
   padding:12px 14px;font-size:15px;margin:6px 0;
-  font-family:inherit;
-  transition:border-color .25s,box-shadow .25s,background .35s;
-  outline:none;
+  font-family:inherit;transition:border-color .25s,box-shadow .25s,background .35s;outline:none;
 }
-input:focus,select:focus,textarea:focus{
-  border-color:var(--acc);
-  box-shadow:0 0 0 3px rgba(106,158,255,.12);
-}
+input:focus,select:focus,textarea:focus{border-color:var(--acc);box-shadow:0 0 0 3px rgba(106,158,255,.12)}
 input::placeholder,textarea::placeholder{color:var(--mut);opacity:.7}
 select{cursor:pointer;appearance:none;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%238b93a7' d='M6 8L2 4h8z'/%3E%3C/svg%3E");
-  background-repeat:no-repeat;background-position:right 14px center;
-  padding-right:38px;
+  background-repeat:no-repeat;background-position:right 14px center;padding-right:38px;
 }
-textarea{resize:vertical;min-height:80px;font-family:monospace;font-size:13.5px;line-height:1.6}
+textarea{resize:vertical;min-height:80px;font-size:14px;line-height:1.6}
 input[type="checkbox"]{width:auto;margin:0;accent-color:var(--acc);transform:scale(1.15);cursor:pointer}
 
-/* ---------- Toggle Switch ---------- */
+/* Toggle Switch */
 .switch{position:relative;display:inline-block;width:46px;height:26px;flex-shrink:0}
 .switch input{opacity:0;width:0;height:0;position:absolute}
-.switch .slider{
-  position:absolute;cursor:pointer;inset:0;
-  background:var(--line);border-radius:26px;
-  transition:.3s;
-}
-.switch .slider::before{
-  content:'';position:absolute;height:20px;width:20px;left:3px;bottom:3px;
-  background:#fff;border-radius:50%;transition:.3s;
-  box-shadow:0 2px 6px rgba(0,0,0,.25);
-}
+.switch .slider{position:absolute;cursor:pointer;inset:0;background:var(--line);border-radius:26px;transition:.3s}
+.switch .slider::before{content:'';position:absolute;height:20px;width:20px;left:3px;bottom:3px;background:#fff;border-radius:50%;transition:.3s;box-shadow:0 2px 6px rgba(0,0,0,.25)}
 .switch input:checked + .slider{background:var(--acc)}
 .switch input:checked + .slider::before{transform:translateX(20px)}
 
-/* ---------- Rows & Muted ---------- */
+/* Rows & Muted */
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .muted{color:var(--mut);font-size:13.5px;line-height:1.6}
 
-/* ---------- Badges ---------- */
-.badge{
-  font-size:11.5px;padding:4px 10px;border-radius:99px;
-  background:var(--line);font-weight:700;letter-spacing:.3px;
-  display:inline-block;
-}
+/* Badges */
+.badge{font-size:11.5px;padding:4px 10px;border-radius:99px;background:var(--line);font-weight:700;letter-spacing:.3px;display:inline-block}
 .badge.pending{color:var(--warn);background:rgba(255,204,102,.12);border:1px solid rgba(255,204,102,.25)}
 .badge.approved{color:var(--ok);background:rgba(62,207,142,.12);border:1px solid rgba(62,207,142,.25)}
 .badge.rejected{color:var(--bad);background:rgba(255,94,108,.12);border:1px solid rgba(255,94,108,.25)}
+.badge.mod{color:#b48cff;background:rgba(180,140,255,.12);border:1px solid rgba(180,140,255,.3)}
 
-/* ---------- Modal ---------- */
-#modal{
-  position:fixed;inset:0;background:rgba(5,7,12,.82);
-  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
-  display:none;align-items:center;justify-content:center;
-  padding:20px;z-index:60;
-  animation:fadeIn .25s ease;
-}
+/* Modal */
+#modal{position:fixed;inset:0;background:rgba(5,7,12,.82);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:20px;z-index:60;animation:fadeIn .25s ease}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
 #modalBox{
   background:linear-gradient(160deg,var(--card) 0%,var(--card2) 100%);
-  border:1px solid var(--line);
-  border-radius:22px;padding:26px;max-width:440px;width:100%;
+  border:1px solid var(--line);border-radius:22px;
+  padding:26px;max-width:440px;width:100%;
   box-shadow:0 24px 60px rgba(0,0,0,.5),0 0 40px rgba(106,158,255,.08);
   animation:popIn .35s cubic-bezier(.22,1,.36,1);
   max-height:90vh;overflow-y:auto;
 }
-@keyframes popIn{
-  from{opacity:0;transform:scale(.94) translateY(12px)}
-  to{opacity:1;transform:scale(1) translateY(0)}
-}
-#modalBox h3{
-  margin:0 0 14px;font-size:20px;font-weight:800;
-  background:var(--grad);-webkit-background-clip:text;background-clip:text;
-  -webkit-text-fill-color:transparent;color:transparent;
-}
+@keyframes popIn{from{opacity:0;transform:scale(.94) translateY(12px)}to{opacity:1;transform:scale(1) translateY(0)}}
+#modalBox h3{margin:0 0 14px;font-size:20px;font-weight:800;background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
 
-/* ---------- PDF iframe ---------- */
-iframe{
-  width:100%;height:78vh;border:0;border-radius:var(--r2);
-  background:#fff;
-  box-shadow:0 8px 32px rgba(0,0,0,.35);
-}
+/* PDF iframe */
+iframe{width:100%;height:78vh;border:0;border-radius:var(--r2);background:#fff;box-shadow:0 8px 32px rgba(0,0,0,.35)}
 
-/* ---------- Quiz ---------- */
+/* Quiz */
 .q{font-size:16.5px;margin:10px 0;line-height:1.7;font-weight:600}
-.opt{
-  display:block;padding:13px 16px;
-  border:1.5px solid var(--line);border-radius:12px;
-  margin:8px 0;cursor:pointer;
-  transition:all .2s ease;font-size:15px;
-  position:relative;
-}
+.opt{display:block;padding:13px 16px;border:1.5px solid var(--line);border-radius:12px;margin:8px 0;cursor:pointer;transition:all .2s ease;font-size:15px;position:relative}
 .opt:hover{border-color:rgba(106,158,255,.5);background:rgba(106,158,255,.05)}
-.opt.sel{
-  border-color:var(--acc);background:rgba(106,158,255,.12);
-  box-shadow:0 0 16px rgba(106,158,255,.15);
-}
+.opt.sel{border-color:var(--acc);background:rgba(106,158,255,.12);box-shadow:0 0 16px rgba(106,158,255,.15)}
 .opt.right{border-color:var(--ok);background:rgba(62,207,142,.1)}
 .opt.wrong{border-color:var(--bad);background:rgba(255,94,108,.1)}
-.timer{
-  font-variant-numeric:tabular-nums;font-weight:800;
-  color:var(--warn);font-size:17px;
-  padding:4px 12px;border-radius:10px;
-  background:rgba(255,204,102,.1);
-  border:1px solid rgba(255,204,102,.2);
-}
+.timer{font-variant-numeric:tabular-nums;font-weight:800;color:var(--warn);font-size:17px;padding:4px 12px;border-radius:10px;background:rgba(255,204,102,.1);border:1px solid rgba(255,204,102,.2)}
 
-/* ---------- Question nav ---------- */
+/* Question nav */
 .nav{display:grid;grid-template-columns:repeat(10,1fr);gap:5px}
-.nav span{
-  text-align:center;font-size:12px;font-weight:700;
-  padding:8px 0;border-radius:8px;background:var(--line);
-  cursor:pointer;transition:all .2s;
-}
+.nav span{text-align:center;font-size:12px;font-weight:700;padding:8px 0;border-radius:8px;background:var(--line);cursor:pointer;transition:all .2s}
 .nav span:hover{background:var(--card2);transform:scale(1.08)}
 .nav span.cur{background:var(--grad2);color:#fff;box-shadow:0 0 12px rgba(79,124,255,.4)}
 .nav span.done{background:rgba(62,207,142,.25);color:var(--ok)}
 
-/* ---------- Profile ---------- */
+/* Profile */
 .profile-avatar-lg{
-  width:100px;height:100px;border-radius:30px;
-  background:var(--grad);display:flex;align-items:center;justify-content:center;
+  width:100px;height:100px;border-radius:30px;background:var(--grad);
+  display:flex;align-items:center;justify-content:center;
   font-weight:800;font-size:36px;color:#fff;margin:0 auto 14px;
-  overflow:hidden;position:relative;
-  box-shadow:0 12px 36px rgba(106,158,255,.35);
+  overflow:hidden;position:relative;box-shadow:0 12px 36px rgba(106,158,255,.35);
 }
 .profile-avatar-lg img{width:100%;height:100%;object-fit:cover}
-.avatar-edit{
-  position:absolute;bottom:-4px;right:-4px;
-  width:32px;height:32px;border-radius:50%;
-  background:var(--card2);border:2px solid var(--card);
-  display:flex;align-items:center;justify-content:center;
-  cursor:pointer;transition:transform .2s;
-}
+.avatar-edit{position:absolute;bottom:-4px;right:-4px;width:32px;height:32px;border-radius:50%;background:var(--card2);border:2px solid var(--card);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .2s}
 .avatar-edit:hover{transform:scale(1.1)}
 .avatar-edit svg{width:14px;height:14px;stroke:var(--acc);fill:none;stroke-width:2}
 
-/* ---------- Filter chips ---------- */
+/* Filter chips */
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
-.chip{
-  padding:8px 16px;border-radius:99px;font-size:13px;font-weight:600;
-  background:var(--card2);border:1px solid var(--line);cursor:pointer;
-  transition:all .25s;color:var(--mut);
-}
+.chip{padding:8px 16px;border-radius:99px;font-size:13px;font-weight:600;background:var(--card2);border:1px solid var(--line);cursor:pointer;transition:all .25s;color:var(--mut)}
 .chip:hover{border-color:var(--acc);color:var(--acc)}
 .chip.active{background:var(--grad2);color:#fff;border-color:transparent;box-shadow:0 4px 14px rgba(79,124,255,.3)}
 
-/* ---------- Toast ---------- */
+/* Toast */
 .toast{
   position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);
   background:var(--card);border:1px solid var(--line);
@@ -439,16 +286,88 @@ iframe{
 }
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
-/* ---------- Scrollbar ---------- */
+/* Premium Alert */
+.alert-overlay{
+  position:fixed;inset:0;background:rgba(5,7,12,.85);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  display:flex;align-items:center;justify-content:center;
+  padding:20px;z-index:100;
+  opacity:0;transition:opacity .3s ease;
+}
+.alert-overlay.show{opacity:1}
+.alert-box{
+  background:linear-gradient(160deg,var(--card) 0%,var(--card2) 100%);
+  border:1px solid var(--line);
+  border-radius:24px;padding:32px 28px;max-width:380px;width:100%;
+  text-align:center;
+  box-shadow:0 28px 70px rgba(0,0,0,.55),0 0 50px rgba(106,158,255,.1);
+  transform:scale(.92) translateY(14px);
+  transition:transform .4s cubic-bezier(.22,1,.36,1);
+  position:relative;overflow:hidden;
+}
+.alert-overlay.show .alert-box{transform:scale(1) translateY(0)}
+.alert-box::before{
+  content:'';position:absolute;top:-60px;left:50%;transform:translateX(-50%);
+  width:200px;height:120px;background:var(--grad);filter:blur(70px);opacity:.18;border-radius:50%;
+}
+.alert-ico{
+  width:64px;height:64px;margin:0 auto 16px;border-radius:20px;
+  display:flex;align-items:center;justify-content:center;
+  background:var(--grad);position:relative;z-index:1;
+  box-shadow:0 12px 32px rgba(106,158,255,.4);
+}
+.alert-ico svg{width:30px;height:30px;stroke:#fff;fill:none;stroke-width:2.2}
+.alert-ico.success{background:var(--grad-ok);box-shadow:0 12px 32px rgba(62,207,142,.4)}
+.alert-ico.error{background:var(--grad-bad);box-shadow:0 12px 32px rgba(255,94,108,.4)}
+.alert-ico.warn{background:linear-gradient(135deg,#ffcc66 0%,#ff9f43 100%);box-shadow:0 12px 32px rgba(255,204,102,.4)}
+.alert-title{font-size:19px;font-weight:800;margin:0 0 8px;position:relative;z-index:1}
+.alert-msg{font-size:14px;color:var(--mut);line-height:1.7;margin:0 0 22px;position:relative;z-index:1}
+.alert-btns{display:flex;gap:10px;position:relative;z-index:1}
+.alert-btns .btn{flex:1;padding:12px}
+
+/* Exam Builder */
+.q-card{
+  background:var(--bg2);border:1px solid var(--line);
+  border-radius:16px;padding:16px;margin-bottom:12px;
+  position:relative;transition:border-color .25s;
+}
+.q-card:hover{border-color:rgba(106,158,255,.3)}
+.q-num{
+  position:absolute;top:-10px;left:14px;
+  background:var(--grad2);color:#fff;font-size:11px;font-weight:800;
+  padding:3px 10px;border-radius:99px;
+  box-shadow:0 4px 12px rgba(79,124,255,.3);
+}
+.q-opt-row{
+  display:flex;align-items:center;gap:8px;margin:6px 0;
+}
+.q-opt-row input[type="radio"]{
+  width:20px;height:20px;flex-shrink:0;accent-color:var(--ok);cursor:pointer;
+}
+.q-opt-row input[type="text"]{margin:0;flex:1}
+.q-opt-row .opt-letter{
+  width:26px;height:26px;border-radius:8px;
+  background:var(--card2);display:flex;align-items:center;justify-content:center;
+  font-size:12px;font-weight:800;color:var(--mut);flex-shrink:0;
+}
+.q-opt-row.correct .opt-letter{background:var(--grad-ok);color:#fff}
+
+/* Moderator badge on user */
+.mod-indicator{
+  display:inline-flex;align-items:center;gap:4px;
+  font-size:11px;font-weight:700;color:#b48cff;
+  background:rgba(180,140,255,.12);border:1px solid rgba(180,140,255,.3);
+  padding:3px 9px;border-radius:99px;margin-left:6px;
+}
+
+/* Scrollbar */
 ::-webkit-scrollbar{width:8px;height:8px}
 ::-webkit-scrollbar-track{background:var(--bg)}
 ::-webkit-scrollbar-thumb{background:var(--line);border-radius:8px}
 ::-webkit-scrollbar-thumb:hover{background:var(--card2)}
-
-/* ---------- Selection ---------- */
 ::selection{background:rgba(106,158,255,.3);color:var(--fg)}
 
-/* ---------- Responsive ---------- */
+/* Responsive */
 @media(max-width:480px){
   .grid{gap:10px}
   .tile{padding:20px 10px;font-size:13.5px}
@@ -461,6 +380,7 @@ iframe{
   .btn{padding:11px 16px;font-size:14px}
   .nav{grid-template-columns:repeat(8,1fr)}
   .drawer{width:280px}
+  .alert-box{padding:28px 22px}
 }
 </style>
 </head>
@@ -526,6 +446,7 @@ iframe{
 
 <div id="modal"><div id="modalBox"></div></div>
 <div class="toast" id="toast"></div>
+<div class="alert-overlay" id="alertOverlay"><div class="alert-box" id="alertBox"></div></div>
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
@@ -559,12 +480,12 @@ const ERR = {
   "unavailable": "Firestore-এর সাথে সংযোগ হচ্ছে না। ইন্টারনেট দেখে আবার চেষ্টা করুন।"
 };
 
-/* ---------- Translations ---------- */
+/* Translations */
 const I18N = {
   bn:{
     profile:"প্রোফাইল",payHistory:"পেমেন্ট হিস্টোরি",support:"সাপোর্ট",theme:"ডার্ক / লাইট",
     language:"ভাষা",deleteAccount:"অ্যাকাউন্ট ডিলিট",logout:"লগ আউট",
-    home:"হোম",questionBank:"প্রশ্নব্যাংক",admission:"Admission",exam:"Exam",ai:"AI সহায়ক",
+    home:"হোম",questionBank:"প্রশ্নব্যাংক",admission:"অ্যাডমিশন",exam:"পরীক্ষা",ai:"AI সহায়তা",
     welcome:"স্বাগতম",login:"Google দিয়ে লগিন করুন",
     accessActive:"অ্যাক্সেস আছে: আর {d} দিন",accessLocked:"প্রশ্নব্যাংক ও পরীক্ষা আনলক করতে Buy করুন",
     buy:"Buy — আনলক করুন",adminPanel:"Admin প্যানেল",
@@ -587,7 +508,28 @@ const I18N = {
     admin:"Admin",pending:"pending",approved:"approved",rejected:"rejected",
     settings:"সেটিংস",payment:"পেমেন্ট",users:"ইউজার",papers:"প্রশ্নপত্র",exams:"পরীক্ষা",
     addPaper:"যোগ করুন",addExam:"যোগ করুন",saveSettings:"সংরক্ষণ করুন",
-    all:"সব",engineering:"ইঞ্জিনিয়ারিং",university:"বিশ্ববিদ্যালয়",medical:"মেডিকেল"
+    all:"সব",engineering:"ইঞ্জিনিয়ারিং",university:"বিশ্ববিদ্যালয়",medical:"মেডিকেল",
+    moderator:"মডারেটর",makeMod:"মডারেটর করুন",removeMod:"মডারেটর সরান",
+    newPaper:"নতুন পেপার",newExam:"নতুন পরীক্ষা",
+    addQuestion:"প্রশ্ন যোগ করুন",question:"প্রশ্ন",option:"অপশন",correctAnswer:"সঠিক উত্তর",
+    saveQuestion:"প্রশ্ন সংরক্ষণ করুন",noQuestions:"কোনো প্রশ্ন নেই",
+    examType:"পরীক্ষার ধরন",subjectLabel:"বিষয়",univLabel:"বিশ্ববিদ্যালয়",
+    titleLabel:"শিরোনাম",timeLabel:"সময় (মিনিট)",negLabel:"নেগেটিভ মার্ক",
+    createExam:"পরীক্ষা তৈরি করুন",
+    confirmDelete:"আপনি কি নিশ্চিত?",confirmDeleteMsg:"এই আইটেমটি স্থায়ীভাবে মুছে যাবে।",
+    yesDelete:"হ্যাঁ, মুছুন",added:"যোগ হয়েছে",deleted:"মুছে ফেলা হয়েছে",
+    saved:"সংরক্ষিত হয়েছে",error:"সমস্যা হয়েছে",success:"সফল",
+    atLeastOneQuestion:"কমপক্ষে একটি প্রশ্ন যোগ করুন",
+    fillAllFields:"সব ঘর পূরণ করুন",
+    selectCorrect:"সঠিক উত্তর নির্বাচন করুন",
+    questionAdded:"প্রশ্ন যোগ হয়েছে",questionRemoved:"প্রশ্ন মুছে ফেলা হয়েছে",
+    examCreated:"পরীক্ষা তৈরি হয়েছে",paperAdded:"পেপার যোগ হয়েছে",
+    moderatorAdded:"মডারেটর করা হয়েছে",moderatorRemoved:"মডারেটর সরানো হয়েছে",
+    paymentSubmitted:"পেমেন্ট জমা হয়েছে",photoUpdated:"ছবি আপডেট হয়েছে",
+    photoRemoved:"ছবি মুছে ফেলা হয়েছে",profileSaved:"প্রোফাইল সংরক্ষিত",
+    messageSent:"মেসেজ পাঠানো হয়েছে",accessGranted:"অ্যাক্সেস দেওয়া হয়েছে",
+    accountDeleted:"অ্যাকাউন্ট ডিলিট হয়েছে",
+    modPanel:"মডারেটর প্যানেল",modHint:"আপনি মডারেটর হিসেবে পরীক্ষা ও প্রশ্নপত্র যোগ করতে পারবেন।"
   },
   en:{
     profile:"Profile",payHistory:"Payment History",support:"Support",theme:"Dark / Light",
@@ -615,7 +557,28 @@ const I18N = {
     admin:"Admin",pending:"pending",approved:"approved",rejected:"rejected",
     settings:"Settings",payment:"Payment",users:"Users",papers:"Papers",exams:"Exams",
     addPaper:"Add",addExam:"Add",saveSettings:"Save Settings",
-    all:"All",engineering:"Engineering",university:"University",medical:"Medical"
+    all:"All",engineering:"Engineering",university:"University",medical:"Medical",
+    moderator:"Moderator",makeMod:"Make Moderator",removeMod:"Remove Moderator",
+    newPaper:"New Paper",newExam:"New Exam",
+    addQuestion:"Add Question",question:"Question",option:"Option",correctAnswer:"Correct Answer",
+    saveQuestion:"Save Question",noQuestions:"No questions",
+    examType:"Exam Type",subjectLabel:"Subject",univLabel:"University",
+    titleLabel:"Title",timeLabel:"Time (minutes)",negLabel:"Negative Marks",
+    createExam:"Create Exam",
+    confirmDelete:"Are you sure?",confirmDeleteMsg:"This item will be permanently deleted.",
+    yesDelete:"Yes, Delete",added:"Added",deleted:"Deleted",
+    saved:"Saved",error:"Error",success:"Success",
+    atLeastOneQuestion:"Add at least one question",
+    fillAllFields:"Fill all fields",
+    selectCorrect:"Select the correct answer",
+    questionAdded:"Question added",questionRemoved:"Question removed",
+    examCreated:"Exam created",paperAdded:"Paper added",
+    moderatorAdded:"Moderator added",moderatorRemoved:"Moderator removed",
+    paymentSubmitted:"Payment submitted",photoUpdated:"Photo updated",
+    photoRemoved:"Photo removed",profileSaved:"Profile saved",
+    messageSent:"Message sent",accessGranted:"Access granted",
+    accountDeleted:"Account deleted",
+    modPanel:"Moderator Panel",modHint:"As a moderator you can add exams and papers."
   }
 };
 let LANG = localStorage.getItem("bb_lang") || "bn";
@@ -634,7 +597,7 @@ function applyLang(){
   document.documentElement.lang = LANG === "bn" ? "bn" : "en";
 }
 
-/* ---------- Theme ---------- */
+/* Theme */
 let THEME = localStorage.getItem("bb_theme") || "dark";
 function applyTheme(){
   document.documentElement.setAttribute("data-theme", THEME);
@@ -666,18 +629,59 @@ function toast(msg){
   clearTimeout(el._t);
   el._t = setTimeout(() => el.classList.remove("show"), 2600);
 }
+
+/* Premium Alert */
+let alertResolve = null;
+function premiumAlert({title, msg, type="info", confirmText, cancelText, showCancel=false}){
+  return new Promise(resolve => {
+    alertResolve = resolve;
+    const icons = {
+      success: '<svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>',
+      error: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>',
+      warn: '<svg viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>',
+      info: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>'
+    };
+    const icoClass = type === "success" ? "success" : type === "error" ? "error" : type === "warn" ? "warn" : "";
+    $("#alertBox").innerHTML = `
+      <div class="alert-ico ${icoClass}">${icons[type] || icons.info}</div>
+      <h3 class="alert-title">${esc(title)}</h3>
+      <p class="alert-msg">${esc(msg || "")}</p>
+      <div class="alert-btns">
+        ${showCancel ? `<button class="btn ghost" id="alertCancel">${esc(cancelText || t("cancel"))}</button>` : ""}
+        <button class="btn ${type === "error" ? "danger" : type === "warn" ? "" : ""}" id="alertConfirm">${esc(confirmText || "OK")}</button>
+      </div>`;
+    $("#alertOverlay").classList.add("show");
+    const close = (val) => {
+      $("#alertOverlay").classList.remove("show");
+      if(alertResolve) { alertResolve(val); alertResolve = null; }
+    };
+    $("#alertConfirm").onclick = () => close(true);
+    const cancelBtn = $("#alertCancel");
+    if(cancelBtn) cancelBtn.onclick = () => close(false);
+  });
+}
+function alertOk(title, msg, type="success"){
+  return premiumAlert({title, msg, type, confirmText: "OK"});
+}
+function alertConfirm(title, msg, type="warn"){
+  return premiumAlert({title, msg, type, confirmText: t("yesDelete"), cancelText: t("cancel"), showCancel: true});
+}
+
 function showErr(e){
   console.error(e);
   const msg = ERR[e?.code] || e?.message || String(e);
   $("#errBox").textContent = `সমস্যা: ${msg}${e?.code ? ` [${e.code}]` : ""}`;
   window.scrollTo(0, 0);
+  premiumAlert({title: t("error"), msg, type: "error", confirmText: "OK"});
 }
 function clearErr(){ $("#errBox").textContent = ""; }
 
-let me = null, profile = {}, route = "home", ctx = {}, payInfo = {}, T = {};
+let me = null, profile = {}, route = "home", ctx = {}, payInfo = {}, T = {}, draftExam = null;
 
 const isAdmin = () => !!me && me.email === ADMIN_EMAIL;
-const hasAccess = () => isAdmin() || (profile?.accessUntil?.toMillis?.() > Date.now());
+const isMod = () => isAdmin() || profile?.role === "moderator";
+const hasAccess = () => isAdmin() || profile?.accessUntil?.toMillis?.() > Date.now();
+
 async function getAll(col){ const s = await getDocs(collection(db, col)); return s.docs.map(d => ({ id: d.id, ...d.data() })); }
 async function refresh(){ const s = await getDoc(doc(db, "users", me.uid)); profile = s.data() || {}; }
 async function getExam(id){ const s = await getDoc(doc(db, "exams", id)); if(!s.exists()) throw new Error("পরীক্ষা পাওয়া যায়নি"); return { id, ...s.data() }; }
@@ -709,7 +713,7 @@ function drawerFill(){
   }
 }
 
-// ---------- Login screen ----------
+/* Login */
 function renderLogin(){
   $("#who").textContent = "";
   $("#app").innerHTML = `
@@ -729,7 +733,7 @@ function renderLogin(){
     </div>`;
 }
 
-// ---------- Auth ----------
+/* Auth */
 onAuthStateChanged(auth, async u => {
   try {
     me = u;
@@ -743,29 +747,39 @@ onAuthStateChanged(auth, async u => {
   } catch(e){ showErr(e); }
 });
 
-// ---------- Router ----------
+/* Router */
 async function go(r, c = {}){
   clearInterval(T.tm);
   route = r; ctx = c;
   window.scrollTo(0, 0);
   if(!me) return renderLogin();
-  $("#who").textContent = isAdmin() ? t("admin") : (me.displayName || me.email || "");
+  $("#who").textContent = isAdmin() ? t("admin") : (profile?.role === "moderator" ? t("moderator") : (me.displayName || me.email || ""));
   $("#app").innerHTML = `<p class="muted">${t("loading")}</p>`;
   try {
     await refresh();
     $("#app").innerHTML = await VIEWS[r](c);
     drawerFill();
+    if(r === "support") loadSupport();
+    if(r === "prq" && hasAccess()){
+      const first = Object.keys(CATS)[0];
+      document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
+      const f = document.querySelector(`.chip[data-cat="${first}"]`);
+      if(f) f.classList.add("active");
+      loadPrqList(first);
+    }
+    if(r === "admUsers") renderUsersList();
   } catch(e) {
     showErr(e);
     $("#app").innerHTML = `<div class="card"><div class="row" style="margin-top:4px"><button class="btn" data-act="nav" data-route="home">${t("home")}</button></div></div>`;
   }
 }
 
-// ---------- Views ----------
+/* Views */
 const VIEWS = {
   async home(){
     const acc = hasAccess();
     const left = profile?.accessUntil ? Math.max(0, Math.ceil((profile.accessUntil.toMillis() - Date.now())/DAY)) : 0;
+    const roleTag = isAdmin() ? t("admin") : (profile?.role === "moderator" ? t("moderator") : "");
     return `
     <div class="card" style="position:relative;overflow:hidden">
       <div style="position:absolute;top:-40px;right:-40px;width:130px;height:130px;background:var(--grad);filter:blur(65px);opacity:.14;border-radius:50%"></div>
@@ -774,6 +788,7 @@ const VIEWS = {
           <div>
             <div style="font-size:13px;color:var(--mut);font-weight:600;margin-bottom:2px">${t("welcome")}</div>
             <b style="font-size:19px;font-weight:800">${esc(profile.name || me.displayName || me.email || "")}</b>
+            ${roleTag ? `<span class="badge mod" style="margin-left:6px">${esc(roleTag)}</span>` : ""}
           </div>
           <div style="width:46px;height:46px;border-radius:14px;background:var(--grad);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;color:#fff;box-shadow:0 6px 18px rgba(106,158,255,.3);overflow:hidden">${profile.photo ? `<img src="${esc(profile.photo)}" style="width:100%;height:100%;object-fit:cover">` : esc((profile.name || me.displayName || me.email || "U")[0].toUpperCase())}</div>
         </div>
@@ -788,10 +803,24 @@ const VIEWS = {
     </div>
     <div class="row" style="margin-top:16px">
       ${!acc ? `<button class="btn" data-act="buy" style="flex:1">${t("buy")}</button>` : ""}
-      ${isAdmin() ? `<button class="btn ghost" data-act="nav" data-route="admin">${t("adminPanel")}</button>` : ""}
+      ${isMod() ? `<button class="btn ghost" data-act="nav" data-route="modPanel">${isAdmin() ? t("adminPanel") : t("modPanel")}</button>` : ""}
       <button class="btn ghost" data-act="logout">${t("logout")}</button>
     </div>`;
   },
+
+  async modPanel(){
+    if(!isMod()) return denied();
+    return bar(isAdmin() ? t("adminPanel") : t("modPanel")) + `
+      ${!isAdmin() ? `<div class="card"><p class="muted" style="margin:0">${t("modHint")}</p></div>` : ""}
+      <div class="grid">
+        ${isAdmin() ? tile("admPay", t("payment"), SVG.exam) : ""}
+        ${tile("admUsers", t("users"), SVG.user)}
+        ${tile("admPapers", t("papers"), SVG.qbank)}
+        ${tile("admExams", t("exams"), SVG.exam)}
+        ${isAdmin() ? tile("admSettings", t("settings"), SVG.adm) : ""}
+      </div>`;
+  },
+  async admin(){ return VIEWS.modPanel(); },
 
   async profile(){
     return bar(t("profileTitle")) + `
@@ -804,6 +833,7 @@ const VIEWS = {
         </div>
         <div style="font-weight:800;font-size:18px">${esc(profile.name || me.displayName || "User")}</div>
         <div class="muted" style="margin-top:2px">${esc(me.email || "")}</div>
+        ${isAdmin() ? `<span class="badge mod" style="margin-top:8px">${t("admin")}</span>` : profile?.role === "moderator" ? `<span class="badge mod" style="margin-top:8px">${t("moderator")}</span>` : ""}
         ${profile.bio ? `<p class="muted" style="margin-top:10px;font-style:italic">"${esc(profile.bio)}"</p>` : ""}
       </div>
     </div>
@@ -859,6 +889,23 @@ const VIEWS = {
     if(!hasAccess()) return bar(t("questionBank")) + locked();
     return bar(t("questionBank")) + `<div class="chips" id="prqChips">${Object.entries(CATS).map(([k,v]) => `<span class="chip" data-act="prqChip" data-cat="${k}">${t(k)}</span>`).join("")}</div>` + `<div id="prqList"></div>`;
   },
+  async prqInst(c){
+    if(!hasAccess()) return bar(CATS[c.cat], "prq") + locked();
+    const ps = await getAll("papers");
+    const insts = uniq([...DEF_INST[c.cat], ...ps.filter(p => p.category === c.cat).map(p => p.institution)]);
+    return bar(CATS[c.cat], "prq") + list(insts.map(i => item(i, "prqYear", { cat: c.cat, inst: i })));
+  },
+  async prqYear(c){
+    if(!hasAccess()) return bar(c.inst, "prqInst", { cat: c.cat }) + locked();
+    const ps = (await getAll("papers"))
+      .filter(p => p.category === c.cat && p.institution === c.inst)
+      .sort((a, b) => String(b.year).localeCompare(String(a.year)));
+    return bar(c.inst, "prqInst", { cat: c.cat }) + list(ps.map(p => item(`${c.inst} ${p.year}`, "pdf", { url: p.pdfUrl, title: `${c.inst} ${p.year}`, cat: c.cat, inst: c.inst })));
+  },
+  async pdf(c){
+    if(!hasAccess()) return bar("PDF", "prq") + locked();
+    return bar(c.title, "prqYear", { cat: c.cat, inst: c.inst }) + `<iframe src="${esc(c.url)}#toolbar=0"></iframe>`;
+  },
 
   async exm(){
     if(!hasAccess()) return bar(t("exam")) + locked();
@@ -913,14 +960,10 @@ const VIEWS = {
     return bar(t("ai")) + `<div class="card" style="text-align:center;padding:32px 20px"><p class="muted" style="margin:0">${LANG==="bn"?"AI চ্যাট শীঘ্রই যুক্ত হবে। এটি চালাতে একটি সার্ভার-সাইড API কী লাগবে।":"AI chat coming soon. A server-side API key is required."}</p></div>`;
   },
 
-  async admin(){
-    if(!isAdmin()) return denied();
-    return bar(t("admin")) + `<div class="grid">${tile("admPay", t("payment"), SVG.exam)}${tile("admUsers", t("users"), SVG.user)}${tile("admPapers", t("papers"), SVG.qbank)}${tile("admExams", t("exams"), SVG.exam)}${tile("admSettings", t("settings"), SVG.adm)}</div>`;
-  },
   async admPay(){
     if(!isAdmin()) return denied();
     const ps = (await getAll("payments")).sort((a, b) => (b.createdAt?.toMillis?.() ?? 0) - (a.createdAt?.toMillis?.() ?? 0));
-    return bar(t("payment"), "admin") + (ps.map(p => `
+    return bar(t("payment"), "modPanel") + (ps.map(p => `
       <div class="card">
         <b style="font-size:15px">${esc(p.name)}</b> <span class="muted">${esc(p.email)}</span>
         <div style="margin-top:6px;font-size:14px">${esc(p.method)} • ${t("txId")}: <b style="color:var(--acc)">${esc(p.txId)}</b> • ৳${esc(p.amount)}</div>
@@ -930,24 +973,14 @@ const VIEWS = {
       </div>`).join("") || `<div class="card" style="text-align:center;padding:28px"><p class="muted" style="margin:0">${t("nothing")}</p></div>`);
   },
   async admUsers(){
-    if(!isAdmin()) return denied();
-    const us = (await getAll("users")).sort((a, b) => (a.email || "").localeCompare(b.email || ""));
-    return bar(t("users"), "admin") + list(us.map(u => {
-      const active = u.accessUntil?.toMillis?.() > Date.now();
-      const left = active ? Math.ceil((u.accessUntil.toMillis() - Date.now()) / DAY) : 0;
-      const isAd = u.email === ADMIN_EMAIL;
-      const btn = isAd ? `<span class="muted" style="font-size:12px">${t("admin")}</span>`
-        : active ? `<button class="btn danger sm" data-act="lock" data-uid="${u.id}">${t("lock")}</button>`
-        : `<button class="btn sm" data-act="unlock" data-uid="${u.id}">${t("unlock")}</button>`;
-      const status = isAd ? "" : `<span class="badge ${active ? "approved" : "rejected"}" style="margin-top:4px">${active ? `${LANG==="bn"?"আনলক • বাকি":"Unlocked • left"} ${left} ${LANG==="bn"?"দিন":"days"}` : (LANG==="bn"?"লক":"Locked")}</span>`;
-      return `<div class="item"><span style="font-size:14px">${esc(u.name || "")}<br><span class="muted" style="font-size:12.5px">${esc(u.email || "")}</span><br>${status}</span>${btn}</div>`;
-    }));
+    if(!isMod()) return denied();
+    return bar(t("users"), "modPanel") + `<div id="usersList"><p class="muted">${t("loading")}</p></div>`;
   },
   async admPapers(){
-    if(!isAdmin()) return denied();
+    if(!isMod()) return denied();
     const ps = await getAll("papers");
-    return bar(t("papers"), "admin") + `
-    <div class="card"><h3 style="margin:0 0 12px;font-size:16px;font-weight:800">${LANG==="bn"?"নতুন পেপার":"New Paper"}</h3>
+    return bar(t("papers"), "modPanel") + `
+    <div class="card"><h3 style="margin:0 0 12px;font-size:16px;font-weight:800">${t("newPaper")}</h3>
       <select id="pc">${Object.entries(CATS).map(([k,v]) => `<option value="${k}">${t(k)}</option>`).join("")}</select>
       <input id="pi" placeholder="${LANG==="bn"?"প্রতিষ্ঠান (যেমন RUET)":"Institution (e.g. RUET)"}">
       <input id="py" placeholder="${LANG==="bn"?"সাল (যেমন 25-26)":"Year (e.g. 25-26)"}">
@@ -956,24 +989,67 @@ const VIEWS = {
     </div>` + list(ps.map(p => `<div class="item"><span style="font-size:14px">${esc(CATS[p.category])} · ${esc(p.institution)} · ${esc(p.year)}</span><button class="btn danger sm" data-act="del" data-col="papers" data-id="${p.id}">${LANG==="bn"?"মুছুন":"Delete"}</button></div>`));
   },
   async admExams(){
-    if(!isAdmin()) return denied();
+    if(!isMod()) return denied();
     const ex = await getAll("exams");
-    return bar(t("exams"), "admin") + `
-    <div class="card"><h3 style="margin:0 0 12px;font-size:16px;font-weight:800">${LANG==="bn"?"নতুন পরীক্ষা":"New Exam"}</h3>
-      <select id="et"><option value="exam">Exam (${LANG==="bn"?"বিষয়/অধ্যায়":"Subject/Chapter"})</option><option value="admission">Admission</option></select>
+    return bar(t("exams"), "modPanel") + `
+    <div class="card">
+      <h3 style="margin:0 0 12px;font-size:16px;font-weight:800">${t("newExam")}</h3>
+      <p class="muted" style="margin:0 0 12px;font-size:13px">${LANG==="bn"?"পরীক্ষার তথ্য দিন, তারপর প্রশ্ন যোগ করুন।":"Fill exam info, then add questions."}</p>
+      <select id="et">
+        <option value="exam">${LANG==="bn"?"Exam (বিষয়/অধ্যায়)":"Exam (Subject/Chapter)"}</option>
+        <option value="admission">${LANG==="bn"?"Admission (বিশ্ববিদ্যালয়)":"Admission (University)"}</option>
+      </select>
       <input id="es" placeholder="${LANG==="bn"?"বিষয় (Exam হলে, যেমন Physics)":"Subject (for Exam, e.g. Physics)"}">
       <input id="ei" placeholder="${LANG==="bn"?"বিশ্ববিদ্যালয় (Admission হলে, যেমন RU)":"University (for Admission, e.g. RU)"}">
       <input id="etl" placeholder="${LANG==="bn"?"শিরোনাম (যেমন Physics - Chapter 1)":"Title (e.g. Physics - Chapter 1)"}">
-      <input id="em" type="number" placeholder="${LANG==="bn"?"সময় (মিনিট), যেমন 60":"Time (minutes), e.g. 60"}">
-      <input id="en" type="number" step="0.05" placeholder="${LANG==="bn"?"নেগেটিভ মার্ক, যেমন 0.25":"Negative marks, e.g. 0.25"}">
-      <textarea id="eq" rows="6" placeholder='${LANG==="bn"?"প্রশ্ন JSON: [{\"q\":\"প্রশ্ন\",\"o\":[\"ক\",\"খ\",\"গ\",\"ঘ\"],\"a\":0}]":"Question JSON: [{\"q\":\"Question\",\"o\":[\"A\",\"B\",\"C\",\"D\"],\"a\":0}]"}'></textarea>
-      <button class="btn" data-act="addExam" style="width:100%">${t("addExam")}</button>
+      <input id="em" type="number" placeholder="${t("timeLabel")}" value="60">
+      <input id="en" type="number" step="0.05" placeholder="${t("negLabel")}" value="0.25">
+      <button class="btn" data-act="startExamBuilder" style="width:100%">${t("createExam")}</button>
     </div>` + list(ex.map(e => `<div class="item"><span style="font-size:14px">${esc(e.title)} <span class="muted" style="font-size:12px">(${esc(e.type || "exam")}, ${e.questions?.length || 0}${LANG==="bn"?"টি":" items"})</span></span><button class="btn danger sm" data-act="del" data-col="exams" data-id="${e.id}">${LANG==="bn"?"মুছুন":"Delete"}</button></div>`));
+  },
+  async admExamBuilder(){
+    if(!isMod()) return denied();
+    if(!draftExam) return bar(t("newExam"), "admExams") + `<div class="card">${t("error")}</div>`;
+    const qs = draftExam.questions || [];
+    return bar(t("newExam"), "admExams") + `
+    <div class="card">
+      <div class="row" style="justify-content:space-between">
+        <b style="font-size:15px">${esc(draftExam.title || "(untitled)")}</b>
+        <span class="badge">${qs.length} ${LANG==="bn"?"প্রশ্ন":"questions"}</span>
+      </div>
+      <div class="muted" style="margin-top:4px">${esc(draftExam.type)} • ${esc(draftExam.subject || draftExam.institution || "")} • ${draftExam.minutes} ${LANG==="bn"?"মিনিট":"min"}</div>
+    </div>
+    <div class="card">
+      <h3 style="margin:0 0 12px;font-size:16px;font-weight:800">${t("addQuestion")}</h3>
+      <textarea id="newQ" rows="2" placeholder="${t("question")}"></textarea>
+      ${[0,1,2,3].map(i => `
+        <div class="q-opt-row" id="optRow${i}">
+          <span class="opt-letter" id="optLet${i}">${BN[i]}</span>
+          <input type="text" id="newO${i}" placeholder="${t("option")} ${BN[i]}">
+          <input type="radio" name="correctOpt" value="${i}" id="correct${i}">
+        </div>`).join("")}
+      <p class="muted" style="font-size:12px;margin:6px 0">${LANG==="bn"?"সঠিক উত্তরের পাশে রেডিও বাটনে ক্লিক করুন।":"Click the radio button next to the correct answer."}</p>
+      <button class="btn" data-act="addQuestionToDraft" style="width:100%">${t("saveQuestion")}</button>
+    </div>
+    <div class="card">
+      <h3 style="margin:0 0 12px;font-size:16px;font-weight:800">${LANG==="bn"?"সংরক্ষিত প্রশ্ন":"Saved Questions"}</h3>
+      ${qs.length ? qs.map((q, idx) => `
+        <div class="q-card">
+          <div class="q-num">${idx+1}</div>
+          <div style="font-weight:600;margin-bottom:8px">${esc(q.q)}</div>
+          ${q.o.map((o, j) => `<div class="opt ${j === q.a ? "right" : ""}" style="padding:8px 12px;margin:4px 0;font-size:13.5px">${BN[j]}. ${esc(o)} ${j === q.a ? "✓" : ""}</div>`).join("")}
+          <button class="btn danger sm" data-act="removeDraftQ" data-idx="${idx}" style="margin-top:8px">${LANG==="bn"?"মুছুন":"Remove"}</button>
+        </div>`).join("") : `<p class="muted">${t("noQuestions")}</p>`}
+    </div>
+    <div class="row" style="margin-top:8px">
+      <button class="btn" data-act="saveExam" style="flex:1">${t("save")} ${t("exam")}</button>
+      <button class="btn ghost" data-act="cancelExamBuilder">${t("cancel")}</button>
+    </div>`;
   },
   async admSettings(){
     if(!isAdmin()) return denied();
     const s = (await getDoc(doc(db, "settings", "payment"))).data() || {};
-    return bar(t("settings"), "admin") + `
+    return bar(t("settings"), "modPanel") + `
     <div class="card"><h3 style="margin:0 0 12px;font-size:16px;font-weight:800">${t("payment")}</h3>
       <input id="sp" type="number" value="${esc(s.price ?? 100)}" placeholder="${LANG==="bn"?"মূল্য (টাকা)":"Price (৳)"}">
       <input id="sn" value="${esc(s.number ?? "")}" placeholder="bKash/Nagad ${LANG==="bn"?"নম্বর":"number"}">
@@ -982,7 +1058,85 @@ const VIEWS = {
   }
 };
 
-// ---------- Buy / payment ----------
+/* Dynamic: prq list */
+async function loadPrqList(cat){
+  const ps = await getAll("papers");
+  const insts = uniq([...DEF_INST[cat], ...ps.filter(p => p.category === cat).map(p => p.institution)]);
+  const el = $("#prqList");
+  if(el) el.innerHTML = list(insts.map(i => item(i, "prqYear", { cat, inst: i })));
+}
+A.prqChip = el => {
+  document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
+  el.classList.add("active");
+  loadPrqList(el.dataset.cat);
+};
+
+/* Dynamic: users list */
+async function renderUsersList(){
+  const el = $("#usersList");
+  if(!el) return;
+  const us = (await getAll("users")).sort((a, b) => (a.email || "").localeCompare(b.email || ""));
+  el.innerHTML = list(us.map(u => {
+    const active = u.accessUntil?.toMillis?.() > Date.now();
+    const left = active ? Math.ceil((u.accessUntil.toMillis() - Date.now()) / DAY) : 0;
+    const isAd = u.email === ADMIN_EMAIL;
+    const isModerator = u.role === "moderator";
+    const canManage = isAdmin();
+    const modToggle = canManage ? `
+      <label class="switch" title="${t("moderator")}" onclick="event.stopPropagation()">
+        <input type="checkbox" data-act="toggleMod" data-uid="${u.id}" ${isModerator ? "checked" : ""} ${isAd ? "disabled" : ""}>
+        <span class="slider"></span>
+      </label>` : "";
+    const accessBtn = canManage && !isAd
+      ? (active ? `<button class="btn danger sm" data-act="lock" data-uid="${u.id}">${t("lock")}</button>`
+                : `<button class="btn sm" data-act="unlock" data-uid="${u.id}">${t("unlock")}</button>`)
+      : "";
+    const status = isAd ? `<span class="badge mod">${t("admin")}</span>` :
+      (active ? `<span class="badge approved">${LANG==="bn"?"আনলক • বাকি":"Unlocked • left"} ${left} ${LANG==="bn"?"দিন":"d"}</span>` : `<span class="badge rejected">${LANG==="bn"?"লক":"Locked"}</span>`);
+    const modBadge = isModerator ? `<span class="badge mod" style="margin-left:6px">${t("moderator")}</span>` : "";
+    return `<div class="item" style="align-items:flex-start">
+      <span style="font-size:14px;flex:1">
+        ${esc(u.name || "")}${modBadge}<br>
+        <span class="muted" style="font-size:12.5px">${esc(u.email || "")}</span><br>
+        ${status}
+      </span>
+      <div class="row" style="gap:6px;align-items:center">
+        ${modToggle}
+        ${accessBtn}
+      </div>
+    </div>`;
+  }));
+}
+
+/* Support load */
+async function loadSupport(){
+  const q = query(collection(db, "support"), where("uid","==",me.uid));
+  const s = await getDocs(q);
+  const ms = s.docs.map(d => ({id:d.id,...d.data()})).sort((a,b) => (b.createdAt?.toMillis?.() ?? 0) - (a.createdAt?.toMillis?.() ?? 0));
+  const el = $("#supList");
+  if(!el) return;
+  el.innerHTML = ms.map(m => `
+    <div style="padding:12px;border-bottom:1px solid var(--line)">
+      <div class="row" style="justify-content:space-between">
+        <b style="font-size:14px">${esc(m.subject)}</b>
+        <span class="badge ${m.status === "replied" ? "approved" : "pending"}">${esc(m.status || "pending")}</span>
+      </div>
+      <div class="muted" style="margin-top:6px;font-size:13px">${esc(m.message)}</div>
+      ${m.reply ? `<div style="margin-top:8px;padding:10px;background:rgba(106,158,255,.06);border-radius:10px;font-size:13px;border-left:3px solid var(--acc)"><b>${LANG==="bn"?"উত্তর":"Reply"}:</b> ${esc(m.reply)}</div>` : ""}
+    </div>`).join("") || `<p class="muted" style="margin:0">${t("nothing")}</p>`;
+}
+
+/* Photo modal */
+function openPhotoModal(){
+  $("#modalBox").innerHTML = `
+    <h3>${t("changePhoto")}</h3>
+    <p class="muted">${LANG==="bn"?"ছবি সিলেক্ট করুন (সর্বোচ্চ 200KB)":"Select a photo (max 200KB)"}</p>
+    <input type="file" id="photoFile" accept="image/*" style="margin-top:8px">
+    <div class="row" style="margin-top:12px"><button class="btn" data-act="savePhoto" style="flex:1">${t("save")}</button><button class="btn ghost" data-act="closeModal">${t("cancel")}</button></div>`;
+  $("#modal").style.display = "flex";
+}
+
+/* Buy */
 async function openBuy(){
   const s = (await getDoc(doc(db, "settings", "payment"))).data() || {};
   payInfo = { price: s.price ?? 100, number: s.number ?? "(নম্বর সেট হয়নি)" };
@@ -999,16 +1153,16 @@ async function openBuy(){
 }
 async function sendTx(){
   const tx = $("#tx").value.trim();
-  if(tx.length < 6) return alert(LANG==="bn"?"Transaction ID কমপক্ষে ৬ অক্ষরের হতে হবে":"Transaction ID must be at least 6 chars");
+  if(tx.length < 6) return alertOk(t("error"), LANG==="bn"?"Transaction ID কমপক্ষে ৬ অক্ষরের হতে হবে":"Transaction ID must be at least 6 chars", "warn");
   await addDoc(collection(db, "payments"), {
     uid: me.uid, email: me.email, name: me.displayName || "", method: $("#mth").value,
     txId: tx, amount: payInfo.price, status: "pending", createdAt: serverTimestamp()
   });
   $("#modal").style.display = "none";
-  toast(LANG==="bn"?"জমা হয়েছে। ১০-২০ মিনিট অপেক্ষা করুন।":"Submitted. Please wait 10-20 min.");
+  alertOk(t("success"), t("paymentSubmitted"), "success");
 }
 
-// ---------- Test ----------
+/* Test */
 async function startTest(id){
   const e = await getExam(id);
   clearInterval(T.tm);
@@ -1064,40 +1218,25 @@ function submit(){
     </div>` + rows;
 }
 
-// ---------- Support load ----------
-async function loadSupport(){
-  const q = query(collection(db, "support"), where("uid","==",me.uid));
-  const s = await getDocs(q);
-  const ms = s.docs.map(d => ({id:d.id,...d.data()})).sort((a,b) => (b.createdAt?.toMillis?.() ?? 0) - (a.createdAt?.toMillis?.() ?? 0));
-  const el = $("#supList");
-  if(!el) return;
-  el.innerHTML = ms.map(m => `
-    <div style="padding:12px;border-bottom:1px solid var(--line)">
-      <div class="row" style="justify-content:space-between">
-        <b style="font-size:14px">${esc(m.subject)}</b>
-        <span class="badge ${m.status === "replied" ? "approved" : "pending"}">${esc(m.status || "pending")}</span>
-      </div>
-      <div class="muted" style="margin-top:6px;font-size:13px">${esc(m.message)}</div>
-      ${m.reply ? `<div style="margin-top:8px;padding:10px;background:rgba(106,158,255,.06);border-radius:10px;font-size:13px;border-left:3px solid var(--acc)"><b>${LANG==="bn"?"উত্তর":"Reply"}:</b> ${esc(m.reply)}</div>` : ""}
-    </div>`).join("") || `<p class="muted" style="margin:0">${t("nothing")}</p>`;
+/* Exam builder helpers */
+function readExamBuilderForm(){
+  const type = $("#et").value;
+  const title = $("#etl").value.trim();
+  const subject = $("#es").value.trim();
+  const institution = $("#ei").value.trim();
+  const minutes = Number($("#em").value) || 60;
+  const neg = Number($("#en").value) || 0.25;
+  if(!title) return {error: t("fillAllFields")};
+  if(type === "exam" && !subject) return {error: t("fillAllFields")};
+  if(type === "admission" && !institution) return {error: t("fillAllFields")};
+  return {type, title, subject, institution, minutes, neg};
 }
 
-// ---------- Photo upload (base64) ----------
-function openPhotoModal(){
-  $("#modalBox").innerHTML = `
-    <h3>${t("changePhoto")}</h3>
-    <p class="muted">${LANG==="bn"?"ছবি সিলেক্ট করুন (সর্বোচ্চ 200KB)":"Select a photo (max 200KB)"}</p>
-    <input type="file" id="photoFile" accept="image/*" style="margin-top:8px">
-    <div class="row" style="margin-top:12px"><button class="btn" data-act="savePhoto" style="flex:1">${t("save")}</button><button class="btn ghost" data-act="closeModal">${t("cancel")}</button></div>`;
-  $("#modal").style.display = "flex";
-}
-
-// ---------- Actions ----------
+/* Actions */
 const A = {
   async login(){
-    try {
-      await signInWithPopup(auth, provider);
-    } catch(e) {
+    try { await signInWithPopup(auth, provider); }
+    catch(e){
       if(e.code === "auth/popup-blocked" || e.code === "auth/cancelled-popup-request"){
         return signInWithRedirect(auth, provider);
       }
@@ -1115,24 +1254,26 @@ const A = {
   prev: () => { T.idx = Math.max(0, T.idx - 1); draw(); },
   next: () => { T.idx = Math.min(T.e.questions.length - 1, T.idx + 1); draw(); },
   jump: el => { T.idx = +el.dataset.id; draw(); },
-  submit: () => { if(confirm(LANG==="bn"?"পরীক্ষা জমা দেবেন?":"Submit exam?")) submit(); },
+  submit: async () => {
+    if(await alertConfirm(t("submit"), LANG==="bn"?"পরীক্ষা জমা দেবেন?":"Submit exam?", "warn")) submit();
+  },
   editPhoto: () => openPhotoModal(),
   async savePhoto(){
     const f = $("#photoFile").files[0];
-    if(!f) return alert(LANG==="bn"?"ছবি সিলেক্ট করুন":"Select a photo");
-    if(f.size > 200*1024) return alert(LANG==="bn"?"ছবি ২০০KB এর কম হতে হবে":"Photo must be under 200KB");
+    if(!f) return alertOk(t("error"), LANG==="bn"?"ছবি সিলেক্ট করুন":"Select a photo", "warn");
+    if(f.size > 200*1024) return alertOk(t("error"), LANG==="bn"?"ছবি ২০০KB এর কম হতে হবে":"Photo must be under 200KB", "warn");
     const r = new FileReader();
     r.onload = async () => {
       await updateDoc(doc(db, "users", me.uid), { photo: r.result });
       $("#modal").style.display = "none";
-      toast(LANG==="bn"?"ছবি আপডেট হয়েছে":"Photo updated");
+      alertOk(t("success"), t("photoUpdated"), "success");
       go(route, ctx);
     };
     r.readAsDataURL(f);
   },
   async removePhoto(){
     await updateDoc(doc(db, "users", me.uid), { photo: "" });
-    toast(LANG==="bn"?"ছবি মুছে ফেলা হয়েছে":"Photo removed");
+    alertOk(t("success"), t("photoRemoved"), "success");
     go(route, ctx);
   },
   async saveProfile(){
@@ -1142,18 +1283,18 @@ const A = {
       phone: $("#pfPhone").value.trim()
     };
     await updateDoc(doc(db, "users", me.uid), d);
-    toast(LANG==="bn"?"প্রোফাইল সংরক্ষিত":"Profile saved");
+    alertOk(t("success"), t("profileSaved"), "success");
     go("profile");
   },
   async sendSupport(){
     const sub = $("#supSub").value.trim();
     const msg = $("#supMsg").value.trim();
-    if(!sub || !msg) return alert(LANG==="bn"?"বিষয় ও মেসেজ দিন":"Subject and message required");
+    if(!sub || !msg) return alertOk(t("error"), t("fillAllFields"), "warn");
     await addDoc(collection(db, "support"), {
       uid: me.uid, email: me.email, name: me.displayName || "",
       subject: sub, message: msg, status: "pending", createdAt: serverTimestamp()
     });
-    toast(LANG==="bn"?"মেসেজ পাঠানো হয়েছে":"Message sent");
+    alertOk(t("success"), t("messageSent"), "success");
     loadSupport();
     $("#supSub").value = ""; $("#supMsg").value = "";
   },
@@ -1163,11 +1304,12 @@ const A = {
     const base = Math.max(Date.now(), u.accessUntil?.toMillis?.() || 0);
     await updateDoc(ref, { accessUntil: Timestamp.fromMillis(base + 30*DAY) });
     await updateDoc(doc(db, "payments", el.dataset.id), { status: "approved" });
-    toast(LANG==="bn"?"অনুমোদন হয়েছে, ৩০ দিনের অ্যাক্সেস শুরু":"Approved, 30 days access started");
+    alertOk(t("success"), t("accessGranted"), "success");
     go("admPay");
   },
   async reject(el){
     await updateDoc(doc(db, "payments", el.dataset.id), { status: "rejected" });
+    alertOk(t("success"), t("rejected"), "warn");
     go("admPay");
   },
   async unlock(el){
@@ -1175,70 +1317,100 @@ const A = {
     const u = (await getDoc(ref)).data() || {};
     const base = Math.max(Date.now(), u.accessUntil?.toMillis?.() || 0);
     await updateDoc(ref, { accessUntil: Timestamp.fromMillis(base + 30*DAY) });
-    go("admUsers");
+    alertOk(t("success"), t("accessGranted"), "success");
+    renderUsersList();
   },
   async lock(el){
-    if(!confirm(LANG==="bn"?"এই ইউজারকে লক করবেন?":"Lock this user?")) return;
+    if(!await alertConfirm(t("lock"), LANG==="bn"?"এই ইউজারকে লক করবেন?":"Lock this user?", "warn")) return;
     await updateDoc(doc(db, "users", el.dataset.uid), { accessUntil: Timestamp.fromMillis(Date.now() - 1000) });
-    go("admUsers");
+    renderUsersList();
+  },
+  async toggleMod(el){
+    if(!isAdmin()) return alertOk(t("error"), t("denied"), "error");
+    const uid = el.dataset.uid;
+    if(el.checked){
+      await updateDoc(doc(db, "users", uid), { role: "moderator" });
+      alertOk(t("success"), t("moderatorAdded"), "success");
+    } else {
+      await updateDoc(doc(db, "users", uid), { role: "user" });
+      alertOk(t("success"), t("moderatorRemoved"), "success");
+    }
   },
   async del(el){
-    if(!confirm(LANG==="bn"?"মুছে ফেলবেন?":"Delete?")) return;
+    if(!await alertConfirm(t("confirmDelete"), t("confirmDeleteMsg"), "warn")) return;
     await deleteDoc(doc(db, el.dataset.col, el.dataset.id));
+    alertOk(t("success"), t("deleted"), "success");
     go(route, ctx);
   },
   async addPaper(){
     const d = { category: $("#pc").value, institution: $("#pi").value.trim(), year: $("#py").value.trim(), pdfUrl: $("#pu").value.trim() };
-    if(!d.institution || !d.year || !d.pdfUrl) return alert(LANG==="bn"?"প্রতিষ্ঠান, সাল ও PDF লিংক দিন":"Fill all fields");
+    if(!d.institution || !d.year || !d.pdfUrl) return alertOk(t("error"), t("fillAllFields"), "warn");
     await addDoc(collection(db, "papers"), d);
+    alertOk(t("success"), t("paperAdded"), "success");
     go("admPapers");
   },
-  async addExam(){
-    let qs;
-    try { qs = JSON.parse($("#eq").value); } catch(e){ return alert(LANG==="bn"?"প্রশ্নের JSON ঠিক নেই":"Invalid question JSON"); }
-    if(!Array.isArray(qs) || !qs.length) return alert(LANG==="bn"?"প্রশ্ন নেই":"No questions");
-    if(!qs.every(q => q.q && Array.isArray(q.o) && q.o.length === 4 && Number.isInteger(q.a) && q.a >= 0 && q.a < 4))
-      return alert(LANG==="bn"?"প্রতিটি প্রশ্নে q, o (৪টি অপশন), a (০-৩) থাকতে হবে":"Each question needs q, o (4 options), a (0-3)");
+  async startExamBuilder(){
+    const f = readExamBuilderForm();
+    if(f.error) return alertOk(t("error"), f.error, "warn");
+    draftExam = { ...f, questions: [] };
+    go("admExamBuilder");
+  },
+  async addQuestionToDraft(){
+    if(!draftExam) return alertOk(t("error"), t("error"), "error");
+    const q = $("#newQ").value.trim();
+    if(!q) return alertOk(t("error"), LANG==="bn"?"প্রশ্ন লিখুন":"Enter a question", "warn");
+    const opts = [0,1,2,3].map(i => $("#newO"+i).value.trim());
+    if(opts.some(o => !o)) return alertOk(t("error"), t("fillAllFields"), "warn");
+    const correctEl = document.querySelector('input[name="correctOpt"]:checked');
+    if(!correctEl) return alertOk(t("error"), t("selectCorrect"), "warn");
+    const a = Number(correctEl.value);
+    draftExam.questions.push({ q, o: opts, a });
+    alertOk(t("success"), t("questionAdded"), "success");
+    go("admExamBuilder");
+  },
+  async removeDraftQ(el){
+    if(!draftExam) return;
+    const idx = Number(el.dataset.idx);
+    draftExam.questions.splice(idx, 1);
+    go("admExamBuilder");
+  },
+  async saveExam(){
+    if(!draftExam) return;
+    if(!draftExam.questions.length) return alertOk(t("error"), t("atLeastOneQuestion"), "warn");
     await addDoc(collection(db, "exams"), {
-      type: $("#et").value, subject: $("#es").value.trim(), institution: $("#ei").value.trim(),
-      title: $("#etl").value.trim(), minutes: Number($("#em").value) || 60,
-      neg: Number($("#en").value) || 0.25, questions: qs
+      type: draftExam.type, subject: draftExam.subject, institution: draftExam.institution,
+      title: draftExam.title, minutes: draftExam.minutes, neg: draftExam.neg,
+      questions: draftExam.questions, createdAt: serverTimestamp()
     });
-    toast(LANG==="bn"?"পরীক্ষা যোগ হয়েছে":"Exam added");
+    draftExam = null;
+    alertOk(t("success"), t("examCreated"), "success");
+    go("admExams");
+  },
+  async cancelExamBuilder(){
+    if(!await alertConfirm(t("cancel"), LANG==="bn"?"খসড়া বাতিল করবেন?":"Discard draft?", "warn")) return;
+    draftExam = null;
     go("admExams");
   },
   async saveSettings(){
     await setDoc(doc(db, "settings", "payment"), { price: Number($("#sp").value) || 100, number: $("#sn").value.trim() });
-    toast(LANG==="bn"?"সংরক্ষিত হয়েছে":"Saved");
+    alertOk(t("success"), t("saved"), "success");
   },
   async deleteAccount(){
-    if(!confirm(t("deleteWarn"))) return;
+    if(!await alertConfirm(t("deleteTitle"), t("deleteWarn"), "warn")) return;
     try {
       await deleteDoc(doc(db, "users", me.uid));
       await deleteUser(me);
-      toast(LANG==="bn"?"অ্যাকাউন্ট ডিলিট হয়েছে":"Account deleted");
-      location.reload();
+      alertOk(t("success"), t("accountDeleted"), "success");
+      setTimeout(() => location.reload(), 1200);
     } catch(e){
       if(e.code === "auth/requires-recent-login"){
-        alert(LANG==="bn"?"দয়া করে আবার লগিন করুন তারপর ডিলিট করুন":"Please re-login and try again");
+        alertOk(t("error"), LANG==="bn"?"দয়া করে আবার লগিন করুন তারপর ডিলিট করুন":"Please re-login and try again", "warn");
       } else { showErr(e); }
     }
   }
 };
 
-/* ---------- Chips & dynamic lists ---------- */
-async function loadPrqList(cat){
-  const ps = await getAll("papers");
-  const insts = uniq([...DEF_INST[cat], ...ps.filter(p => p.category === cat).map(p => p.institution)]);
-  $("#prqList").innerHTML = list(insts.map(i => item(i, "prqYear", { cat, inst: i })));
-}
-A.prqChip = el => {
-  document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
-  el.classList.add("active");
-  loadPrqList(el.dataset.cat);
-};
-
-/* ---------- Drawer ---------- */
+/* Drawer */
 function openDrawer(){
   $("#drawer").classList.add("open");
   $("#drawerOverlay").classList.add("open");
@@ -1262,7 +1434,7 @@ $("#langToggle").addEventListener("click", () => {
   drawerFill();
 });
 
-/* ---------- Global events ---------- */
+/* Global events */
 document.addEventListener("click", async e => {
   const el = e.target.closest("[data-act]");
   if(!el || !A[el.dataset.act]) return;
@@ -1270,11 +1442,11 @@ document.addEventListener("click", async e => {
 });
 document.addEventListener("change", e => {
   const el = e.target.closest("[data-act]");
-  if(el && el.dataset.act === "agree") A.agree(el);
+  if(el && (el.dataset.act === "agree" || el.dataset.act === "toggleMod")) A[el.dataset.act](el);
 });
 document.addEventListener("contextmenu", e => e.preventDefault());
 
-/* ---------- Boot ---------- */
+/* Boot */
 applyTheme();
 applyLang();
 getRedirectResult(auth).catch(showErr);
