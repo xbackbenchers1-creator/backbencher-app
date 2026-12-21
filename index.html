@@ -39,11 +39,8 @@ body{
 }
 input,select,textarea{user-select:text;-webkit-user-select:text}
 
-/* ============ PREMIUM LOGIN (compact, clean) ============ */
-.login-wrap{
-  min-height:100vh;display:flex;align-items:center;justify-content:center;
-  padding:20px;position:relative;overflow:hidden;
-}
+/* PREMIUM LOGIN (compact) */
+.login-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;position:relative;overflow:hidden}
 .login-bg{position:absolute;inset:0;z-index:0;pointer-events:none}
 .login-bg .orb{position:absolute;border-radius:50%;filter:blur(100px);opacity:.35}
 .login-bg .orb.o1{width:360px;height:360px;background:#6a9eff;top:-140px;left:-120px;opacity:.18}
@@ -51,86 +48,59 @@ input,select,textarea{user-select:text;-webkit-user-select:text}
 .login-card{
   position:relative;z-index:2;width:100%;max-width:360px;
   background:linear-gradient(160deg,var(--card),var(--card2));
-  border:1px solid var(--line);
-  border-radius:24px;
+  border:1px solid var(--line);border-radius:24px;
   padding:36px 28px 28px;
   box-shadow:0 24px 64px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.05);
-  text-align:center;
-  animation:loginIn .55s cubic-bezier(.22,1,.36,1);
+  text-align:center;animation:loginIn .55s cubic-bezier(.22,1,.36,1);
 }
-[data-theme="light"] .login-card{
-  box-shadow:0 24px 64px rgba(20,24,36,.12),inset 0 1px 0 rgba(255,255,255,.9);
-}
-@keyframes loginIn{
-  from{opacity:0;transform:translateY(18px) scale(.97)}
-  to{opacity:1;transform:translateY(0) scale(1)}
-}
+[data-theme="light"] .login-card{box-shadow:0 24px 64px rgba(20,24,36,.12),inset 0 1px 0 rgba(255,255,255,.9)}
+@keyframes loginIn{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
 .login-card::before{
   content:'';position:absolute;inset:0;border-radius:24px;padding:1px;
   background:linear-gradient(135deg,rgba(106,158,255,.4),transparent 50%,rgba(160,106,255,.3));
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
-  -webkit-mask-composite:xor;mask-composite:exclude;
-  pointer-events:none;opacity:.6;
+  -webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;opacity:.6;
 }
 .login-logo{
-  width:64px;height:64px;margin:0 auto 16px;
-  border-radius:20px;
-  background:var(--grad);
-  display:flex;align-items:center;justify-content:center;
+  width:64px;height:64px;margin:0 auto 16px;border-radius:20px;
+  background:var(--grad);display:flex;align-items:center;justify-content:center;
   box-shadow:0 12px 32px rgba(106,158,255,.35),inset 0 2px 0 rgba(255,255,255,.22);
 }
 .login-logo svg{width:30px;height:30px;stroke:#fff;fill:none;stroke-width:1.9}
 .login-brand{
   font-size:22px;font-weight:800;letter-spacing:-.5px;
   background:var(--grad);-webkit-background-clip:text;background-clip:text;
-  -webkit-text-fill-color:transparent;color:transparent;
-  margin:0 0 4px;
+  -webkit-text-fill-color:transparent;color:transparent;margin:0 0 4px;
 }
-.login-tag{
-  font-size:12.5px;color:var(--mut);margin:0 0 22px;font-weight:500;
-}
+.login-tag{font-size:12.5px;color:var(--mut);margin:0 0 22px;font-weight:500}
 .login-btn{
   width:100%;padding:14px;font-size:14.5px;font-weight:700;
-  border-radius:14px;border:0;cursor:pointer;
-  background:var(--grad2);color:#fff;
+  border-radius:14px;border:0;cursor:pointer;background:var(--grad2);color:#fff;
   box-shadow:0 10px 26px rgba(79,124,255,.35);
   transition:all .25s cubic-bezier(.22,1,.36,1);
-  display:flex;align-items:center;justify-content:center;gap:9px;
-  font-family:inherit;
+  display:flex;align-items:center;justify-content:center;gap:9px;font-family:inherit;
 }
 .login-btn:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(79,124,255,.5)}
 .login-btn:active{transform:translateY(0) scale(.98)}
 .login-btn svg{width:18px;height:18px;flex-shrink:0}
-.login-foot{
-  margin-top:16px;font-size:11px;color:var(--mut);line-height:1.5;
-}
+.login-foot{margin-top:16px;font-size:11px;color:var(--mut);line-height:1.5}
 
 /* Header */
 header{
-  position:sticky;top:0;z-index:30;
-  background:var(--glass);
-  backdrop-filter:blur(18px) saturate(1.3);
-  -webkit-backdrop-filter:blur(18px) saturate(1.3);
-  padding:12px 18px;
-  display:flex;align-items:center;justify-content:space-between;
-  border-bottom:1px solid var(--line);
-  transition:background .35s,border-color .35s;
+  position:sticky;top:0;z-index:30;background:var(--glass);
+  backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3);
+  padding:12px 18px;display:flex;align-items:center;justify-content:space-between;
+  border-bottom:1px solid var(--line);transition:background .35s,border-color .35s;
 }
 header b{
   font-size:19px;font-weight:800;letter-spacing:-.3px;
   background:var(--grad);-webkit-background-clip:text;background-clip:text;
-  -webkit-text-fill-color:transparent;color:transparent;
-  display:flex;align-items:center;gap:8px;
+  -webkit-text-fill-color:transparent;color:transparent;display:flex;align-items:center;gap:8px;
 }
 header b::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--acc);box-shadow:0 0 10px var(--acc);display:inline-block}
 .hdr-right{display:flex;align-items:center;gap:10px}
 #who{font-size:12px;font-weight:600;color:var(--mut);letter-spacing:.2px}
-.menu-btn{
-  width:40px;height:40px;border-radius:12px;
-  background:transparent;border:1.5px solid var(--line);
-  display:flex;flex-direction:column;align-items:center;justify-content:center;
-  gap:4px;cursor:pointer;transition:all .25s;padding:0;
-}
+.menu-btn{width:40px;height:40px;border-radius:12px;background:transparent;border:1.5px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer;transition:all .25s;padding:0}
 .menu-btn:hover{border-color:var(--acc);background:rgba(106,158,255,.08)}
 .menu-btn span{display:block;width:16px;height:2px;border-radius:2px;background:var(--fg);transition:all .3s}
 .menu-btn:hover span{background:var(--acc)}
@@ -138,37 +108,15 @@ header b::before{content:'';width:8px;height:8px;border-radius:50%;background:va
 /* Drawer */
 .drawer-overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);z-index:40;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
 .drawer-overlay.open{opacity:1;visibility:visible}
-.drawer{
-  position:fixed;top:0;right:0;bottom:0;width:300px;max-width:85vw;
-  background:var(--card);border-left:1px solid var(--line);
-  z-index:45;transform:translateX(100%);
-  transition:transform .35s cubic-bezier(.22,1,.36,1);
-  display:flex;flex-direction:column;
-  box-shadow:-12px 0 40px rgba(0,0,0,.35);
-}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:300px;max-width:85vw;background:var(--card);border-left:1px solid var(--line);z-index:45;transform:translateX(100%);transition:transform .35s cubic-bezier(.22,1,.36,1);display:flex;flex-direction:column;box-shadow:-12px 0 40px rgba(0,0,0,.35)}
 .drawer.open{transform:translateX(0)}
-.drawer-head{
-  padding:20px 18px 16px;border-bottom:1px solid var(--line);
-  display:flex;align-items:center;gap:12px;
-  background:linear-gradient(160deg,var(--card) 0%,var(--card2) 100%);
-}
-.drawer-avatar{
-  width:48px;height:48px;border-radius:14px;background:var(--grad);
-  display:flex;align-items:center;justify-content:center;
-  font-weight:800;font-size:18px;color:#fff;flex-shrink:0;
-  overflow:hidden;position:relative;
-  box-shadow:0 6px 18px rgba(106,158,255,.3);
-}
+.drawer-head{padding:20px 18px 16px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px;background:linear-gradient(160deg,var(--card) 0%,var(--card2) 100%)}
+.drawer-avatar{width:48px;height:48px;border-radius:14px;background:var(--grad);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;color:#fff;flex-shrink:0;overflow:hidden;position:relative;box-shadow:0 6px 18px rgba(106,158,255,.3)}
 .drawer-avatar img{width:100%;height:100%;object-fit:cover}
 .drawer-name{font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:160px}
 .drawer-email{font-size:12px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:160px}
 .drawer-body{flex:1;overflow-y:auto;padding:8px 0}
-.drawer-item{
-  display:flex;align-items:center;gap:12px;padding:13px 18px;
-  cursor:pointer;font-size:14.5px;font-weight:500;
-  transition:background .2s,padding-left .25s;
-  border-left:3px solid transparent;
-}
+.drawer-item{display:flex;align-items:center;gap:12px;padding:13px 18px;cursor:pointer;font-size:14.5px;font-weight:500;transition:background .2s,padding-left .25s;border-left:3px solid transparent}
 .drawer-item:hover{background:rgba(106,158,255,.07);padding-left:22px;border-left-color:var(--acc)}
 .drawer-item .ico{width:22px;height:22px;flex-shrink:0;display:flex;align-items:center;justify-content:center}
 .drawer-item .ico svg{width:18px;height:18px;stroke:var(--mut);fill:none;stroke-width:1.8;transition:stroke .2s}
@@ -208,11 +156,7 @@ main{padding:20px;max-width:760px;margin:auto;position:relative;z-index:1;animat
   transition:all .3s cubic-bezier(.22,1,.36,1);color:var(--fg);
   display:flex;flex-direction:column;align-items:center;gap:10px;
 }
-.tile .tile-ico{
-  width:44px;height:44px;border-radius:13px;
-  background:rgba(106,158,255,.1);
-  display:flex;align-items:center;justify-content:center;transition:all .3s;
-}
+.tile .tile-ico{width:44px;height:44px;border-radius:13px;background:rgba(106,158,255,.1);display:flex;align-items:center;justify-content:center;transition:all .3s}
 .tile .tile-ico svg{width:22px;height:22px;stroke:var(--acc);fill:none;stroke-width:1.8}
 .tile::before{content:'';position:absolute;inset:0;background:var(--grad);opacity:0;transition:opacity .3s;border-radius:inherit}
 .tile:hover{transform:translateY(-4px) scale(1.02);border-color:rgba(106,158,255,.45);box-shadow:0 18px 44px rgba(106,158,255,.16)}
@@ -238,8 +182,7 @@ main{padding:20px;max-width:760px;margin:auto;position:relative;z-index:1;animat
   background:var(--grad2);color:#fff;border:0;
   border-radius:12px;padding:12px 20px;
   font-weight:700;cursor:pointer;font-size:14.5px;
-  letter-spacing:.2px;
-  box-shadow:0 6px 20px rgba(79,124,255,.28);
+  letter-spacing:.2px;box-shadow:0 6px 20px rgba(79,124,255,.28);
   transition:all .25s cubic-bezier(.22,1,.36,1);
   position:relative;overflow:hidden;font-family:inherit;
 }
@@ -264,10 +207,7 @@ input,select,textarea{
 }
 input:focus,select:focus,textarea:focus{border-color:var(--acc);box-shadow:0 0 0 3px rgba(106,158,255,.12)}
 input::placeholder,textarea::placeholder{color:var(--mut);opacity:.7}
-select{cursor:pointer;appearance:none;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%238b93a7' d='M6 8L2 4h8z'/%3E%3C/svg%3E");
-  background-repeat:no-repeat;background-position:right 14px center;padding-right:38px;
-}
+select{cursor:pointer;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%238b93a7' d='M6 8L2 4h8z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:38px}
 textarea{resize:vertical;min-height:80px;font-size:14px;line-height:1.6}
 input[type="checkbox"]{width:auto;margin:0;accent-color:var(--acc);transform:scale(1.15);cursor:pointer}
 
@@ -293,14 +233,7 @@ input[type="checkbox"]{width:auto;margin:0;accent-color:var(--acc);transform:sca
 /* Modal */
 #modal{position:fixed;inset:0;background:rgba(5,7,12,.82);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:20px;z-index:60;animation:fadeIn .25s ease}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
-#modalBox{
-  background:linear-gradient(160deg,var(--card) 0%,var(--card2) 100%);
-  border:1px solid var(--line);border-radius:22px;
-  padding:26px;max-width:440px;width:100%;
-  box-shadow:0 24px 60px rgba(0,0,0,.5),0 0 40px rgba(106,158,255,.08);
-  animation:popIn .35s cubic-bezier(.22,1,.36,1);
-  max-height:90vh;overflow-y:auto;
-}
+#modalBox{background:linear-gradient(160deg,var(--card) 0%,var(--card2) 100%);border:1px solid var(--line);border-radius:22px;padding:26px;max-width:440px;width:100%;box-shadow:0 24px 60px rgba(0,0,0,.5),0 0 40px rgba(106,158,255,.08);animation:popIn .35s cubic-bezier(.22,1,.36,1);max-height:90vh;overflow-y:auto}
 @keyframes popIn{from{opacity:0;transform:scale(.94) translateY(12px)}to{opacity:1;transform:scale(1) translateY(0)}}
 #modalBox h3{margin:0 0 14px;font-size:20px;font-weight:800;background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
 
@@ -324,12 +257,7 @@ iframe{width:100%;height:78vh;border:0;border-radius:var(--r2);background:#fff;b
 .nav span.done{background:rgba(62,207,142,.25);color:var(--ok)}
 
 /* Profile */
-.profile-avatar-lg{
-  width:100px;height:100px;border-radius:30px;background:var(--grad);
-  display:flex;align-items:center;justify-content:center;
-  font-weight:800;font-size:36px;color:#fff;margin:0 auto 14px;
-  overflow:hidden;position:relative;box-shadow:0 12px 36px rgba(106,158,255,.35);
-}
+.profile-avatar-lg{width:100px;height:100px;border-radius:30px;background:var(--grad);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:36px;color:#fff;margin:0 auto 14px;overflow:hidden;position:relative;box-shadow:0 12px 36px rgba(106,158,255,.35)}
 .profile-avatar-lg img{width:100%;height:100%;object-fit:cover}
 .avatar-edit{position:absolute;bottom:-4px;right:-4px;width:32px;height:32px;border-radius:50%;background:var(--card2);border:2px solid var(--card);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .2s}
 .avatar-edit:hover{transform:scale(1.1)}
@@ -342,46 +270,16 @@ iframe{width:100%;height:78vh;border:0;border-radius:var(--r2);background:#fff;b
 .chip.active{background:var(--grad2);color:#fff;border-color:transparent;box-shadow:0 4px 14px rgba(79,124,255,.3)}
 
 /* Toast */
-.toast{
-  position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);
-  background:var(--card);border:1px solid var(--line);
-  border-radius:14px;padding:12px 20px;font-size:13.5px;font-weight:600;
-  box-shadow:0 12px 40px rgba(0,0,0,.4);z-index:80;
-  opacity:0;transition:all .35s cubic-bezier(.22,1,.36,1);
-  pointer-events:none;max-width:90vw;text-align:center;
-}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 20px;font-size:13.5px;font-weight:600;box-shadow:0 12px 40px rgba(0,0,0,.4);z-index:80;opacity:0;transition:all .35s cubic-bezier(.22,1,.36,1);pointer-events:none;max-width:90vw;text-align:center}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
 /* Premium Alert */
-.alert-overlay{
-  position:fixed;inset:0;background:rgba(5,7,12,.85);
-  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
-  display:flex;align-items:center;justify-content:center;
-  padding:20px;z-index:100;
-  opacity:0;visibility:hidden;transition:opacity .3s ease,visibility .3s;
-}
+.alert-overlay{position:fixed;inset:0;background:rgba(5,7,12,.85);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;padding:20px;z-index:100;opacity:0;visibility:hidden;transition:opacity .3s ease,visibility .3s}
 .alert-overlay.show{opacity:1;visibility:visible}
-.alert-box{
-  background:linear-gradient(160deg,var(--card) 0%,var(--card2) 100%);
-  border:1px solid var(--line);
-  border-radius:24px;padding:32px 28px;max-width:380px;width:100%;
-  text-align:center;
-  box-shadow:0 28px 70px rgba(0,0,0,.55),0 0 50px rgba(106,158,255,.1);
-  transform:scale(.92) translateY(14px);
-  transition:transform .4s cubic-bezier(.22,1,.36,1);
-  position:relative;overflow:hidden;
-}
+.alert-box{background:linear-gradient(160deg,var(--card) 0%,var(--card2) 100%);border:1px solid var(--line);border-radius:24px;padding:32px 28px;max-width:380px;width:100%;text-align:center;box-shadow:0 28px 70px rgba(0,0,0,.55),0 0 50px rgba(106,158,255,.1);transform:scale(.92) translateY(14px);transition:transform .4s cubic-bezier(.22,1,.36,1);position:relative;overflow:hidden}
 .alert-overlay.show .alert-box{transform:scale(1) translateY(0)}
-.alert-box::before{
-  content:'';position:absolute;top:-60px;left:50%;transform:translateX(-50%);
-  width:200px;height:120px;background:var(--grad);filter:blur(70px);opacity:.18;border-radius:50%;
-}
-.alert-ico{
-  width:64px;height:64px;margin:0 auto 16px;border-radius:20px;
-  display:flex;align-items:center;justify-content:center;
-  background:var(--grad);position:relative;z-index:1;
-  box-shadow:0 12px 32px rgba(106,158,255,.4);
-}
+.alert-box::before{content:'';position:absolute;top:-60px;left:50%;transform:translateX(-50%);width:200px;height:120px;background:var(--grad);filter:blur(70px);opacity:.18;border-radius:50%}
+.alert-ico{width:64px;height:64px;margin:0 auto 16px;border-radius:20px;display:flex;align-items:center;justify-content:center;background:var(--grad);position:relative;z-index:1;box-shadow:0 12px 32px rgba(106,158,255,.4)}
 .alert-ico svg{width:30px;height:30px;stroke:#fff;fill:none;stroke-width:2.2}
 .alert-ico.success{background:var(--grad-ok);box-shadow:0 12px 32px rgba(62,207,142,.4)}
 .alert-ico.error{background:var(--grad-bad);box-shadow:0 12px 32px rgba(255,94,108,.4)}
@@ -393,20 +291,12 @@ iframe{width:100%;height:78vh;border:0;border-radius:var(--r2);background:#fff;b
 
 /* Countdown */
 .countdown{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
-.cd-box{
-  background:var(--bg2);border:1px solid var(--line);
-  border-radius:14px;padding:12px 10px;min-width:64px;
-  text-align:center;position:relative;overflow:hidden;
-}
+.cd-box{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:12px 10px;min-width:64px;text-align:center;position:relative;overflow:hidden}
 .cd-box::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--grad);opacity:.7}
-.cd-num{
-  font-size:22px;font-weight:800;font-variant-numeric:tabular-nums;
-  background:var(--grad);-webkit-background-clip:text;background-clip:text;
-  -webkit-text-fill-color:transparent;color:transparent;line-height:1.2;
-}
+.cd-num{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums;background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;line-height:1.2}
 .cd-lbl{font-size:10.5px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.5px;margin-top:4px}
 
-/* User detail row */
+/* Detail row */
 .detail-row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
 .detail-row:last-child{border-bottom:0}
 .detail-row .dl{color:var(--mut);font-weight:600}
@@ -422,41 +312,32 @@ iframe{width:100%;height:78vh;border:0;border-radius:var(--r2);background:#fff;b
 .q-opt-row .opt-letter{width:26px;height:26px;border-radius:8px;background:var(--card2);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:var(--mut);flex-shrink:0}
 
 /* Image upload */
-.img-up{
-  display:flex;align-items:center;gap:10px;margin:8px 0;
-  padding:10px 14px;border-radius:12px;
-  background:var(--bg2);border:1.5px dashed var(--line);
-  cursor:pointer;transition:all .25s;
-}
+.img-up{display:flex;align-items:center;gap:10px;margin:8px 0;padding:10px 14px;border-radius:12px;background:var(--bg2);border:1.5px dashed var(--line);cursor:pointer;transition:all .25s}
 .img-up:hover{border-color:var(--acc);background:rgba(106,158,255,.05)}
-.img-up .up-ico{
-  width:34px;height:34px;border-radius:10px;flex-shrink:0;
-  background:rgba(106,158,255,.12);
-  display:flex;align-items:center;justify-content:center;
-}
+.img-up .up-ico{width:34px;height:34px;border-radius:10px;flex-shrink:0;background:rgba(106,158,255,.12);display:flex;align-items:center;justify-content:center}
 .img-up .up-ico svg{width:17px;height:17px;stroke:var(--acc);fill:none;stroke-width:1.9}
 .img-up .up-txt{font-size:13px;font-weight:600;color:var(--mut)}
-.img-prev{
-  position:relative;display:inline-block;margin:6px 0;
-}
-.img-prev img{
-  max-width:120px;max-height:90px;border-radius:10px;
-  border:1px solid var(--line);display:block;
-}
-.img-prev .rm{
-  position:absolute;top:-6px;right:-6px;width:22px;height:22px;
-  border-radius:50%;background:var(--bad);color:#fff;border:0;
-  font-size:13px;font-weight:700;cursor:pointer;display:flex;
-  align-items:center;justify-content:center;line-height:1;
-}
+.img-prev{position:relative;display:inline-block;margin:6px 0}
+.img-prev img{max-width:120px;max-height:90px;border-radius:10px;border:1px solid var(--line);display:block}
+.img-prev .rm{position:absolute;top:-6px;right:-6px;width:22px;height:22px;border-radius:50%;background:var(--bad);color:#fff;border:0;font-size:13px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;line-height:1}
 
-/* Exam type chooser */
-.exam-type-card{display:flex;gap:12px;margin:14px 0}
-.exam-type-opt{flex:1;background:var(--bg2);border:1.5px solid var(--line);border-radius:16px;padding:16px 12px;text-align:center;cursor:pointer;transition:all .25s;position:relative;overflow:hidden}
-.exam-type-opt:hover{border-color:var(--acc);transform:translateY(-2px)}
-.exam-type-opt.sel{border-color:var(--acc);background:rgba(106,158,255,.1);box-shadow:0 0 20px rgba(106,158,255,.15)}
-.exam-type-opt .et-title{font-weight:800;font-size:14px;margin-bottom:4px}
-.exam-type-opt .et-desc{font-size:11.5px;color:var(--mut);line-height:1.5}
+/* Marks picker */
+.marks-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.marks-btn{background:var(--bg2);border:1.5px solid var(--line);border-radius:14px;padding:16px 8px;text-align:center;cursor:pointer;transition:all .25s cubic-bezier(.22,1,.36,1);position:relative;overflow:hidden}
+.marks-btn:hover{border-color:var(--acc);transform:translateY(-3px);box-shadow:0 10px 24px rgba(106,158,255,.18)}
+.marks-btn .m-num{font-size:22px;font-weight:800;line-height:1.1;background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+.marks-btn .m-lbl{font-size:11px;font-weight:700;color:var(--mut);margin-top:4px;text-transform:uppercase;letter-spacing:.4px}
+.marks-btn .m-time{font-size:11px;font-weight:600;color:var(--acc);margin-top:6px}
+.marks-btn.disabled{opacity:.35;cursor:not-allowed;pointer-events:none}
+
+/* Chapter check chips */
+.chk-list{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.chk-item{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:12px;background:var(--bg2);border:1.5px solid var(--line);cursor:pointer;transition:all .2s}
+.chk-item:hover{border-color:rgba(106,158,255,.4)}
+.chk-item.sel{border-color:var(--acc);background:rgba(106,158,255,.08)}
+.chk-item input{width:20px;height:20px;margin:0;accent-color:var(--acc);cursor:pointer;flex-shrink:0}
+.chk-item .chk-lbl{font-weight:600;font-size:14px;flex:1}
+.chk-item .chk-cnt{font-size:12px;color:var(--mut);font-weight:600}
 
 /* Scrollbar */
 ::-webkit-scrollbar{width:8px;height:8px}
@@ -485,6 +366,9 @@ iframe{width:100%;height:78vh;border:0;border-radius:var(--r2);background:#fff;b
   .login-logo{width:56px;height:56px;border-radius:18px}
   .login-logo svg{width:26px;height:26px}
   .login-brand{font-size:20px}
+  .marks-grid{gap:8px}
+  .marks-btn{padding:14px 6px}
+  .marks-btn .m-num{font-size:19px}
 }
 </style>
 </head>
@@ -575,6 +459,26 @@ const ADM_INST = ["ঢাবি","রাবি","চবি","জাবি","শ�
 const SUBJECTS = ["Physics","Chemistry","Math","Biology","ICT"];
 const BN = ["ক","খ","গ","ঘ"];
 
+/* Subjects with papers */
+const EXAM_SUBJECTS = {
+  "Physics": ["1st Paper","2nd Paper"],
+  "Chemistry": ["1st Paper","2nd Paper"],
+  "Math": ["1st Paper","2nd Paper"],
+  "Biology": ["1st Paper","2nd Paper"],
+  "ICT": ["Single Paper"]
+};
+
+/* Marks → time mapping */
+const MARKS_TABLE = [
+  { m: 20,  t: 15 },
+  { m: 25,  t: 18 },
+  { m: 30,  t: 20 },
+  { m: 45,  t: 30 },
+  { m: 60,  t: 45 },
+  { m: 80,  t: 55 },
+  { m: 100, t: 60 }
+];
+
 const ERR = {
   "auth/unauthorized-domain": "Firebase → Authentication → Settings → Authorized domains-এ xbackbenchers1-creator.github.io যোগ করুন।",
   "auth/operation-not-allowed": "Firebase → Authentication → Sign-in method-এ Google চালু করুন।",
@@ -584,7 +488,6 @@ const ERR = {
   "unavailable": "Firestore-এর সাথে সংযোগ হচ্ছে না। ইন্টারনেট দেখে আবার চেষ্টা করুন।"
 };
 
-/* Translations */
 const I18N = {
   bn:{
     profile:"প্রোফাইল",payHistory:"পেমেন্ট হিস্টোরি",support:"সাপোর্ট",theme:"ডার্ক / লাইট",
@@ -611,17 +514,15 @@ const I18N = {
     approve:"Approve",reject:"Reject",lock:"লক করুন",unlock:"আনলক (৩০ দিন)",
     admin:"Admin",pending:"pending",approved:"approved",rejected:"rejected",
     settings:"সেটিংস",payment:"পেমেন্ট",users:"ইউজার",papers:"প্রশ্নপত্র",exams:"পরীক্ষা",
-    addPaper:"যোগ করুন",addExam:"যোগ করুন",saveSettings:"সংরক্ষণ করুন",
+    addPaper:"যোগ করুন",saveSettings:"সংরক্ষণ করুন",
     all:"সব",engineering:"ইঞ্জিনিয়ারিং",university:"বিশ্ববিদ্যালয়",medical:"মেডিকেল",
-    moderator:"মডারেটর",makeMod:"মডারেটর করুন",removeMod:"মডারেটর সরান",
-    newPaper:"নতুন পেপার",newExam:"নতুন পরীক্ষা",
+    moderator:"মডারেটর",newPaper:"নতুন পেপার",newExam:"নতুন পরীক্ষা",
     addQuestion:"প্রশ্ন যোগ করুন",question:"প্রশ্ন",option:"অপশন",correctAnswer:"সঠিক উত্তর",
     saveQuestion:"প্রশ্ন সংরক্ষণ করুন",noQuestions:"কোনো প্রশ্ন নেই",
-    examType:"পরীক্ষার ধরন",subjectLabel:"বিষয়",univLabel:"বিশ্ববিদ্যালয়",
-    titleLabel:"শিরোনাম",timeLabel:"সময় (মিনিট)",negLabel:"নেগেটিভ মার্ক",
+    subjectLabel:"বিষয়",titleLabel:"শিরোনাম",timeLabel:"সময় (মিনিট)",negLabel:"নেগেটিভ মার্ক",
     createExam:"পরীক্ষা তৈরি করুন",
     confirmDelete:"আপনি কি নিশ্চিত?",confirmDeleteMsg:"এই আইটেমটি স্থায়ীভাবে মুছে যাবে।",
-    yesDelete:"হ্যাঁ, মুছুন",added:"যোগ হয়েছে",deleted:"মুছে ফেলা হয়েছে",
+    yesDelete:"হ্যাঁ, মুছুন",deleted:"মুছে ফেলা হয়েছে",
     saved:"সংরক্ষিত হয়েছে",error:"সমস্যা হয়েছে",success:"সফল",
     atLeastOneQuestion:"কমপক্ষে একটি প্রশ্ন যোগ করুন",
     fillAllFields:"সব ঘর পূরণ করুন",
@@ -634,25 +535,25 @@ const I18N = {
     messageSent:"মেসেজ পাঠানো হয়েছে",accessGranted:"অ্যাক্সেস দেওয়া হয়েছে",
     accountDeleted:"অ্যাকাউন্ট ডিলিট হয়েছে",
     modPanel:"মডারেটর প্যানেল",modHint:"আপনি মডারেটর হিসেবে পরীক্ষা ও প্রশ্নপত্র যোগ করতে পারবেন।",
-    cancelExam:"বাতিল করুন",
-    cancelExamConfirm:"পরীক্ষা বাতিল করবেন?",
-    cancelExamWarn:"আপনার সব উত্তর মুছে যাবে।",
-    yesCancel:"হ্যাঁ, বাতিল",
+    cancelExam:"বাতিল করুন",cancelExamConfirm:"পরীক্ষা বাতিল করবেন?",cancelExamWarn:"আপনার সব উত্তর মুছে যাবে।",yesCancel:"হ্যাঁ, বাতিল",
     days:"দিন",hours:"ঘন্টা",mins:"মিনিট",secs:"সেকেন্ড",
-    approvedOn:"Approved হয়েছে",
-    lockedOn:"লক হবে",
-    accessUntil:"অ্যাক্সেস শেষ",
-    userDetails:"ইউজার বিস্তারিত",
-    joinedOn:"যোগদান",
-    status:"স্ট্যাটাস",
-    active:"সক্রিয়",
-    locked:"লক",
-    uploadImg:"ছবি আপলোড",
-    uploadQImg:"প্রশ্নের ছবি (ঐচ্ছিক)",
-    uploadOptImg:"অপশনের ছবি (ঐচ্ছিক)",
-    removeImg:"মুছুন",
-    loginTag:"প্রিমিয়াম লার্নিং প্ল্যাটফর্ম",
-    loginFoot:"সাইন ইন করলে আপনি আমাদের শর্তাবলি মেনে নিচ্ছেন"
+    approvedOn:"Approved হয়েছে",lockedOn:"লক হবে",accessUntil:"অ্যাক্সেস শেষ",
+    userDetails:"ইউজার বিস্তারিত",joinedOn:"যোগদান",status:"স্ট্যাটাস",active:"সক্রিয়",locked:"লক",
+    uploadQImg:"প্রশ্নের ছবি (ঐচ্ছিক)",uploadOptImg:"অপশনের ছবি (ঐচ্ছিক)",
+    loginTag:"প্রিমিয়াম লার্নিং প্ল্যাটফর্ম",loginFoot:"সাইন ইন করলে আপনি আমাদের শর্তাবলি মেনে নিচ্ছেন",
+    chapterWise:"Chapter Wise",manual:"Manual",manualDesc:"একাধিক অধ্যায় একসাথে সিলেক্ট করে পরীক্ষা দিন",
+    chapterWiseDesc:"অধ্যায়ভিত্তিক পরীক্ষা দিন",chooseChapter:"অধ্যায় নির্বাচন করুন",
+    chooseChapters:"অধ্যায়(গুলি) নির্বাচন করুন",chooseMarks:"কত মার্কের পরীক্ষা দিতে চান?",
+    marksDesc:"মার্ক সিলেক্ট করুন, সময় স্বয়ংক্রিয়ভাবে সেট হবে",availableQ:"উপলব্ধ প্রশ্ন",
+    notEnoughQ:"পর্যাপ্ত প্রশ্ন নেই",notEnoughQMsg:"এই অধ্যায়ে মোট {n}টি প্রশ্ন আছে, আপনি {m}টি চেয়েছেন।",
+    selectChapterFirst:"কমপক্ষে একটি অধ্যায় সিলেক্ট করুন",
+    startNow:"পরীক্ষা শুরু করুন",autoTime:"স্বয়ংক্রিয় সময়",
+    addChapter:"অধ্যায় যোগ করুন",chapterName:"অধ্যায়ের নাম",
+    chapters:"অধ্যায়সমূহ",noChapters:"কোনো অধ্যায় নেই",
+    manageChapters:"অধ্যায় ম্যানেজ করুন",questionCount:"প্রশ্ন সংখ্যা",
+    paper:"পত্র",subject:"বিষয়",selectPaper:"পত্র নির্বাচন করুন",
+    examMode:"পরীক্ষার ধরন",chapterMode:"Chapter Wise",manualMode:"Manual",
+    selectedChapters:"সিলেক্টেড অধ্যায়",questionsFrom:"প্রশ্ন থেকে"
   },
   en:{
     profile:"Profile",payHistory:"Payment History",support:"Support",theme:"Dark / Light",
@@ -679,17 +580,15 @@ const I18N = {
     approve:"Approve",reject:"Reject",lock:"Lock",unlock:"Unlock (30 days)",
     admin:"Admin",pending:"pending",approved:"approved",rejected:"rejected",
     settings:"Settings",payment:"Payment",users:"Users",papers:"Papers",exams:"Exams",
-    addPaper:"Add",addExam:"Add",saveSettings:"Save Settings",
+    addPaper:"Add",saveSettings:"Save Settings",
     all:"All",engineering:"Engineering",university:"University",medical:"Medical",
-    moderator:"Moderator",makeMod:"Make Moderator",removeMod:"Remove Moderator",
-    newPaper:"New Paper",newExam:"New Exam",
+    moderator:"Moderator",newPaper:"New Paper",newExam:"New Exam",
     addQuestion:"Add Question",question:"Question",option:"Option",correctAnswer:"Correct Answer",
     saveQuestion:"Save Question",noQuestions:"No questions",
-    examType:"Exam Type",subjectLabel:"Subject",univLabel:"University",
-    titleLabel:"Title",timeLabel:"Time (minutes)",negLabel:"Negative Marks",
+    subjectLabel:"Subject",titleLabel:"Title",timeLabel:"Time (minutes)",negLabel:"Negative Marks",
     createExam:"Create Exam",
     confirmDelete:"Are you sure?",confirmDeleteMsg:"This item will be permanently deleted.",
-    yesDelete:"Yes, Delete",added:"Added",deleted:"Deleted",
+    yesDelete:"Yes, Delete",deleted:"Deleted",
     saved:"Saved",error:"Error",success:"Success",
     atLeastOneQuestion:"Add at least one question",
     fillAllFields:"Fill all fields",
@@ -702,25 +601,25 @@ const I18N = {
     messageSent:"Message sent",accessGranted:"Access granted",
     accountDeleted:"Account deleted",
     modPanel:"Moderator Panel",modHint:"As a moderator you can add exams and papers.",
-    cancelExam:"Cancel",
-    cancelExamConfirm:"Cancel exam?",
-    cancelExamWarn:"All your answers will be lost.",
-    yesCancel:"Yes, Cancel",
+    cancelExam:"Cancel",cancelExamConfirm:"Cancel exam?",cancelExamWarn:"All your answers will be lost.",yesCancel:"Yes, Cancel",
     days:"Days",hours:"Hours",mins:"Mins",secs:"Secs",
-    approvedOn:"Approved on",
-    lockedOn:"Locks on",
-    accessUntil:"Access until",
-    userDetails:"User Details",
-    joinedOn:"Joined",
-    status:"Status",
-    active:"Active",
-    locked:"Locked",
-    uploadImg:"Upload Image",
-    uploadQImg:"Question Image (optional)",
-    uploadOptImg:"Option Image (optional)",
-    removeImg:"Remove",
-    loginTag:"Premium Learning Platform",
-    loginFoot:"By signing in you agree to our terms"
+    approvedOn:"Approved on",lockedOn:"Locks on",accessUntil:"Access until",
+    userDetails:"User Details",joinedOn:"Joined",status:"Status",active:"Active",locked:"Locked",
+    uploadQImg:"Question Image (optional)",uploadOptImg:"Option Image (optional)",
+    loginTag:"Premium Learning Platform",loginFoot:"By signing in you agree to our terms",
+    chapterWise:"Chapter Wise",manual:"Manual",manualDesc:"Select multiple chapters and take exam",
+    chapterWiseDesc:"Take chapter-wise exam",chooseChapter:"Select Chapter",
+    chooseChapters:"Select Chapter(s)",chooseMarks:"How many marks do you want?",
+    marksDesc:"Select marks, time is set automatically",availableQ:"Available questions",
+    notEnoughQ:"Not enough questions",notEnoughQMsg:"This chapter has {n} questions, you requested {m}.",
+    selectChapterFirst:"Select at least one chapter",
+    startNow:"Start Exam",autoTime:"Auto time",
+    addChapter:"Add Chapter",chapterName:"Chapter Name",
+    chapters:"Chapters",noChapters:"No chapters yet",
+    manageChapters:"Manage Chapters",questionCount:"Questions",
+    paper:"Paper",subject:"Subject",selectPaper:"Select Paper",
+    examMode:"Exam Mode",chapterMode:"Chapter Wise",manualMode:"Manual",
+    selectedChapters:"Selected Chapters",questionsFrom:"from"
   }
 };
 let LANG = localStorage.getItem("bb_lang") || "bn";
@@ -739,7 +638,6 @@ function applyLang(){
   document.documentElement.lang = LANG === "bn" ? "bn" : "en";
 }
 
-/* Theme */
 let THEME = localStorage.getItem("bb_theme") || "dark";
 function applyTheme(){
   document.documentElement.setAttribute("data-theme", THEME);
@@ -770,7 +668,6 @@ function fmtDate(ts){
     year:"numeric", month:"short", day:"numeric", hour:"2-digit", minute:"2-digit"
   });
 }
-
 function toast(msg){
   const el = $("#toast");
   el.textContent = msg;
@@ -815,7 +712,6 @@ function alertOk(title, msg, type="success"){
 function alertConfirm(title, msg, type="warn", confirmText){
   return premiumAlert({title, msg, type, confirmText: confirmText || t("yesDelete"), cancelText: t("cancel"), showCancel: true});
 }
-
 function showErr(e){
   console.error(e);
   const msg = ERR[e?.code] || e?.message || String(e);
@@ -827,8 +723,8 @@ function clearErr(){ $("#errBox").textContent = ""; }
 
 let me = null, profile = {}, route = "home", ctx = {}, payInfo = {}, T = {}, draftExam = null;
 let countdownTimer = null;
-/* Image buffers for exam builder */
 let draftQImg = "", draftOptImg = ["","","",""];
+let selectedChapters = []; // for manual/chapter selection
 
 const isAdmin = () => !!me && me.email === ADMIN_EMAIL;
 const isMod = () => isAdmin() || profile?.role === "moderator";
@@ -836,7 +732,6 @@ const hasAccess = () => isAdmin() || profile?.accessUntil?.toMillis?.() > Date.n
 
 async function getAll(col){ const s = await getDocs(collection(db, col)); return s.docs.map(d => ({ id: d.id, ...d.data() })); }
 async function refresh(){ const s = await getDoc(doc(db, "users", me.uid)); profile = s.data() || {}; }
-async function getExam(id){ const s = await getDoc(doc(db, "exams", id)); if(!s.exists()) throw new Error("পরীক্ষা পাওয়া যায়নি"); return { id, ...s.data() }; }
 async function getUser(id){ const s = await getDoc(doc(db, "users", id)); if(!s.exists()) return null; return { id, ...s.data() }; }
 
 const bar = (title, to="home", c={}) => `<div class="row" style="margin-bottom:16px"><button class="btn ghost" data-act="nav" data-route="${to}" data-ctx="${esc(JSON.stringify(c))}">${t("back")}</button><b style="font-size:18px;font-weight:800">${esc(title)}</b></div>`;
@@ -859,14 +754,10 @@ function drawerFill(){
   $("#drawerName").textContent = profile.name || me.displayName || "User";
   $("#drawerEmail").textContent = me.email || "";
   const av = $("#drawerAvatar");
-  if(profile.photo){
-    av.innerHTML = `<img src="${esc(profile.photo)}" alt="">`;
-  } else {
-    av.textContent = (profile.name || me.displayName || "U")[0].toUpperCase();
-  }
+  if(profile.photo){ av.innerHTML = `<img src="${esc(profile.photo)}" alt="">`; }
+  else { av.textContent = (profile.name || me.displayName || "U")[0].toUpperCase(); }
 }
 
-/* Countdown HTML */
 function buildCountdownHTML(untilMillis){
   return `
     <div class="countdown" data-until="${untilMillis}">
@@ -894,15 +785,12 @@ function startCountdowns(){
   countdownTimer = setInterval(tick, 1000);
 }
 
-/* ============ COMPACT PREMIUM LOGIN ============ */
+/* ============ LOGIN ============ */
 function renderLogin(){
   $("#who").textContent = "";
   $("#app").innerHTML = `
   <div class="login-wrap">
-    <div class="login-bg">
-      <div class="orb o1"></div>
-      <div class="orb o2"></div>
-    </div>
+    <div class="login-bg"><div class="orb o1"></div><div class="orb o2"></div></div>
     <div class="login-card">
       <div class="login-logo">
         <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
@@ -1152,16 +1040,201 @@ const VIEWS = {
     return bar(c.title, "prqYear", { cat: c.cat, inst: c.inst }) + `<iframe src="${esc(c.url)}#toolbar=0"></iframe>`;
   },
 
+  /* ============ EXAM — NEW SYSTEM ============ */
   async exm(){
     if(!hasAccess()) return bar(t("exam")) + locked();
-    const ex = await getAll("exams");
-    const subs = uniq([...SUBJECTS, ...ex.filter(e => (e.type || "exam") === "exam").map(e => e.subject)]);
-    return bar(t("exam")) + list(subs.map(s => item(s, "exmList", { subject: s })));
+    /* Mode chooser: Chapter Wise / Manual */
+    return bar(t("exam")) + `
+    <div class="card" style="text-align:center">
+      <h3 style="margin:0 0 6px;font-size:18px;font-weight:800">${t("examMode")}</h3>
+      <p class="muted" style="margin:0 0 16px;font-size:13px">${LANG==="bn"?"কীভাবে পরীক্ষা দিতে চান?":"How do you want to take the exam?"}</p>
+      <div class="grid">
+        <div class="tile" data-act="nav" data-route="cwSubjects">
+          <div class="tile-ico">${SVG.exam}</div>
+          <span>${t("chapterWise")}</span>
+          <span class="muted" style="font-size:11px;font-weight:500">${t("chapterWiseDesc")}</span>
+        </div>
+        <div class="tile" data-act="nav" data-route="manualSubjects">
+          <div class="tile-ico">${SVG.qbank}</div>
+          <span>${t("manual")}</span>
+          <span class="muted" style="font-size:11px;font-weight:500">${t("manualDesc")}</span>
+        </div>
+      </div>
+    </div>`;
   },
-  async exmList(c){
-    if(!hasAccess()) return bar(c.subject, "exm") + locked();
-    const ex = (await getAll("exams")).filter(e => (e.type || "exam") === "exam" && e.subject === c.subject);
-    return bar(c.subject, "exm") + list(ex.map(e => item(e.title, "rules", { id: e.id, back: "exmList", bc: { subject: c.subject } }, t("start"))));
+
+  /* Chapter Wise → Subjects */
+  async cwSubjects(){
+    if(!hasAccess()) return bar(t("exam")) + locked();
+    const subs = Object.keys(EXAM_SUBJECTS);
+    return bar(t("chapterWise"), "exm") + list(subs.map(s => item(s, "cwPapers", { subject: s })));
+  },
+  /* Chapter Wise → Papers */
+  async cwPapers(c){
+    if(!hasAccess()) return bar(c.subject, "cwSubjects") + locked();
+    const papers = EXAM_SUBJECTS[c.subject] || [];
+    return bar(c.subject, "cwSubjects") + list(papers.map(p => item(p, "cwChapters", { subject: c.subject, paper: p })));
+  },
+  /* Chapter Wise → Chapters list */
+  async cwChapters(c){
+    if(!hasAccess()) return bar(c.paper, "cwPapers", { subject: c.subject }) + locked();
+    const chapters = await getAll("chapters");
+    const list_ = chapters.filter(ch => ch.subject === c.subject && ch.paper === c.paper);
+    if(!list_.length) return bar(c.paper, "cwPapers", { subject: c.subject }) + `<div class="card" style="text-align:center;padding:28px"><p class="muted" style="margin:0">${t("noChapters")}</p></div>`;
+    return bar(c.paper, "cwPapers", { subject: c.subject }) + list(list_.map(ch => {
+      const qcnt = ch.questions?.length || 0;
+      return `<div class="item" data-act="nav" data-route="marksPickChapter" data-ctx="${esc(JSON.stringify({ chapterId: ch.id, back: "cwChapters", bc: { subject: c.subject, paper: c.paper } }))}">
+        <span>${esc(ch.name)}</span>
+        <span class="muted" style="font-size:12px">${qcnt} ${LANG==="bn"?"প্রশ্ন":"Q"}</span>
+      </div>`;
+    }));
+  },
+
+  /* Marks picker for single chapter */
+  async marksPickChapter(c){
+    if(!hasAccess()) return bar(t("exam"), "home") + locked();
+    const chDoc = await getDoc(doc(db, "chapters", c.chapterId));
+    if(!chDoc.exists()) return bar(t("exam"), "home") + `<div class="card">${t("nothing")}</div>`;
+    const ch = { id: chDoc.id, ...chDoc.data() };
+    const qn = ch.questions?.length || 0;
+    return bar(ch.name, c.back || "exm", c.bc || {}) + `
+    <div class="card">
+      <div class="card" style="background:rgba(106,158,255,.06);border-color:rgba(106,158,255,.15);margin-bottom:0">
+        <div class="row" style="justify-content:space-between">
+          <span class="muted" style="font-size:12.5px">${esc(ch.subject)} • ${esc(ch.paper)}</span>
+          <span class="badge">${t("availableQ")}: ${qn}</span>
+        </div>
+        <b style="display:block;margin-top:6px;font-size:16px">${esc(ch.name)}</b>
+      </div>
+    </div>
+    <div class="card">
+      <div style="text-align:center;margin-bottom:6px">
+        <h3 style="margin:0;font-size:18px;font-weight:800">${t("chooseMarks")}</h3>
+        <p class="muted" style="margin:6px 0 0;font-size:13px">${t("marksDesc")}</p>
+      </div>
+      <div class="marks-grid">
+        ${MARKS_TABLE.map(o => {
+          const ok = qn >= o.m;
+          return `<div class="marks-btn ${ok ? "" : "disabled"}" data-act="startChapterExam" data-chapter="${ch.id}" data-m="${o.m}" data-t="${o.t}">
+            <div class="m-num">${o.m}</div>
+            <div class="m-lbl">${t("totalMarks").split(" ")[0]}</div>
+            <div class="m-time">${o.t} ${t("mins")}</div>
+          </div>`;
+        }).join("")}
+      </div>
+    </div>`;
+  },
+
+  /* Manual → Subjects */
+  async manualSubjects(){
+    if(!hasAccess()) return bar(t("exam")) + locked();
+    const subs = Object.keys(EXAM_SUBJECTS);
+    return bar(t("manual"), "exm") + `
+    <div class="card"><p class="muted" style="margin:0">${t("manualDesc")}</p></div>` +
+    list(subs.map(s => item(s, "manualPapers", { subject: s })));
+  },
+  async manualPapers(c){
+    if(!hasAccess()) return bar(c.subject, "manualSubjects") + locked();
+    const papers = EXAM_SUBJECTS[c.subject] || [];
+    return bar(c.subject, "manualSubjects") + list(papers.map(p => item(p, "manualChapters", { subject: c.subject, paper: p })));
+  },
+  async manualChapters(c){
+    if(!hasAccess()) return bar(c.paper, "manualPapers", { subject: c.subject }) + locked();
+    const chapters = await getAll("chapters");
+    const list_ = chapters.filter(ch => ch.subject === c.subject && ch.paper === c.paper);
+    if(!list_.length) return bar(c.paper, "manualPapers", { subject: c.subject }) + `<div class="card" style="text-align:center;padding:28px"><p class="muted" style="margin:0">${t("noChapters")}</p></div>`;
+    selectedChapters = [];
+    return bar(c.paper, "manualPapers", { subject: c.subject }) + `
+    <div class="card"><p class="muted" style="margin:0">${t("chooseChapters")}</p></div>
+    <div class="card" style="padding:0">
+      <div style="padding:14px 18px;border-bottom:1px solid var(--line)">
+        <div class="chk-list" id="manualChkList">
+          ${list_.map(ch => {
+            const qcnt = ch.questions?.length || 0;
+            return `<label class="chk-item" data-ch-id="${ch.id}" data-q="${qcnt}">
+              <input type="checkbox" data-act="toggleChapter" data-ch-id="${ch.id}" data-q="${qcnt}">
+              <span class="chk-lbl">${esc(ch.name)}</span>
+              <span class="chk-cnt">${qcnt} ${LANG==="bn"?"প্রশ্ন":"Q"}</span>
+            </label>`;
+          }).join("")}
+        </div>
+      </div>
+      <div style="padding:14px 18px">
+        <div class="row" style="justify-content:space-between">
+          <span class="muted" style="font-size:12.5px" id="selInfo">${t("selectedChapters")}: 0</span>
+          <button class="btn" data-act="manualGoMarks" data-subject="${c.subject}" data-paper="${c.paper}" data-back-ctx="${esc(JSON.stringify({ subject: c.subject, paper: c.paper }))}">${t("continueBtn") || "Continue"} →</button>
+        </div>
+      </div>
+    </div>`;
+  },
+
+  /* Marks picker for manual (multiple chapters) */
+  async marksPickManual(c){
+    if(!hasAccess()) return bar(t("exam"), "home") + locked();
+    if(!selectedChapters.length) return bar(t("exam"), "exm") + `<div class="card">${t("selectChapterFirst")}</div>`;
+    /* count total questions */
+    let totalQ = 0;
+    const chNames = [];
+    for(const chId of selectedChapters){
+      const s = await getDoc(doc(db, "chapters", chId));
+      if(s.exists()){
+        const ch = s.data();
+        totalQ += (ch.questions?.length || 0);
+        chNames.push(ch.name);
+      }
+    }
+    return bar(t("manual"), "manualSubjects") + `
+    <div class="card" style="background:rgba(106,158,255,.06);border-color:rgba(106,158,255,.15)">
+      <div style="font-size:12.5px;color:var(--mut);font-weight:600">${t("selectedChapters")}</div>
+      <div style="margin-top:6px;font-weight:700;font-size:14px">${esc(chNames.join(", "))}</div>
+      <div style="margin-top:6px" class="badge">${t("availableQ")}: ${totalQ}</div>
+    </div>
+    <div class="card">
+      <div style="text-align:center;margin-bottom:6px">
+        <h3 style="margin:0;font-size:18px;font-weight:800">${t("chooseMarks")}</h3>
+        <p class="muted" style="margin:6px 0 0;font-size:13px">${t("marksDesc")}</p>
+      </div>
+      <div class="marks-grid">
+        ${MARKS_TABLE.map(o => {
+          const ok = totalQ >= o.m;
+          return `<div class="marks-btn ${ok ? "" : "disabled"}" data-act="startManualExam" data-m="${o.m}" data-t="${o.t}">
+            <div class="m-num">${o.m}</div>
+            <div class="m-lbl">${t("totalMarks").split(" ")[0]}</div>
+            <div class="m-time">${o.t} ${t("mins")}</div>
+          </div>`;
+        }).join("")}
+      </div>
+    </div>`;
+  },
+
+  /* Rules page for chapter/manual exams (before starting) */
+  async examRules(c){
+    if(!hasAccess()) return bar(t("exam"), "home") + locked();
+    /* c = { chapterIds: [...], marks, time } */
+    const qCount = c.marks;
+    const mins = c.time;
+    return bar(t("rules"), "exm") + `
+    <div class="card">
+      <div style="text-align:center;margin-bottom:16px">
+        <h3 style="margin:0;font-size:19px;font-weight:800">${t("rules")}</h3>
+        <p class="muted" style="margin:6px 0 0;font-size:13px">${c.marks} ${LANG==="bn"?"মার্ক":"marks"} • ${mins} ${t("mins")}</p>
+      </div>
+      <div style="background:rgba(106,158,255,.06);border:1px solid rgba(106,158,255,.15);border-radius:14px;padding:16px;margin-bottom:16px">
+        <ul style="line-height:2;margin:0;padding-left:20px;font-size:14.5px">
+          <li>${LANG==="bn"?"সময়":"Time"}: <b>${mins} ${t("mins")}</b></li>
+          <li>${LANG==="bn"?"প্রশ্ন সংখ্যা":"Questions"}: <b>${qCount} MCQ</b></li>
+          <li>${LANG==="bn"?"প্রশ্ন র‍্যান্ডমলি নির্বাচিত হবে":"Questions are randomly selected"}</li>
+          <li>${LANG==="bn"?"প্রতি সঠিক উত্তরে ১ মার্ক":"Each correct answer = 1 mark"}</li>
+          <li>${LANG==="bn"?"প্রতি ভুল উত্তরে":"Negative marking"}: <b>0.25</b></li>
+          <li>${LANG==="bn"?"মাঝপথে বাতিল বা জমা দিতে পারবেন":"You can cancel or submit anytime"}</li>
+        </ul>
+      </div>
+      <label class="row" style="cursor:pointer;padding:12px;background:rgba(255,255,255,.02);border-radius:12px;border:1px solid var(--line);margin-bottom:14px">
+        <input type="checkbox" data-act="agree">
+        <span style="font-weight:600">${t("agree")}</span>
+      </label>
+      <button class="btn" id="startBtn" disabled data-act="actuallyStartExam" data-chapters='${esc(JSON.stringify(c.chapterIds))}' data-marks="${c.marks}" data-time="${c.time}" style="width:100%;padding:14px">${t("startExam")}</button>
+    </div>`;
   },
 
   async adm(){
@@ -1177,7 +1250,9 @@ const VIEWS = {
   },
   async rules(c){
     if(!hasAccess()) return bar(t("exam"), "home") + locked();
-    const e = await getExam(c.id);
+    const s = await getDoc(doc(db, "exams", c.id));
+    if(!s.exists()) return bar(t("exam"), "home") + `<div class="card">${t("nothing")}</div>`;
+    const e = { id: s.id, ...s.data() };
     return bar(e.title, c.back || "home", c.bc || {}) + `
     <div class="card">
       <div style="text-align:center;margin-bottom:16px">
@@ -1187,10 +1262,7 @@ const VIEWS = {
         <ul style="line-height:2;margin:0;padding-left:20px;font-size:14.5px">
           <li>${LANG==="bn"?"সময়":"Time"}: <b>${e.minutes} ${LANG==="bn"?"মিনিট":"min"}</b></li>
           <li>${LANG==="bn"?"প্রশ্ন সংখ্যা":"Questions"}: <b>${e.questions.length} MCQ</b></li>
-          <li>${LANG==="bn"?"প্রতিটি প্রশ্নের মান ১":"Each question = 1 mark"}</li>
           <li>${LANG==="bn"?"প্রতি ভুল উত্তরে":"Negative marking"}: <b>${e.neg ?? 0.25}</b></li>
-          <li>${LANG==="bn"?"সঠিক উত্তরে টিক দিন":"Select the correct answer"}</li>
-          <li>${LANG==="bn"?"সময় শেষ হলে পরীক্ষা নিজে থেকে জমা হবে":"Auto-submit when time ends"}</li>
         </ul>
       </div>
       <label class="row" style="cursor:pointer;padding:12px;background:rgba(255,255,255,.02);border-radius:12px;border:1px solid var(--line);margin-bottom:14px">
@@ -1202,7 +1274,7 @@ const VIEWS = {
   },
 
   async ai(){
-    return bar(t("ai")) + `<div class="card" style="text-align:center;padding:32px 20px"><p class="muted" style="margin:0">${LANG==="bn"?"AI চ্যাট শীঘ্রই যুক্ত হবে। এটি চালাতে একটি সার্ভার-সাইড API কী লাগবে।":"AI chat coming soon. A server-side API key is required."}</p></div>`;
+    return bar(t("ai")) + `<div class="card" style="text-align:center;padding:32px 20px"><p class="muted" style="margin:0">${LANG==="bn"?"AI চ্যাট শীঘ্রই যুক্ত হবে।":"AI chat coming soon."}</p></div>`;
   },
 
   async admPay(){
@@ -1233,36 +1305,60 @@ const VIEWS = {
       <button class="btn" data-act="addPaper" style="width:100%">${t("addPaper")}</button>
     </div>` + list(ps.map(p => `<div class="item"><span style="font-size:14px">${esc(CATS[p.category])} · ${esc(p.institution)} · ${esc(p.year)}</span><button class="btn danger sm" data-act="del" data-col="papers" data-id="${p.id}">${LANG==="bn"?"মুছুন":"Delete"}</button></div>`));
   },
+
+  /* Admin: manage subjects → papers → chapters */
   async admExams(){
     if(!isMod()) return denied();
-    const ex = await getAll("exams");
     return bar(t("exams"), "modPanel") + `
     <div class="card">
-      <h3 style="margin:0 0 12px;font-size:16px;font-weight:800">${t("newExam")}</h3>
-      <p class="muted" style="margin:0 0 12px;font-size:13px">${LANG==="bn"?"পরীক্ষার তথ্য দিন, তারপর প্রশ্ন যোগ করুন।":"Fill exam info, then add questions."}</p>
-      <select id="et">
-        <option value="exam">${LANG==="bn"?"Exam (বিষয়/অধ্যায়)":"Exam (Subject/Chapter)"}</option>
-        <option value="admission">${LANG==="bn"?"Admission (বিশ্ববিদ্যালয়)":"Admission (University)"}</option>
-      </select>
-      <input id="es" placeholder="${LANG==="bn"?"বিষয় (Exam হলে, যেমন Physics)":"Subject (for Exam, e.g. Physics)"}">
-      <input id="ei" placeholder="${LANG==="bn"?"বিশ্ববিদ্যালয় (Admission হলে, যেমন RU)":"University (for Admission, e.g. RU)"}">
-      <input id="etl" placeholder="${LANG==="bn"?"শিরোনাম (যেমন Physics - Chapter 1)":"Title (e.g. Physics - Chapter 1)"}">
-      <input id="em" type="number" placeholder="${t("timeLabel")}" value="60">
-      <input id="en" type="number" step="0.05" placeholder="${t("negLabel")}" value="0.25">
-      <button class="btn" data-act="startExamBuilder" style="width:100%">${t("createExam")}</button>
-    </div>` + list(ex.map(e => `<div class="item"><span style="font-size:14px">${esc(e.title)} <span class="muted" style="font-size:12px">(${esc(e.type || "exam")}, ${e.questions?.length || 0}${LANG==="bn"?"টি":" items"})</span></span><button class="btn danger sm" data-act="del" data-col="exams" data-id="${e.id}">${LANG==="bn"?"মুছুন":"Delete"}</button></div>`));
+      <h3 style="margin:0 0 12px;font-size:16px;font-weight:800">${t("manageChapters")}</h3>
+      <p class="muted" style="margin:0 0 12px;font-size:13px">${LANG==="bn"?"বিষয় ও পত্র নির্বাচন করে অধ্যায় যোগ করুন।":"Select subject & paper, then add chapters."}</p>
+      <div class="chips">
+        ${Object.keys(EXAM_SUBJECTS).map(s => `<span class="chip" data-act="admSubChip" data-sub="${s}">${s}</span>`).join("")}
+      </div>
+      <div id="admPaperChips"></div>
+      <div id="admChaptersList"></div>
+    </div>`;
   },
-  async admExamBuilder(){
+  async admChapters(c){
     if(!isMod()) return denied();
-    if(!draftExam) return bar(t("newExam"), "admExams") + `<div class="card">${t("error")}</div>`;
-    const qs = draftExam.questions || [];
-    return bar(t("newExam"), "admExams") + `
+    const chapters = (await getAll("chapters")).filter(ch => ch.subject === c.subject && ch.paper === c.paper);
+    return bar(c.paper, "admExams") + `
+    <div class="card">
+      <h3 style="margin:0 0 12px;font-size:16px;font-weight:800">${LANG==="bn"?"অধ্যায় যোগ করুন":"Add Chapter"}</h3>
+      <div class="muted" style="font-size:12.5px;margin-bottom:8px">${esc(c.subject)} • ${esc(c.paper)}</div>
+      <input id="chName" placeholder="${t("chapterName")}">
+      <button class="btn" data-act="addChapter" data-subject="${c.subject}" data-paper="${c.paper}" style="width:100%">${t("addChapter")}</button>
+    </div>
+    ${list(chapters.map(ch => {
+      const qcnt = ch.questions?.length || 0;
+      return `<div class="item" data-act="nav" data-route="admChapterQuestions" data-ctx="${esc(JSON.stringify({ chapterId: ch.id, subject: c.subject, paper: c.paper }))}">
+        <span>
+          ${esc(ch.name)}<br>
+          <span class="muted" style="font-size:12px">${qcnt} ${t("questionCount")}</span>
+        </span>
+        <span class="row" style="gap:6px">
+          <button class="btn danger sm" data-act="delChapter" data-id="${ch.id}" data-subject="${c.subject}" data-paper="${c.paper}" onclick="event.stopPropagation()">${LANG==="bn"?"মুছুন":"Delete"}</button>
+          <span class="muted" style="font-size:18px">›</span>
+        </span>
+      </div>`;
+    }))}`;
+  },
+
+  /* Admin: add questions to a chapter */
+  async admChapterQuestions(c){
+    if(!isMod()) return denied();
+    const chDoc = await getDoc(doc(db, "chapters", c.chapterId));
+    if(!chDoc.exists()) return bar(t("chapters"), "admExams") + `<div class="card">${t("nothing")}</div>`;
+    const ch = { id: chDoc.id, ...chDoc.data() };
+    const qs = ch.questions || [];
+    return bar(ch.name, "admChapters", { subject: ch.subject, paper: ch.paper }) + `
     <div class="card">
       <div class="row" style="justify-content:space-between">
-        <b style="font-size:15px">${esc(draftExam.title || "(untitled)")}</b>
-        <span class="badge">${qs.length} ${LANG==="bn"?"প্রশ্ন":"questions"}</span>
+        <b style="font-size:15px">${esc(ch.name)}</b>
+        <span class="badge">${qs.length} ${t("questionCount")}</span>
       </div>
-      <div class="muted" style="margin-top:4px">${esc(draftExam.type)} • ${esc(draftExam.subject || draftExam.institution || "")}</div>
+      <div class="muted" style="margin-top:4px;font-size:12.5px">${esc(ch.subject)} • ${esc(ch.paper)}</div>
     </div>
     <div class="card">
       <h3 style="margin:0 0 12px;font-size:16px;font-weight:800">${t("addQuestion")}</h3>
@@ -1287,7 +1383,7 @@ const VIEWS = {
         <div id="optImgPrev${i}">${draftOptImg[i] ? `<div class="img-prev"><img src="${draftOptImg[i]}"><button class="rm" data-act="rmOptImg" data-idx="${i}">×</button></div>` : ""}</div>
       `).join("")}
       <p class="muted" style="font-size:12px;margin:6px 0">${LANG==="bn"?"সঠিক উত্তরের পাশে রেডিও বাটনে ক্লিক করুন।":"Click the radio button next to the correct answer."}</p>
-      <button class="btn" data-act="addQuestionToDraft" style="width:100%">${t("saveQuestion")}</button>
+      <button class="btn" data-act="addChapterQuestion" data-chapter="${ch.id}" style="width:100%">${t("saveQuestion")}</button>
     </div>
     <div class="card">
       <h3 style="margin:0 0 12px;font-size:16px;font-weight:800">${LANG==="bn"?"সংরক্ষিত প্রশ্ন":"Saved Questions"}</h3>
@@ -1297,14 +1393,11 @@ const VIEWS = {
           <div style="font-weight:600;margin-bottom:8px">${esc(q.q)}</div>
           ${q.img ? `<img src="${q.img}" style="max-width:100%;border-radius:10px;margin-bottom:8px">` : ""}
           ${q.o.map((o, j) => `<div class="opt ${j === q.a ? "right" : ""}" style="padding:8px 12px;margin:4px 0;font-size:13.5px">${BN[j]}. ${esc(o)} ${j === q.a ? "✓" : ""}${q.oimg && q.oimg[j] ? `<img src="${q.oimg[j]}" style="max-width:80px;border-radius:6px;margin-top:4px;display:block">` : ""}</div>`).join("")}
-          <button class="btn danger sm" data-act="removeDraftQ" data-idx="${idx}" style="margin-top:8px">${LANG==="bn"?"মুছুন":"Remove"}</button>
+          <button class="btn danger sm" data-act="removeChapterQuestion" data-chapter="${ch.id}" data-idx="${idx}" style="margin-top:8px">${LANG==="bn"?"মুছুন":"Remove"}</button>
         </div>`).join("") : `<p class="muted">${t("noQuestions")}</p>`}
-    </div>
-    <div class="row" style="margin-top:8px">
-      <button class="btn" data-act="saveExam" style="flex:1">${t("save")} ${t("exam")}</button>
-      <button class="btn ghost" data-act="cancelExamBuilder">${t("cancel")}</button>
     </div>`;
   },
+
   async admSettings(){
     if(!isAdmin()) return denied();
     const s = (await getDoc(doc(db, "settings", "payment"))).data() || {};
@@ -1317,7 +1410,7 @@ const VIEWS = {
   }
 };
 
-/* Dynamic: prq list */
+/* Dynamic prq list */
 async function loadPrqList(cat){
   const ps = await getAll("papers");
   const insts = uniq([...DEF_INST[cat], ...ps.filter(p => p.category === cat).map(p => p.institution)]);
@@ -1330,7 +1423,7 @@ async function handlePrqChip(el){
   await loadPrqList(el.dataset.cat);
 }
 
-/* Dynamic: users list */
+/* Dynamic users list */
 async function renderUsersList(){
   const el = $("#usersList");
   if(!el) return;
@@ -1367,7 +1460,6 @@ async function renderUsersList(){
   }));
 }
 
-/* Support load */
 async function loadSupport(){
   const q = query(collection(db, "support"), where("uid","==",me.uid));
   const s = await getDocs(q);
@@ -1385,7 +1477,6 @@ async function loadSupport(){
     </div>`).join("") || `<p class="muted" style="margin:0">${t("nothing")}</p>`;
 }
 
-/* Photo modal */
 function openPhotoModal(){
   $("#modalBox").innerHTML = `
     <h3>${t("changePhoto")}</h3>
@@ -1395,7 +1486,6 @@ function openPhotoModal(){
   $("#modal").style.display = "flex";
 }
 
-/* Buy */
 async function openBuy(){
   const s = (await getDoc(doc(db, "settings", "payment"))).data() || {};
   payInfo = { price: s.price ?? 100, number: s.number ?? "(নম্বর সেট হয়নি)" };
@@ -1421,21 +1511,47 @@ async function sendTx(){
   alertOk(t("success"), t("paymentSubmitted"), "success");
 }
 
-/* ===== Test (fixed marks, all questions) ===== */
-async function startTest(id){
-  const e = await getExam(id);
+/* Shuffle */
+function shuffle(arr){
+  const a = arr.slice();
+  for(let i = a.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+/* Build exam from chapters (randomly select M questions) */
+async function buildExamFromChapters(chapterIds, marks, minutes){
+  /* Gather all questions from all selected chapters */
+  let pool = [];
+  for(const chId of chapterIds){
+    const s = await getDoc(doc(db, "chapters", chId));
+    if(s.exists()){
+      const ch = s.data();
+      (ch.questions || []).forEach(q => pool.push(q));
+    }
+  }
+  if(pool.length < marks){
+    await alertOk(t("notEnoughQ"), t("notEnoughQMsg", { n: pool.length, m: marks }), "warn");
+    return null;
+  }
+  /* Randomly pick `marks` questions */
+  const picked = shuffle(pool).slice(0, marks);
   clearInterval(T.tm);
   T = {
-    e,
-    questions: e.questions,
-    ans: Array(e.questions.length).fill(-1),
+    e: { title: `${marks} ${LANG==="bn"?"মার্ক পরীক্ষা":"Marks Exam"}`, neg: 0.25, minutes },
+    questions: picked,
+    ans: Array(picked.length).fill(-1),
     idx: 0,
-    end: Date.now() + e.minutes * 60000
+    end: Date.now() + minutes * 60000
   };
   route = "test";
   T.tm = setInterval(tick, 1000);
   draw();
+  return true;
 }
+
 function draw(){
   const n = T.questions.length, q = T.questions[T.idx], cur = T.ans[T.idx];
   $("#app").innerHTML = `
@@ -1487,11 +1603,28 @@ function submit(){
 function cancelExam(){
   clearInterval(T.tm);
   T = {};
-  route = "home";
   go("home");
 }
 
-/* Image file -> base64 (resized to max 600px) */
+/* Admin exam builder (legacy manual exam creation - kept for admission exams) */
+async function startTest(id){
+  const s = await getDoc(doc(db, "exams", id));
+  if(!s.exists()) return;
+  const e = { id: s.id, ...s.data() };
+  clearInterval(T.tm);
+  T = {
+    e,
+    questions: e.questions,
+    ans: Array(e.questions.length).fill(-1),
+    idx: 0,
+    end: Date.now() + e.minutes * 60000
+  };
+  route = "test";
+  T.tm = setInterval(tick, 1000);
+  draw();
+}
+
+/* Image picker */
 function pickImage(input, cb){
   const f = input.files[0];
   if(!f) return;
@@ -1516,21 +1649,7 @@ function pickImage(input, cb){
   r.readAsDataURL(f);
 }
 
-/* Read exam basic form */
-function readExamBasic(){
-  const type = $("#et").value;
-  const title = $("#etl").value.trim();
-  const subject = $("#es").value.trim();
-  const institution = $("#ei").value.trim();
-  const minutes = Number($("#em").value) || 60;
-  const neg = Number($("#en").value) || 0.25;
-  if(!title) return {error: t("fillAllFields")};
-  if(type === "exam" && !subject) return {error: t("fillAllFields")};
-  if(type === "admission" && !institution) return {error: t("fillAllFields")};
-  return {type, title, subject, institution, minutes, neg};
-}
-
-/* Actions */
+/* ============ ACTIONS ============ */
 const A = {
   async login(){
     try { await signInWithPopup(auth, provider); }
@@ -1651,24 +1770,160 @@ const A = {
     alertOk(t("success"), t("paperAdded"), "success");
     go("admPapers");
   },
+  /* Chapter system actions */
+  async admSubChip(el){
+    document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
+    el.classList.add("active");
+    const sub = el.dataset.sub;
+    const papers = EXAM_SUBJECTS[sub] || [];
+    $("#admPaperChips").innerHTML = `<div class="chips" style="margin-top:8px">${papers.map(p => `<span class="chip" data-act="admPaperChip" data-sub="${sub}" data-paper="${p}">${p}</span>`).join("")}</div>`;
+    $("#admChaptersList").innerHTML = "";
+  },
+  async admPaperChip(el){
+    document.querySelectorAll("#admPaperChips .chip").forEach(c => c.classList.remove("active"));
+    el.classList.add("active");
+    const subject = el.dataset.sub, paper = el.dataset.paper;
+    const chapters = (await getAll("chapters")).filter(ch => ch.subject === subject && ch.paper === paper);
+    $("#admChaptersList").innerHTML = `
+      <div class="card" style="margin-top:12px">
+        <h3 style="margin:0 0 12px;font-size:15px;font-weight:800">${t("addChapter")} — ${esc(subject)} ${esc(paper)}</h3>
+        <input id="chName" placeholder="${t("chapterName")}">
+        <button class="btn" data-act="addChapter" data-subject="${subject}" data-paper="${paper}" style="width:100%">${t("addChapter")}</button>
+      </div>
+      <div class="card" style="padding:0;margin-top:12px">
+        ${chapters.length ? chapters.map(ch => {
+          const qcnt = ch.questions?.length || 0;
+          return `<div class="item" data-act="nav" data-route="admChapterQuestions" data-ctx="${esc(JSON.stringify({ chapterId: ch.id, subject, paper }))}">
+            <span>${esc(ch.name)}<br><span class="muted" style="font-size:12px">${qcnt} ${t("questionCount")}</span></span>
+            <span class="row" style="gap:6px">
+              <button class="btn danger sm" data-act="delChapter" data-id="${ch.id}" data-subject="${subject}" data-paper="${paper}" onclick="event.stopPropagation()">${LANG==="bn"?"মুছুন":"Delete"}</button>
+              <span class="muted" style="font-size:18px">›</span>
+            </span>
+          </div>`;
+        }).join("") : `<p class="muted" style="padding:18px;margin:0">${t("noChapters")}</p>`}
+      </div>`;
+  },
+  async addChapter(el){
+    const subject = el.dataset.subject, paper = el.dataset.paper;
+    const name = $("#chName").value.trim();
+    if(!name) return alertOk(t("error"), t("fillAllFields"), "warn");
+    /* prevent duplicate */
+    const chapters = await getAll("chapters");
+    if(chapters.some(ch => ch.subject === subject && ch.paper === paper && ch.name === name)){
+      return alertOk(t("error"), LANG==="bn"?"এই নামে অধ্যায় আছে":"Chapter already exists", "warn");
+    }
+    await addDoc(collection(db, "chapters"), {
+      subject, paper, name, questions: [], createdAt: serverTimestamp()
+    });
+    alertOk(t("success"), LANG==="bn"?"অধ্যায় যোগ হয়েছে":"Chapter added", "success");
+    /* Refresh paper chip view */
+    const fakeEl = { dataset: { sub: subject, paper } };
+    await A.admPaperChip(fakeEl);
+  },
+  async delChapter(el){
+    if(!await alertConfirm(t("confirmDelete"), LANG==="bn"?"এই অধ্যায়ের সব প্রশ্ন মুছে যাবে":"This will delete all questions in the chapter", "warn", t("yesDelete"))) return;
+    await deleteDoc(doc(db, "chapters", el.dataset.id));
+    alertOk(t("success"), t("deleted"), "success");
+    const fakeEl = { dataset: { sub: el.dataset.subject, paper: el.dataset.paper } };
+    await A.admPaperChip(fakeEl);
+  },
+  rmQImg(){ draftQImg = ""; go(route, ctx); },
+  rmOptImg(el){ draftOptImg[Number(el.dataset.idx)] = ""; go(route, ctx); },
+  async addChapterQuestion(el){
+    const chId = el.dataset.chapter;
+    const q = $("#newQ").value.trim();
+    if(!q) return alertOk(t("error"), LANG==="bn"?"প্রশ্ন লিখুন":"Enter a question", "warn");
+    const opts = [0,1,2,3].map(i => $("#newO"+i).value.trim());
+    if(opts.some(o => !o)) return alertOk(t("error"), t("fillAllFields"), "warn");
+    const correctEl = document.querySelector('input[name="correctOpt"]:checked');
+    if(!correctEl) return alertOk(t("error"), t("selectCorrect"), "warn");
+    const a = Number(correctEl.value);
+    const entry = { q, o: opts, a };
+    if(draftQImg) entry.img = draftQImg;
+    if(draftOptImg.some(x => x)) entry.oimg = draftOptImg.slice();
+    const ref = doc(db, "chapters", chId);
+    const s = await getDoc(ref);
+    if(!s.exists()) return alertOk(t("error"), "Chapter not found", "error");
+    const data = s.data();
+    const qs = data.questions || [];
+    qs.push(entry);
+    await updateDoc(ref, { questions: qs });
+    draftQImg = ""; draftOptImg = ["","","",""];
+    alertOk(t("success"), t("questionAdded"), "success");
+    go(route, ctx);
+  },
+  async removeChapterQuestion(el){
+    const chId = el.dataset.chapter;
+    const idx = Number(el.dataset.idx);
+    const ref = doc(db, "chapters", chId);
+    const s = await getDoc(ref);
+    if(!s.exists()) return;
+    const qs = (s.data().questions || []).slice();
+    qs.splice(idx, 1);
+    await updateDoc(ref, { questions: qs });
+    go(route, ctx);
+  },
+  /* Chapter exam actions */
+  async startChapterExam(el){
+    const chapterId = el.dataset.chapter;
+    const marks = Number(el.dataset.m);
+    const time = Number(el.dataset.t);
+    /* Show rules page */
+    go("examRules", { chapterIds: [chapterId], marks, time, back: "cwChapters" });
+  },
+  async toggleChapter(el){
+    const chId = el.dataset.chId;
+    const q = Number(el.dataset.q);
+    if(el.checked){
+      if(!selectedChapters.includes(chId)) selectedChapters.push(chId);
+    } else {
+      selectedChapters = selectedChapters.filter(x => x !== chId);
+    }
+    /* Update UI */
+    const parent = el.closest(".chk-item");
+    if(parent) parent.classList.toggle("sel", el.checked);
+    const info = $("#selInfo");
+    if(info){
+      /* Sum selected questions */
+      let total = 0;
+      document.querySelectorAll("#manualChkList input[type=checkbox]:checked").forEach(cb => {
+        total += Number(cb.dataset.q || 0);
+      });
+      info.textContent = `${t("selectedChapters")}: ${selectedChapters.length} • ${total} ${LANG==="bn"?"প্রশ্ন":"Q"}`;
+    }
+  },
+  async manualGoMarks(el){
+    if(!selectedChapters.length) return alertOk(t("error"), t("selectChapterFirst"), "warn");
+    go("marksPickManual", {});
+  },
+  async startManualExam(el){
+    const marks = Number(el.dataset.m);
+    const time = Number(el.dataset.t);
+    go("examRules", { chapterIds: selectedChapters.slice(), marks, time });
+  },
+  async actuallyStartExam(el){
+    const chapters = JSON.parse(el.dataset.chapters);
+    const marks = Number(el.dataset.marks);
+    const time = Number(el.dataset.time);
+    const started = await buildExamFromChapters(chapters, marks, time);
+    if(!started) go("exm");
+  },
   async startExamBuilder(){
-    const f = readExamBasic();
-    if(f.error) return alertOk(t("error"), f.error, "warn");
-    draftExam = { ...f, questions: [] };
+    const type = $("#et").value;
+    const title = $("#etl").value.trim();
+    const subject = $("#es").value.trim();
+    const institution = $("#ei").value.trim();
+    const minutes = Number($("#em").value) || 60;
+    const neg = Number($("#en").value) || 0.25;
+    if(!title) return alertOk(t("error"), t("fillAllFields"), "warn");
+    if(type === "exam" && !subject) return alertOk(t("error"), t("fillAllFields"), "warn");
+    if(type === "admission" && !institution) return alertOk(t("error"), t("fillAllFields"), "warn");
+    draftExam = { type, title, subject, institution, minutes, neg, questions: [] };
     draftQImg = ""; draftOptImg = ["","","",""];
     go("admExamBuilder");
   },
-  rmQImg(){
-    draftQImg = "";
-    go("admExamBuilder");
-  },
-  rmOptImg(el){
-    const idx = Number(el.dataset.idx);
-    draftOptImg[idx] = "";
-    go("admExamBuilder");
-  },
   async addQuestionToDraft(){
-    if(!draftExam) return alertOk(t("error"), t("error"), "error");
+    if(!draftExam) return;
     const q = $("#newQ").value.trim();
     if(!q) return alertOk(t("error"), LANG==="bn"?"প্রশ্ন লিখুন":"Enter a question", "warn");
     const opts = [0,1,2,3].map(i => $("#newO"+i).value.trim());
@@ -1686,8 +1941,7 @@ const A = {
   },
   async removeDraftQ(el){
     if(!draftExam) return;
-    const idx = Number(el.dataset.idx);
-    draftExam.questions.splice(idx, 1);
+    draftExam.questions.splice(Number(el.dataset.idx), 1);
     go("admExamBuilder");
   },
   async saveExam(){
@@ -1727,20 +1981,13 @@ const A = {
 };
 
 /* Drawer */
-function openDrawer(){
-  $("#drawer").classList.add("open");
-  $("#drawerOverlay").classList.add("open");
-}
-function closeDrawer(){
-  $("#drawer").classList.remove("open");
-  $("#drawerOverlay").classList.remove("open");
-}
+function openDrawer(){ $("#drawer").classList.add("open"); $("#drawerOverlay").classList.add("open"); }
+function closeDrawer(){ $("#drawer").classList.remove("open"); $("#drawerOverlay").classList.remove("open"); }
 $("#menuBtn").addEventListener("click", () => {
   if(!me) return toast(LANG==="bn"?"প্রথমে লগিন করুন":"Please login first");
   openDrawer();
 });
 $("#drawerOverlay").addEventListener("click", closeDrawer);
-
 $("#themeSwitch").addEventListener("change", toggleTheme);
 $("#langToggle").addEventListener("click", () => {
   LANG = LANG === "bn" ? "en" : "bn";
@@ -1750,7 +1997,6 @@ $("#langToggle").addEventListener("click", () => {
   drawerFill();
 });
 
-/* Global events */
 document.addEventListener("click", async e => {
   const el = e.target.closest("[data-act]");
   if(!el) return;
@@ -1760,19 +2006,15 @@ document.addEventListener("click", async e => {
 });
 document.addEventListener("change", e => {
   const el = e.target.closest("[data-act]");
-  if(el && (el.dataset.act === "agree" || el.dataset.act === "toggleMod")) A[el.dataset.act](el);
-  /* Image file change handlers */
-  if(e.target.id === "qImgFile"){
-    pickImage(e.target, data => { draftQImg = data; go("admExamBuilder"); });
-  }
+  if(el && (el.dataset.act === "agree" || el.dataset.act === "toggleMod" || el.dataset.act === "toggleChapter")) A[el.dataset.act](el);
+  if(e.target.id === "qImgFile") pickImage(e.target, data => { draftQImg = data; go(route, ctx); });
   if(e.target.id && e.target.id.startsWith("optImgFile")){
     const idx = Number(e.target.id.replace("optImgFile",""));
-    pickImage(e.target, data => { draftOptImg[idx] = data; go("admExamBuilder"); });
+    pickImage(e.target, data => { draftOptImg[idx] = data; go(route, ctx); });
   }
 });
 document.addEventListener("contextmenu", e => e.preventDefault());
 
-/* Boot */
 applyTheme();
 applyLang();
 getRedirectResult(auth).catch(showErr);
