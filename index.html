@@ -39,145 +39,71 @@ body{
 }
 input,select,textarea{user-select:text;-webkit-user-select:text}
 
-/* ============ LOGIN PAGE ============ */
+/* ============ PREMIUM LOGIN (compact, clean) ============ */
 .login-wrap{
   min-height:100vh;display:flex;align-items:center;justify-content:center;
-  padding:24px;position:relative;overflow:hidden;
+  padding:20px;position:relative;overflow:hidden;
 }
-.login-bg{
-  position:absolute;inset:0;z-index:0;pointer-events:none;
-}
-.login-bg .orb{
-  position:absolute;border-radius:50%;filter:blur(90px);opacity:.5;
-  animation:float 14s ease-in-out infinite;
-}
-.login-bg .orb.o1{width:420px;height:420px;background:linear-gradient(135deg,#6a9eff,#a06aff);top:-140px;left:-120px;opacity:.22}
-.login-bg .orb.o2{width:380px;height:380px;background:linear-gradient(135deg,#a06aff,#ff6a9e);bottom:-140px;right:-120px;opacity:.18;animation-delay:-4s}
-.login-bg .orb.o3{width:260px;height:260px;background:linear-gradient(135deg,#3ecf8e,#6a9eff);top:40%;right:20%;opacity:.1;animation-delay:-8s}
-@keyframes float{
-  0%,100%{transform:translate(0,0) scale(1)}
-  33%{transform:translate(30px,-30px) scale(1.08)}
-  66%{transform:translate(-20px,20px) scale(.94)}
-}
-.login-grid{
-  position:absolute;inset:0;z-index:0;pointer-events:none;
-  background-image:linear-gradient(rgba(106,158,255,.04) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(106,158,255,.04) 1px,transparent 1px);
-  background-size:52px 52px;
-  mask-image:radial-gradient(ellipse 70% 60% at 50% 50%,#000 40%,transparent 100%);
-  -webkit-mask-image:radial-gradient(ellipse 70% 60% at 50% 50%,#000 40%,transparent 100%);
-}
+.login-bg{position:absolute;inset:0;z-index:0;pointer-events:none}
+.login-bg .orb{position:absolute;border-radius:50%;filter:blur(100px);opacity:.35}
+.login-bg .orb.o1{width:360px;height:360px;background:#6a9eff;top:-140px;left:-120px;opacity:.18}
+.login-bg .orb.o2{width:320px;height:320px;background:#a06aff;bottom:-120px;right:-100px;opacity:.14}
 .login-card{
-  position:relative;z-index:2;width:100%;max-width:440px;
-  background:linear-gradient(160deg,rgba(22,26,40,.9),rgba(28,33,52,.85));
-  backdrop-filter:blur(24px) saturate(1.3);
-  -webkit-backdrop-filter:blur(24px) saturate(1.3);
-  border:1px solid rgba(106,158,255,.18);
-  border-radius:28px;
-  padding:44px 36px 38px;
-  box-shadow:0 32px 80px rgba(0,0,0,.55),0 0 60px rgba(106,158,255,.1),inset 0 1px 0 rgba(255,255,255,.06);
-  animation:loginIn .7s cubic-bezier(.22,1,.36,1);
+  position:relative;z-index:2;width:100%;max-width:360px;
+  background:linear-gradient(160deg,var(--card),var(--card2));
+  border:1px solid var(--line);
+  border-radius:24px;
+  padding:36px 28px 28px;
+  box-shadow:0 24px 64px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.05);
   text-align:center;
+  animation:loginIn .55s cubic-bezier(.22,1,.36,1);
 }
 [data-theme="light"] .login-card{
-  background:linear-gradient(160deg,rgba(255,255,255,.95),rgba(248,249,253,.9));
-  border-color:rgba(59,110,245,.2);
-  box-shadow:0 32px 80px rgba(20,24,36,.14),0 0 60px rgba(59,110,245,.08),inset 0 1px 0 rgba(255,255,255,.8);
+  box-shadow:0 24px 64px rgba(20,24,36,.12),inset 0 1px 0 rgba(255,255,255,.9);
 }
 @keyframes loginIn{
-  from{opacity:0;transform:translateY(28px) scale(.96)}
+  from{opacity:0;transform:translateY(18px) scale(.97)}
   to{opacity:1;transform:translateY(0) scale(1)}
 }
 .login-card::before{
-  content:'';position:absolute;inset:-1px;border-radius:28px;padding:1px;
-  background:linear-gradient(135deg,rgba(106,158,255,.5),transparent 40%,transparent 60%,rgba(160,106,255,.4));
+  content:'';position:absolute;inset:0;border-radius:24px;padding:1px;
+  background:linear-gradient(135deg,rgba(106,158,255,.4),transparent 50%,rgba(160,106,255,.3));
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
   -webkit-mask-composite:xor;mask-composite:exclude;
-  pointer-events:none;opacity:.7;
+  pointer-events:none;opacity:.6;
 }
 .login-logo{
-  width:84px;height:84px;margin:0 auto 22px;
-  border-radius:26px;
+  width:64px;height:64px;margin:0 auto 16px;
+  border-radius:20px;
   background:var(--grad);
   display:flex;align-items:center;justify-content:center;
-  box-shadow:0 18px 48px rgba(106,158,255,.45),inset 0 2px 0 rgba(255,255,255,.25);
-  position:relative;
-  animation:logoPulse 3.5s ease-in-out infinite;
+  box-shadow:0 12px 32px rgba(106,158,255,.35),inset 0 2px 0 rgba(255,255,255,.22);
 }
-.login-logo::after{
-  content:'';position:absolute;inset:-6px;border-radius:32px;
-  background:var(--grad);filter:blur(20px);opacity:.4;z-index:-1;
-}
-@keyframes logoPulse{
-  0%,100%{transform:scale(1)}
-  50%{transform:scale(1.04)}
-}
-.login-logo svg{width:40px;height:40px;stroke:#fff;fill:none;stroke-width:1.8}
+.login-logo svg{width:30px;height:30px;stroke:#fff;fill:none;stroke-width:1.9}
 .login-brand{
-  font-size:26px;font-weight:800;letter-spacing:-.6px;
+  font-size:22px;font-weight:800;letter-spacing:-.5px;
   background:var(--grad);-webkit-background-clip:text;background-clip:text;
   -webkit-text-fill-color:transparent;color:transparent;
-  margin:0 0 6px;
+  margin:0 0 4px;
 }
 .login-tag{
-  font-size:13.5px;color:var(--mut);margin:0 0 28px;
-  font-weight:500;letter-spacing:.2px;
+  font-size:12.5px;color:var(--mut);margin:0 0 22px;font-weight:500;
 }
-.login-features{
-  display:flex;flex-direction:column;gap:10px;margin:0 0 28px;text-align:left;
-}
-.login-feat{
-  display:flex;align-items:center;gap:12px;
-  padding:11px 14px;border-radius:14px;
-  background:rgba(106,158,255,.05);
-  border:1px solid rgba(106,158,255,.12);
-  transition:all .3s;
-  animation:featIn .6s cubic-bezier(.22,1,.36,1) backwards;
-}
-.login-feat:nth-child(1){animation-delay:.15s}
-.login-feat:nth-child(2){animation-delay:.25s}
-.login-feat:nth-child(3){animation-delay:.35s}
-@keyframes featIn{
-  from{opacity:0;transform:translateX(-14px)}
-  to{opacity:1;transform:translateX(0)}
-}
-.login-feat:hover{
-  background:rgba(106,158,255,.09);
-  border-color:rgba(106,158,255,.28);
-  transform:translateX(4px);
-}
-.login-feat .f-ico{
-  width:34px;height:34px;border-radius:10px;flex-shrink:0;
-  background:var(--grad2);
-  display:flex;align-items:center;justify-content:center;
-  box-shadow:0 4px 14px rgba(79,124,255,.3);
-}
-.login-feat .f-ico svg{width:17px;height:17px;stroke:#fff;fill:none;stroke-width:2.2}
-.login-feat .f-txt{font-size:13.5px;font-weight:600;line-height:1.4}
-.login-feat .f-txt small{display:block;font-size:11.5px;color:var(--mut);font-weight:500;margin-top:1px}
 .login-btn{
-  width:100%;padding:16px;font-size:15.5px;font-weight:800;
-  border-radius:16px;border:0;cursor:pointer;
+  width:100%;padding:14px;font-size:14.5px;font-weight:700;
+  border-radius:14px;border:0;cursor:pointer;
   background:var(--grad2);color:#fff;
-  box-shadow:0 12px 32px rgba(79,124,255,.4);
-  transition:all .3s cubic-bezier(.22,1,.36,1);
-  position:relative;overflow:hidden;
-  display:flex;align-items:center;justify-content:center;gap:10px;
+  box-shadow:0 10px 26px rgba(79,124,255,.35);
+  transition:all .25s cubic-bezier(.22,1,.36,1);
+  display:flex;align-items:center;justify-content:center;gap:9px;
   font-family:inherit;
 }
-.login-btn::before{
-  content:'';position:absolute;inset:0;
-  background:linear-gradient(135deg,rgba(255,255,255,.25),transparent 55%);
-  opacity:0;transition:opacity .3s;
-}
-.login-btn:hover{transform:translateY(-3px);box-shadow:0 18px 44px rgba(79,124,255,.55)}
-.login-btn:hover::before{opacity:1}
-.login-btn:active{transform:translateY(-1px) scale(.99)}
-.login-btn svg{width:20px;height:20px;flex-shrink:0}
+.login-btn:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(79,124,255,.5)}
+.login-btn:active{transform:translateY(0) scale(.98)}
+.login-btn svg{width:18px;height:18px;flex-shrink:0}
 .login-foot{
-  margin-top:22px;font-size:11.5px;color:var(--mut);line-height:1.6;
+  margin-top:16px;font-size:11px;color:var(--mut);line-height:1.5;
 }
-.login-foot b{color:var(--acc);font-weight:700}
 
 /* Header */
 header{
@@ -495,6 +421,35 @@ iframe{width:100%;height:78vh;border:0;border-radius:var(--r2);background:#fff;b
 .q-opt-row input[type="text"]{margin:0;flex:1}
 .q-opt-row .opt-letter{width:26px;height:26px;border-radius:8px;background:var(--card2);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:var(--mut);flex-shrink:0}
 
+/* Image upload */
+.img-up{
+  display:flex;align-items:center;gap:10px;margin:8px 0;
+  padding:10px 14px;border-radius:12px;
+  background:var(--bg2);border:1.5px dashed var(--line);
+  cursor:pointer;transition:all .25s;
+}
+.img-up:hover{border-color:var(--acc);background:rgba(106,158,255,.05)}
+.img-up .up-ico{
+  width:34px;height:34px;border-radius:10px;flex-shrink:0;
+  background:rgba(106,158,255,.12);
+  display:flex;align-items:center;justify-content:center;
+}
+.img-up .up-ico svg{width:17px;height:17px;stroke:var(--acc);fill:none;stroke-width:1.9}
+.img-up .up-txt{font-size:13px;font-weight:600;color:var(--mut)}
+.img-prev{
+  position:relative;display:inline-block;margin:6px 0;
+}
+.img-prev img{
+  max-width:120px;max-height:90px;border-radius:10px;
+  border:1px solid var(--line);display:block;
+}
+.img-prev .rm{
+  position:absolute;top:-6px;right:-6px;width:22px;height:22px;
+  border-radius:50%;background:var(--bad);color:#fff;border:0;
+  font-size:13px;font-weight:700;cursor:pointer;display:flex;
+  align-items:center;justify-content:center;line-height:1;
+}
+
 /* Exam type chooser */
 .exam-type-card{display:flex;gap:12px;margin:14px 0}
 .exam-type-opt{flex:1;background:var(--bg2);border:1.5px solid var(--line);border-radius:16px;padding:16px 12px;text-align:center;cursor:pointer;transition:all .25s;position:relative;overflow:hidden}
@@ -526,10 +481,10 @@ iframe{width:100%;height:78vh;border:0;border-radius:var(--r2);background:#fff;b
   .alert-box{padding:28px 22px}
   .cd-box{min-width:56px;padding:10px 8px}
   .cd-num{font-size:18px}
-  .login-card{padding:36px 26px 32px}
-  .login-logo{width:72px;height:72px;border-radius:22px}
-  .login-logo svg{width:34px;height:34px}
-  .login-brand{font-size:22px}
+  .login-card{padding:30px 22px 24px;max-width:320px}
+  .login-logo{width:56px;height:56px;border-radius:18px}
+  .login-logo svg{width:26px;height:26px}
+  .login-brand{font-size:20px}
 }
 </style>
 </head>
@@ -692,19 +647,10 @@ const I18N = {
     status:"স্ট্যাটাস",
     active:"সক্রিয়",
     locked:"লক",
-    examTypeTitle:"পরীক্ষার ধরন নির্বাচন করুন",
-    examTypeDesc:"আপনি কোন ধরনের পরীক্ষা তৈরি করতে চান?",
-    examSubjectTitle:"Exam (বিষয়/অধ্যায়)",
-    examSubjectDesc:"বিষয়ভিত্তিক পরীক্ষা, যেমন Physics, Chemistry",
-    examAdmissionTitle:"Admission (বিশ্ববিদ্যালয়)",
-    examAdmissionDesc:"বিশ্ববিদ্যালয় ভর্তি পরীক্ষা, যেমন ঢাবি, রাবি",
-    continueBtn:"চালিয়ে যান",
-    loginFeature1:"প্রশ্নব্যাংক ও পরীক্ষা",
-    loginFeature1Sub:"ইঞ্জিনিয়ারিং, মেডিকেল, বিশ্ববিদ্যালয়",
-    loginFeature2:"স্মার্ট পরীক্ষা সিস্টেম",
-    loginFeature2Sub:"টাইমার, নেগেটিভ মার্কিং, ফলাফল",
-    loginFeature3:"সব ডিভাইসে সিঙ্ক",
-    loginFeature3Sub:"মোবাইল, ট্যাব, ডেস্কটপ",
+    uploadImg:"ছবি আপলোড",
+    uploadQImg:"প্রশ্নের ছবি (ঐচ্ছিক)",
+    uploadOptImg:"অপশনের ছবি (ঐচ্ছিক)",
+    removeImg:"মুছুন",
     loginTag:"প্রিমিয়াম লার্নিং প্ল্যাটফর্ম",
     loginFoot:"সাইন ইন করলে আপনি আমাদের শর্তাবলি মেনে নিচ্ছেন"
   },
@@ -769,19 +715,10 @@ const I18N = {
     status:"Status",
     active:"Active",
     locked:"Locked",
-    examTypeTitle:"Select Exam Type",
-    examTypeDesc:"What type of exam do you want to create?",
-    examSubjectTitle:"Exam (Subject/Chapter)",
-    examSubjectDesc:"Subject-based exam, e.g. Physics, Chemistry",
-    examAdmissionTitle:"Admission (University)",
-    examAdmissionDesc:"University admission exam, e.g. DU, RU",
-    continueBtn:"Continue",
-    loginFeature1:"Question Bank & Exams",
-    loginFeature1Sub:"Engineering, Medical, University",
-    loginFeature2:"Smart Exam System",
-    loginFeature2Sub:"Timer, Negative marking, Results",
-    loginFeature3:"Sync Across Devices",
-    loginFeature3Sub:"Mobile, Tablet, Desktop",
+    uploadImg:"Upload Image",
+    uploadQImg:"Question Image (optional)",
+    uploadOptImg:"Option Image (optional)",
+    removeImg:"Remove",
     loginTag:"Premium Learning Platform",
     loginFoot:"By signing in you agree to our terms"
   }
@@ -890,6 +827,8 @@ function clearErr(){ $("#errBox").textContent = ""; }
 
 let me = null, profile = {}, route = "home", ctx = {}, payInfo = {}, T = {}, draftExam = null;
 let countdownTimer = null;
+/* Image buffers for exam builder */
+let draftQImg = "", draftOptImg = ["","","",""];
 
 const isAdmin = () => !!me && me.email === ADMIN_EMAIL;
 const isMod = () => isAdmin() || profile?.role === "moderator";
@@ -955,43 +894,24 @@ function startCountdowns(){
   countdownTimer = setInterval(tick, 1000);
 }
 
-/* ============ PREMIUM LOGIN PAGE ============ */
+/* ============ COMPACT PREMIUM LOGIN ============ */
 function renderLogin(){
   $("#who").textContent = "";
-  document.body.style.overflow = "";
   $("#app").innerHTML = `
   <div class="login-wrap">
     <div class="login-bg">
       <div class="orb o1"></div>
       <div class="orb o2"></div>
-      <div class="orb o3"></div>
     </div>
-    <div class="login-grid"></div>
     <div class="login-card">
       <div class="login-logo">
-        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
           <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
           <path d="M6 12v5c3 3 9 3 12 0v-5"/>
         </svg>
       </div>
       <h1 class="login-brand">Backbencher</h1>
       <p class="login-tag">${t("loginTag")}</p>
-
-      <div class="login-features">
-        <div class="login-feat">
-          <div class="f-ico"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>
-          <div class="f-txt">${t("loginFeature1")}<small>${t("loginFeature1Sub")}</small></div>
-        </div>
-        <div class="login-feat">
-          <div class="f-ico"><svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div>
-          <div class="f-txt">${t("loginFeature2")}<small>${t("loginFeature2Sub")}</small></div>
-        </div>
-        <div class="login-feat">
-          <div class="f-ico"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
-          <div class="f-txt">${t("loginFeature3")}<small>${t("loginFeature3Sub")}</small></div>
-        </div>
-      </div>
-
       <button class="login-btn" data-act="login">
         <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/>
@@ -1000,7 +920,6 @@ function renderLogin(){
         </svg>
         ${t("login")}
       </button>
-
       <p class="login-foot">${t("loginFoot")}</p>
     </div>
   </div>`;
@@ -1233,7 +1152,6 @@ const VIEWS = {
     return bar(c.title, "prqYear", { cat: c.cat, inst: c.inst }) + `<iframe src="${esc(c.url)}#toolbar=0"></iframe>`;
   },
 
-  /* ===== EXAM SYSTEM (restored to previous style) ===== */
   async exm(){
     if(!hasAccess()) return bar(t("exam")) + locked();
     const ex = await getAll("exams");
@@ -1322,10 +1240,16 @@ const VIEWS = {
     <div class="card">
       <h3 style="margin:0 0 12px;font-size:16px;font-weight:800">${t("newExam")}</h3>
       <p class="muted" style="margin:0 0 12px;font-size:13px">${LANG==="bn"?"পরীক্ষার তথ্য দিন, তারপর প্রশ্ন যোগ করুন।":"Fill exam info, then add questions."}</p>
+      <select id="et">
+        <option value="exam">${LANG==="bn"?"Exam (বিষয়/অধ্যায়)":"Exam (Subject/Chapter)"}</option>
+        <option value="admission">${LANG==="bn"?"Admission (বিশ্ববিদ্যালয়)":"Admission (University)"}</option>
+      </select>
+      <input id="es" placeholder="${LANG==="bn"?"বিষয় (Exam হলে, যেমন Physics)":"Subject (for Exam, e.g. Physics)"}">
+      <input id="ei" placeholder="${LANG==="bn"?"বিশ্ববিদ্যালয় (Admission হলে, যেমন RU)":"University (for Admission, e.g. RU)"}">
       <input id="etl" placeholder="${LANG==="bn"?"শিরোনাম (যেমন Physics - Chapter 1)":"Title (e.g. Physics - Chapter 1)"}">
       <input id="em" type="number" placeholder="${t("timeLabel")}" value="60">
       <input id="en" type="number" step="0.05" placeholder="${t("negLabel")}" value="0.25">
-      <button class="btn" data-act="chooseExamType" style="width:100%">${t("createExam")}</button>
+      <button class="btn" data-act="startExamBuilder" style="width:100%">${t("createExam")}</button>
     </div>` + list(ex.map(e => `<div class="item"><span style="font-size:14px">${esc(e.title)} <span class="muted" style="font-size:12px">(${esc(e.type || "exam")}, ${e.questions?.length || 0}${LANG==="bn"?"টি":" items"})</span></span><button class="btn danger sm" data-act="del" data-col="exams" data-id="${e.id}">${LANG==="bn"?"মুছুন":"Delete"}</button></div>`));
   },
   async admExamBuilder(){
@@ -1343,12 +1267,25 @@ const VIEWS = {
     <div class="card">
       <h3 style="margin:0 0 12px;font-size:16px;font-weight:800">${t("addQuestion")}</h3>
       <textarea id="newQ" rows="2" placeholder="${t("question")}"></textarea>
+      <label class="img-up" for="qImgFile">
+        <span class="up-ico"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></span>
+        <span class="up-txt">${t("uploadQImg")}</span>
+      </label>
+      <input type="file" id="qImgFile" accept="image/*" style="display:none">
+      <div id="qImgPrev">${draftQImg ? `<div class="img-prev"><img src="${draftQImg}"><button class="rm" data-act="rmQImg">×</button></div>` : ""}</div>
       ${[0,1,2,3].map(i => `
         <div class="q-opt-row" id="optRow${i}">
           <span class="opt-letter" id="optLet${i}">${BN[i]}</span>
           <input type="text" id="newO${i}" placeholder="${t("option")} ${BN[i]}">
           <input type="radio" name="correctOpt" value="${i}" id="correct${i}">
-        </div>`).join("")}
+        </div>
+        <label class="img-up" for="optImgFile${i}" style="margin-top:-2px;margin-bottom:8px">
+          <span class="up-ico"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></span>
+          <span class="up-txt">${t("uploadOptImg")} ${BN[i]}</span>
+        </label>
+        <input type="file" id="optImgFile${i}" accept="image/*" style="display:none">
+        <div id="optImgPrev${i}">${draftOptImg[i] ? `<div class="img-prev"><img src="${draftOptImg[i]}"><button class="rm" data-act="rmOptImg" data-idx="${i}">×</button></div>` : ""}</div>
+      `).join("")}
       <p class="muted" style="font-size:12px;margin:6px 0">${LANG==="bn"?"সঠিক উত্তরের পাশে রেডিও বাটনে ক্লিক করুন।":"Click the radio button next to the correct answer."}</p>
       <button class="btn" data-act="addQuestionToDraft" style="width:100%">${t("saveQuestion")}</button>
     </div>
@@ -1358,7 +1295,8 @@ const VIEWS = {
         <div class="q-card">
           <div class="q-num">${idx+1}</div>
           <div style="font-weight:600;margin-bottom:8px">${esc(q.q)}</div>
-          ${q.o.map((o, j) => `<div class="opt ${j === q.a ? "right" : ""}" style="padding:8px 12px;margin:4px 0;font-size:13.5px">${BN[j]}. ${esc(o)} ${j === q.a ? "✓" : ""}</div>`).join("")}
+          ${q.img ? `<img src="${q.img}" style="max-width:100%;border-radius:10px;margin-bottom:8px">` : ""}
+          ${q.o.map((o, j) => `<div class="opt ${j === q.a ? "right" : ""}" style="padding:8px 12px;margin:4px 0;font-size:13.5px">${BN[j]}. ${esc(o)} ${j === q.a ? "✓" : ""}${q.oimg && q.oimg[j] ? `<img src="${q.oimg[j]}" style="max-width:80px;border-radius:6px;margin-top:4px;display:block">` : ""}</div>`).join("")}
           <button class="btn danger sm" data-act="removeDraftQ" data-idx="${idx}" style="margin-top:8px">${LANG==="bn"?"মুছুন":"Remove"}</button>
         </div>`).join("") : `<p class="muted">${t("noQuestions")}</p>`}
     </div>
@@ -1483,7 +1421,7 @@ async function sendTx(){
   alertOk(t("success"), t("paymentSubmitted"), "success");
 }
 
-/* ===== Test (previous style: fixed marks, all questions) ===== */
+/* ===== Test (fixed marks, all questions) ===== */
 async function startTest(id){
   const e = await getExam(id);
   clearInterval(T.tm);
@@ -1508,7 +1446,8 @@ function draw(){
   <div class="card">
     <div class="muted" style="font-size:12.5px;margin-bottom:6px">${LANG==="bn"?"প্রশ্ন":"Question"} ${T.idx+1} / ${n}</div>
     <div class="q">${esc(q.q)}</div>
-    ${q.o.map((o, i) => `<div class="opt ${cur === i ? "sel" : ""}" data-act="pick" data-id="${i}">${BN[i]}. ${esc(o)}</div>`).join("")}
+    ${q.img ? `<img src="${q.img}" style="max-width:100%;border-radius:10px;margin:8px 0">` : ""}
+    ${q.o.map((o, i) => `<div class="opt ${cur === i ? "sel" : ""}" data-act="pick" data-id="${i}">${BN[i]}. ${esc(o)}${q.oimg && q.oimg[i] ? `<img src="${q.oimg[i]}" style="max-width:100%;border-radius:8px;margin-top:6px;display:block">` : ""}</div>`).join("")}
     <div class="row" style="justify-content:space-between;margin-top:14px;gap:8px">
       <button class="btn ghost sm" data-act="prev">${t("prev")}</button>
       <button class="btn ghost sm" data-act="next">${t("next")}</button>
@@ -1530,7 +1469,7 @@ function submit(){
   const rows = T.questions.map((q, i) => {
     const a = T.ans[i];
     if(a < 0) skip++; else if(a === q.a) right++; else wrong++;
-    return `<div class="card"><div style="font-weight:600;margin-bottom:8px">${i+1}. ${esc(q.q)}</div>${q.o.map((o, j) => `<div class="opt ${j === q.a ? "right" : a === j ? "wrong" : ""}">${BN[j]}. ${esc(o)}</div>`).join("")}</div>`;
+    return `<div class="card"><div style="font-weight:600;margin-bottom:8px">${i+1}. ${esc(q.q)}</div>${q.img ? `<img src="${q.img}" style="max-width:100%;border-radius:10px;margin:8px 0">` : ""}${q.o.map((o, j) => `<div class="opt ${j === q.a ? "right" : a === j ? "wrong" : ""}">${BN[j]}. ${esc(o)}${q.oimg && q.oimg[j] ? `<img src="${q.oimg[j]}" style="max-width:100%;border-radius:8px;margin-top:6px;display:block">` : ""}</div>`).join("")}</div>`;
   }).join("");
   const marks = right - wrong * neg;
   route = "result";
@@ -1552,45 +1491,43 @@ function cancelExam(){
   go("home");
 }
 
-/* Exam type chooser — premium alert style */
-function chooseExamTypeModal(){
-  return new Promise(resolve => {
-    alertResolve = resolve;
-    $("#alertBox").innerHTML = `
-      <div class="alert-ico"><svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div>
-      <h3 class="alert-title">${esc(t("examTypeTitle"))}</h3>
-      <p class="alert-msg">${esc(t("examTypeDesc"))}</p>
-      <div class="exam-type-card">
-        <div class="exam-type-opt" id="etExam">
-          <div class="et-title">${esc(t("examSubjectTitle"))}</div>
-          <div class="et-desc">${esc(t("examSubjectDesc"))}</div>
-        </div>
-        <div class="exam-type-opt" id="etAdm">
-          <div class="et-title">${esc(t("examAdmissionTitle"))}</div>
-          <div class="et-desc">${esc(t("examAdmissionDesc"))}</div>
-        </div>
-      </div>
-      <div class="alert-btns">
-        <button class="btn ghost" id="alertCancel">${esc(t("cancel"))}</button>
-      </div>`;
-    $("#alertOverlay").classList.add("show");
-    const close = (val) => {
-      $("#alertOverlay").classList.remove("show");
-      if(alertResolve){ alertResolve(val); alertResolve = null; }
+/* Image file -> base64 (resized to max 600px) */
+function pickImage(input, cb){
+  const f = input.files[0];
+  if(!f) return;
+  if(!f.type.startsWith("image/")) return alertOk(t("error"), "Image only", "warn");
+  const r = new FileReader();
+  r.onload = () => {
+    const img = new Image();
+    img.onload = () => {
+      const max = 600;
+      let w = img.width, h = img.height;
+      if(w > max || h > max){
+        if(w > h){ h = Math.round(h * max / w); w = max; }
+        else { w = Math.round(w * max / h); h = max; }
+      }
+      const c = document.createElement("canvas");
+      c.width = w; c.height = h;
+      c.getContext("2d").drawImage(img, 0, 0, w, h);
+      cb(c.toDataURL("image/jpeg", 0.8));
     };
-    $("#etExam").onclick = () => close("exam");
-    $("#etAdm").onclick = () => close("admission");
-    $("#alertCancel").onclick = () => close(null);
-  });
+    img.src = r.result;
+  };
+  r.readAsDataURL(f);
 }
 
-/* Read exam basic info */
+/* Read exam basic form */
 function readExamBasic(){
+  const type = $("#et").value;
   const title = $("#etl").value.trim();
+  const subject = $("#es").value.trim();
+  const institution = $("#ei").value.trim();
   const minutes = Number($("#em").value) || 60;
   const neg = Number($("#en").value) || 0.25;
   if(!title) return {error: t("fillAllFields")};
-  return {title, minutes, neg};
+  if(type === "exam" && !subject) return {error: t("fillAllFields")};
+  if(type === "admission" && !institution) return {error: t("fillAllFields")};
+  return {type, title, subject, institution, minutes, neg};
 }
 
 /* Actions */
@@ -1714,20 +1651,20 @@ const A = {
     alertOk(t("success"), t("paperAdded"), "success");
     go("admPapers");
   },
-  async chooseExamType(){
-    const b = readExamBasic();
-    if(b.error) return alertOk(t("error"), b.error, "warn");
-    const type = await chooseExamTypeModal();
-    if(!type) return;
-    if(type === "exam"){
-      const subject = prompt(LANG==="bn"?"বিষয় লিখুন (যেমন Physics)":"Enter subject (e.g. Physics)");
-      if(!subject || !subject.trim()) return alertOk(t("error"), t("fillAllFields"), "warn");
-      draftExam = { type:"exam", title:b.title, subject:subject.trim(), institution:"", minutes:b.minutes, neg:b.neg, questions:[] };
-    } else {
-      const inst = prompt(LANG==="bn"?"বিশ্ববিদ্যালয় লিখুন (যেমন ঢাবি)":"Enter university (e.g. DU)");
-      if(!inst || !inst.trim()) return alertOk(t("error"), t("fillAllFields"), "warn");
-      draftExam = { type:"admission", title:b.title, subject:"", institution:inst.trim(), minutes:b.minutes, neg:b.neg, questions:[] };
-    }
+  async startExamBuilder(){
+    const f = readExamBasic();
+    if(f.error) return alertOk(t("error"), f.error, "warn");
+    draftExam = { ...f, questions: [] };
+    draftQImg = ""; draftOptImg = ["","","",""];
+    go("admExamBuilder");
+  },
+  rmQImg(){
+    draftQImg = "";
+    go("admExamBuilder");
+  },
+  rmOptImg(el){
+    const idx = Number(el.dataset.idx);
+    draftOptImg[idx] = "";
     go("admExamBuilder");
   },
   async addQuestionToDraft(){
@@ -1739,7 +1676,11 @@ const A = {
     const correctEl = document.querySelector('input[name="correctOpt"]:checked');
     if(!correctEl) return alertOk(t("error"), t("selectCorrect"), "warn");
     const a = Number(correctEl.value);
-    draftExam.questions.push({ q, o: opts, a });
+    const entry = { q, o: opts, a };
+    if(draftQImg) entry.img = draftQImg;
+    if(draftOptImg.some(x => x)) entry.oimg = draftOptImg.slice();
+    draftExam.questions.push(entry);
+    draftQImg = ""; draftOptImg = ["","","",""];
     alertOk(t("success"), t("questionAdded"), "success");
     go("admExamBuilder");
   },
@@ -1820,6 +1761,14 @@ document.addEventListener("click", async e => {
 document.addEventListener("change", e => {
   const el = e.target.closest("[data-act]");
   if(el && (el.dataset.act === "agree" || el.dataset.act === "toggleMod")) A[el.dataset.act](el);
+  /* Image file change handlers */
+  if(e.target.id === "qImgFile"){
+    pickImage(e.target, data => { draftQImg = data; go("admExamBuilder"); });
+  }
+  if(e.target.id && e.target.id.startsWith("optImgFile")){
+    const idx = Number(e.target.id.replace("optImgFile",""));
+    pickImage(e.target, data => { draftOptImg[idx] = data; go("admExamBuilder"); });
+  }
 });
 document.addEventListener("contextmenu", e => e.preventDefault());
 
