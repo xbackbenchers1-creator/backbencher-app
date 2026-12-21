@@ -325,6 +325,60 @@ iframe{width:100%;height:78vh;border:0;border-radius:var(--r2);background:#fff;b
 .alert-btns{display:flex;gap:10px;position:relative;z-index:1}
 .alert-btns .btn{flex:1;padding:12px}
 
+/* Countdown */
+.countdown{
+  display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px;
+}
+.cd-box{
+  background:var(--bg2);border:1px solid var(--line);
+  border-radius:14px;padding:12px 10px;min-width:64px;
+  text-align:center;position:relative;overflow:hidden;
+}
+.cd-box::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:var(--grad);opacity:.7;
+}
+.cd-num{
+  font-size:22px;font-weight:800;font-variant-numeric:tabular-nums;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;color:transparent;
+  line-height:1.2;
+}
+.cd-lbl{font-size:10.5px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.5px;margin-top:4px}
+
+/* Marks picker */
+.marks-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px;
+}
+.marks-btn{
+  background:var(--bg2);border:1.5px solid var(--line);
+  border-radius:14px;padding:14px 6px;
+  text-align:center;cursor:pointer;
+  transition:all .25s cubic-bezier(.22,1,.36,1);
+  position:relative;overflow:hidden;
+}
+.marks-btn:hover{
+  border-color:var(--acc);transform:translateY(-2px);
+  box-shadow:0 8px 20px rgba(106,158,255,.15);
+}
+.marks-btn.sel{
+  background:var(--grad2);border-color:transparent;color:#fff;
+  box-shadow:0 8px 24px rgba(79,124,255,.35);
+}
+.marks-btn .m-num{font-size:20px;font-weight:800;line-height:1.1}
+.marks-btn .m-lbl{font-size:11px;font-weight:600;opacity:.75;margin-top:2px}
+.marks-btn.sel .m-lbl{opacity:.9}
+.marks-btn .m-time{font-size:10px;font-weight:600;opacity:.6;margin-top:4px}
+
+/* User detail row */
+.detail-row{
+  display:flex;justify-content:space-between;padding:10px 0;
+  border-bottom:1px solid var(--line);font-size:14px;
+}
+.detail-row:last-child{border-bottom:0}
+.detail-row .dl{color:var(--mut);font-weight:600}
+.detail-row .dv{font-weight:700;text-align:right}
+
 /* Exam Builder */
 .q-card{
   background:var(--bg2);border:1px solid var(--line);
@@ -338,18 +392,31 @@ iframe{width:100%;height:78vh;border:0;border-radius:var(--r2);background:#fff;b
   padding:3px 10px;border-radius:99px;
   box-shadow:0 4px 12px rgba(79,124,255,.3);
 }
-.q-opt-row{
-  display:flex;align-items:center;gap:8px;margin:6px 0;
-}
-.q-opt-row input[type="radio"]{
-  width:20px;height:20px;flex-shrink:0;accent-color:var(--ok);cursor:pointer;
-}
+.q-opt-row{display:flex;align-items:center;gap:8px;margin:6px 0}
+.q-opt-row input[type="radio"]{width:20px;height:20px;flex-shrink:0;accent-color:var(--ok);cursor:pointer}
 .q-opt-row input[type="text"]{margin:0;flex:1}
 .q-opt-row .opt-letter{
   width:26px;height:26px;border-radius:8px;
   background:var(--card2);display:flex;align-items:center;justify-content:center;
   font-size:12px;font-weight:800;color:var(--mut);flex-shrink:0;
 }
+
+/* Exam info alert premium */
+.exam-type-card{
+  display:flex;gap:12px;margin:14px 0;
+}
+.exam-type-opt{
+  flex:1;background:var(--bg2);border:1.5px solid var(--line);
+  border-radius:16px;padding:16px 12px;text-align:center;cursor:pointer;
+  transition:all .25s;position:relative;overflow:hidden;
+}
+.exam-type-opt:hover{border-color:var(--acc);transform:translateY(-2px)}
+.exam-type-opt.sel{
+  border-color:var(--acc);background:rgba(106,158,255,.1);
+  box-shadow:0 0 20px rgba(106,158,255,.15);
+}
+.exam-type-opt .et-title{font-weight:800;font-size:14px;margin-bottom:4px}
+.exam-type-opt .et-desc{font-size:11.5px;color:var(--mut);line-height:1.5}
 
 /* Scrollbar */
 ::-webkit-scrollbar{width:8px;height:8px}
@@ -372,6 +439,9 @@ iframe{width:100%;height:78vh;border:0;border-radius:var(--r2);background:#fff;b
   .nav{grid-template-columns:repeat(8,1fr)}
   .drawer{width:280px}
   .alert-box{padding:28px 22px}
+  .marks-grid{grid-template-columns:repeat(3,1fr)}
+  .cd-box{min-width:56px;padding:10px 8px}
+  .cd-num{font-size:18px}
 }
 </style>
 </head>
@@ -462,6 +532,17 @@ const ADM_INST = ["ঢাবি","রাবি","চবি","জাবি","শ�
 const SUBJECTS = ["Physics","Chemistry","Math","Biology","ICT"];
 const BN = ["ক","খ","গ","ঘ"];
 
+/* Marks options and auto-time mapping */
+const MARKS_OPTIONS = [
+  { m: 10, t: 10 },
+  { m: 20, t: 15 },
+  { m: 30, t: 20 },
+  { m: 45, t: 30 },
+  { m: 50, t: 35 },
+  { m: 60, t: 40 },
+  { m: 100, t: 60 }
+];
+
 const ERR = {
   "auth/unauthorized-domain": "Firebase → Authentication → Settings → Authorized domains-এ xbackbenchers1-creator.github.io যোগ করুন।",
   "auth/operation-not-allowed": "Firebase → Authentication → Sign-in method-এ Google চালু করুন।",
@@ -520,7 +601,37 @@ const I18N = {
     photoRemoved:"ছবি মুছে ফেলা হয়েছে",profileSaved:"প্রোফাইল সংরক্ষিত",
     messageSent:"মেসেজ পাঠানো হয়েছে",accessGranted:"অ্যাক্সেস দেওয়া হয়েছে",
     accountDeleted:"অ্যাকাউন্ট ডিলিট হয়েছে",
-    modPanel:"মডারেটর প্যানেল",modHint:"আপনি মডারেটর হিসেবে পরীক্ষা ও প্রশ্নপত্র যোগ করতে পারবেন।"
+    modPanel:"মডারেটর প্যানেল",modHint:"আপনি মডারেটর হিসেবে পরীক্ষা ও প্রশ্নপত্র যোগ করতে পারবেন।",
+    chooseMarks:"কত মার্কের পরীক্ষা দিতে চান?",
+    chooseMarksDesc:"নিচ থেকে মার্ক সিলেক্ট করুন, স্বয়ংক্রিয়ভাবে সময় সেট হবে।",
+    availableQuestions:"উপলব্ধ প্রশ্ন",
+    startNow:"পরীক্ষা শুরু করুন",
+    autoTime:"স্বয়ংক্রিয় সময়",
+    minutes:"মিনিট",
+    cancelExam:"বাতিল করুন",
+    cancelExamConfirm:"পরীক্ষা বাতিল করবেন?",
+    cancelExamWarn:"আপনার সব উত্তর মুছে যাবে।",
+    yesCancel:"হ্যাঁ, বাতিল",
+    keepGoing:"চালিয়ে যান",
+    days:"দিন",hours:"ঘন্টা",mins:"মিনিট",secs:"সেকেন্ড",
+    approvedOn:"Approved হয়েছে",
+    lockedOn:"লক হবে",
+    accessUntil:"অ্যাক্সেস শেষ",
+    userDetails:"ইউজার বিস্তারিত",
+    joinedOn:"যোগদান",
+    status:"স্ট্যাটাস",
+    active:"সক্রিয়",
+    locked:"লক",
+    viewProfile:"প্রোফাইল দেখুন",
+    notEnoughQuestions:"পর্যাপ্ত প্রশ্ন নেই",
+    notEnoughQuestionsMsg:"এই পরীক্ষায় {n}টি প্রশ্ন আছে, আপনি {m}টি চেয়েছেন।",
+    examTypeTitle:"পরীক্ষার ধরন নির্বাচন করুন",
+    examTypeDesc:"আপনি কোন ধরনের পরীক্ষা তৈরি করতে চান?",
+    examSubjectTitle:"Exam (বিষয়/অধ্যায়)",
+    examSubjectDesc:"বিষয়ভিত্তিক পরীক্ষা, যেমন Physics, Chemistry",
+    examAdmissionTitle:"Admission (বিশ্ববিদ্যালয়)",
+    examAdmissionDesc:"বিশ্ববিদ্যালয় ভর্তি পরীক্ষা, যেমন ঢাবি, রাবি",
+    continueBtn:"চালিয়ে যান"
   },
   en:{
     profile:"Profile",payHistory:"Payment History",support:"Support",theme:"Dark / Light",
@@ -569,7 +680,37 @@ const I18N = {
     photoRemoved:"Photo removed",profileSaved:"Profile saved",
     messageSent:"Message sent",accessGranted:"Access granted",
     accountDeleted:"Account deleted",
-    modPanel:"Moderator Panel",modHint:"As a moderator you can add exams and papers."
+    modPanel:"Moderator Panel",modHint:"As a moderator you can add exams and papers.",
+    chooseMarks:"How many marks do you want?",
+    chooseMarksDesc:"Select marks below, time will be set automatically.",
+    availableQuestions:"Available questions",
+    startNow:"Start Exam",
+    autoTime:"Auto time",
+    minutes:"minutes",
+    cancelExam:"Cancel",
+    cancelExamConfirm:"Cancel exam?",
+    cancelExamWarn:"All your answers will be lost.",
+    yesCancel:"Yes, Cancel",
+    keepGoing:"Keep Going",
+    days:"Days",hours:"Hours",mins:"Mins",secs:"Secs",
+    approvedOn:"Approved on",
+    lockedOn:"Locks on",
+    accessUntil:"Access until",
+    userDetails:"User Details",
+    joinedOn:"Joined",
+    status:"Status",
+    active:"Active",
+    locked:"Locked",
+    viewProfile:"View Profile",
+    notEnoughQuestions:"Not enough questions",
+    notEnoughQuestionsMsg:"This exam has {n} questions, you requested {m}.",
+    examTypeTitle:"Select Exam Type",
+    examTypeDesc:"What type of exam do you want to create?",
+    examSubjectTitle:"Exam (Subject/Chapter)",
+    examSubjectDesc:"Subject-based exam, e.g. Physics, Chemistry",
+    examAdmissionTitle:"Admission (University)",
+    examAdmissionDesc:"University admission exam, e.g. DU, RU",
+    continueBtn:"Continue"
   }
 };
 let LANG = localStorage.getItem("bb_lang") || "bn";
@@ -612,6 +753,13 @@ const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const uniq = a => [...new Set(a.filter(Boolean))];
 const fmt = ms => { ms = Math.max(0, ms); const m = Math.floor(ms/60000), s = Math.floor(ms/1000)%60; return `${String(m).padStart(2,"0")}:${String(s).padStart(2,"0")}`; };
+function fmtDate(ts){
+  if(!ts) return "—";
+  const d = ts.toMillis ? ts.toMillis() : ts;
+  return new Date(d).toLocaleString(LANG === "bn" ? "bn-BD" : "en-US", {
+    year:"numeric", month:"short", day:"numeric", hour:"2-digit", minute:"2-digit"
+  });
+}
 
 function toast(msg){
   const el = $("#toast");
@@ -623,7 +771,7 @@ function toast(msg){
 
 /* Premium Alert */
 let alertResolve = null;
-function premiumAlert({title, msg, type="info", confirmText, cancelText, showCancel=false}){
+function premiumAlert({title, msg, type="info", confirmText, cancelText, showCancel=false, html=""}){
   return new Promise(resolve => {
     alertResolve = resolve;
     const icons = {
@@ -636,7 +784,7 @@ function premiumAlert({title, msg, type="info", confirmText, cancelText, showCan
     $("#alertBox").innerHTML = `
       <div class="alert-ico ${icoClass}">${icons[type] || icons.info}</div>
       <h3 class="alert-title">${esc(title)}</h3>
-      <p class="alert-msg">${esc(msg || "")}</p>
+      ${html || `<p class="alert-msg">${esc(msg || "")}</p>`}
       <div class="alert-btns">
         ${showCancel ? `<button class="btn ghost" id="alertCancel">${esc(cancelText || t("cancel"))}</button>` : ""}
         <button class="btn" id="alertConfirm">${esc(confirmText || "OK")}</button>
@@ -654,8 +802,8 @@ function premiumAlert({title, msg, type="info", confirmText, cancelText, showCan
 function alertOk(title, msg, type="success"){
   return premiumAlert({title, msg, type, confirmText: "OK"});
 }
-function alertConfirm(title, msg, type="warn"){
-  return premiumAlert({title, msg, type, confirmText: t("yesDelete"), cancelText: t("cancel"), showCancel: true});
+function alertConfirm(title, msg, type="warn", confirmText){
+  return premiumAlert({title, msg, type, confirmText: confirmText || t("yesDelete"), cancelText: t("cancel"), showCancel: true});
 }
 
 function showErr(e){
@@ -668,6 +816,7 @@ function showErr(e){
 function clearErr(){ $("#errBox").textContent = ""; }
 
 let me = null, profile = {}, route = "home", ctx = {}, payInfo = {}, T = {}, draftExam = null;
+let countdownTimer = null;
 
 const isAdmin = () => !!me && me.email === ADMIN_EMAIL;
 const isMod = () => isAdmin() || profile?.role === "moderator";
@@ -676,6 +825,7 @@ const hasAccess = () => isAdmin() || profile?.accessUntil?.toMillis?.() > Date.n
 async function getAll(col){ const s = await getDocs(collection(db, col)); return s.docs.map(d => ({ id: d.id, ...d.data() })); }
 async function refresh(){ const s = await getDoc(doc(db, "users", me.uid)); profile = s.data() || {}; }
 async function getExam(id){ const s = await getDoc(doc(db, "exams", id)); if(!s.exists()) throw new Error("পরীক্ষা পাওয়া যায়নি"); return { id, ...s.data() }; }
+async function getUser(id){ const s = await getDoc(doc(db, "users", id)); if(!s.exists()) return null; return { id, ...s.data() }; }
 
 const bar = (title, to="home", c={}) => `<div class="row" style="margin-bottom:16px"><button class="btn ghost" data-act="nav" data-route="${to}" data-ctx="${esc(JSON.stringify(c))}">${t("back")}</button><b style="font-size:18px;font-weight:800">${esc(title)}</b></div>`;
 const item = (label, r, c={}, right="›") => `<div class="item" data-act="nav" data-route="${r}" data-ctx="${esc(JSON.stringify(c))}"><span>${esc(label)}</span><span class="muted" style="font-size:18px">${right}</span></div>`;
@@ -702,6 +852,34 @@ function drawerFill(){
   } else {
     av.textContent = (profile.name || me.displayName || "U")[0].toUpperCase();
   }
+}
+
+/* Countdown HTML */
+function buildCountdownHTML(untilMillis){
+  return `
+    <div class="countdown" data-until="${untilMillis}">
+      <div class="cd-box"><div class="cd-num" data-cd="d">0</div><div class="cd-lbl">${t("days")}</div></div>
+      <div class="cd-box"><div class="cd-num" data-cd="h">0</div><div class="cd-lbl">${t("hours")}</div></div>
+      <div class="cd-box"><div class="cd-num" data-cd="m">0</div><div class="cd-lbl">${t("mins")}</div></div>
+      <div class="cd-box"><div class="cd-num" data-cd="s">0</div><div class="cd-lbl">${t("secs")}</div></div>
+    </div>`;
+}
+function startCountdowns(){
+  clearInterval(countdownTimer);
+  const tick = () => {
+    document.querySelectorAll(".countdown").forEach(el => {
+      const until = Number(el.dataset.until);
+      const diff = Math.max(0, until - Date.now());
+      const d = Math.floor(diff / DAY);
+      const h = Math.floor((diff % DAY) / 3600000);
+      const m = Math.floor((diff % 3600000) / 60000);
+      const s = Math.floor((diff % 60000) / 1000);
+      const set = (k, v) => { const e = el.querySelector(`[data-cd="${k}"]`); if(e) e.textContent = v; };
+      set("d", d); set("h", String(h).padStart(2,"0")); set("m", String(m).padStart(2,"0")); set("s", String(s).padStart(2,"0"));
+    });
+  };
+  tick();
+  countdownTimer = setInterval(tick, 1000);
 }
 
 /* Login */
@@ -741,6 +919,7 @@ onAuthStateChanged(auth, async u => {
 /* Router */
 async function go(r, c = {}){
   clearInterval(T.tm);
+  clearInterval(countdownTimer);
   route = r; ctx = c;
   window.scrollTo(0, 0);
   if(!me) return renderLogin();
@@ -759,6 +938,7 @@ async function go(r, c = {}){
       loadPrqList(first);
     }
     if(r === "admUsers") renderUsersList();
+    if(r === "profile" || r === "userDetail") startCountdowns();
   } catch(e) {
     showErr(e);
     $("#app").innerHTML = `<div class="card"><div class="row" style="margin-top:4px"><button class="btn" data-act="nav" data-route="home">${t("home")}</button></div></div>`;
@@ -795,7 +975,6 @@ const VIEWS = {
     <div class="row" style="margin-top:16px">
       ${!acc ? `<button class="btn" data-act="buy" style="flex:1">${t("buy")}</button>` : ""}
       ${isMod() ? `<button class="btn ghost" data-act="nav" data-route="modPanel">${isAdmin() ? t("adminPanel") : t("modPanel")}</button>` : ""}
-      <button class="btn ghost" data-act="logout">${t("logout")}</button>
     </div>`;
   },
 
@@ -814,12 +993,16 @@ const VIEWS = {
   async admin(){ return VIEWS.modPanel(); },
 
   async profile(){
+    const until = profile?.accessUntil?.toMillis?.() || 0;
+    const active = until > Date.now();
+    const approvedAt = profile?.approvedAt?.toMillis?.() || 0;
+    const photo = profile.photo ? `<img src="${esc(profile.photo)}" alt="">` : esc((profile.name || me.displayName || "U")[0].toUpperCase());
     return bar(t("profileTitle")) + `
     <div class="card" style="text-align:center;position:relative;overflow:hidden">
       <div style="position:absolute;top:-50px;left:50%;transform:translateX(-50%);width:200px;height:120px;background:var(--grad);filter:blur(70px);opacity:.14;border-radius:50%"></div>
       <div style="position:relative;z-index:1">
         <div style="position:relative;width:100px;height:100px;margin:0 auto 14px">
-          <div class="profile-avatar-lg" style="margin:0">${profile.photo ? `<img src="${esc(profile.photo)}" alt="">` : esc((profile.name || me.displayName || "U")[0].toUpperCase())}</div>
+          <div class="profile-avatar-lg" style="margin:0">${photo}</div>
           <div class="avatar-edit" data-act="editPhoto"><svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></div>
         </div>
         <div style="font-weight:800;font-size:18px">${esc(profile.name || me.displayName || "User")}</div>
@@ -828,6 +1011,22 @@ const VIEWS = {
         ${profile.bio ? `<p class="muted" style="margin-top:10px;font-style:italic">"${esc(profile.bio)}"</p>` : ""}
       </div>
     </div>
+
+    <div class="card">
+      <h3 style="margin:0 0 12px;font-size:16px;font-weight:800">${t("accessUntil")}</h3>
+      ${isAdmin()
+        ? `<p class="muted" style="margin:0">${t("admin")}</p>`
+        : active
+          ? `${buildCountdownHTML(until)}
+             <div style="margin-top:14px">
+               <div class="detail-row"><span class="dl">${t("approvedOn")}</span><span class="dv">${fmtDate(approvedAt || profile?.createdAt?.toMillis?.())}</span></div>
+               <div class="detail-row"><span class="dl">${t("lockedOn")}</span><span class="dv">${fmtDate(until)}</span></div>
+             </div>`
+          : `<p class="muted" style="margin:0">${t("accessLocked")}</p>
+             ${profile?.accessUntil ? `<div class="detail-row" style="margin-top:8px"><span class="dl">${t("lockedOn")}</span><span class="dv">${fmtDate(until)}</span></div>` : ""}`
+      }
+    </div>
+
     <div class="card">
       <h3 style="margin:0 0 12px;font-size:16px;font-weight:800">${t("editProfile")}</h3>
       <label class="muted" style="font-size:12px;font-weight:600">${t("name")}</label>
@@ -845,6 +1044,38 @@ const VIEWS = {
     </div>`;
   },
 
+  async userDetail(c){
+    if(!isMod()) return denied();
+    const u = await getUser(c.uid);
+    if(!u) return bar(t("userDetails"), "admUsers") + `<div class="card">${t("nothing")}</div>`;
+    const until = u.accessUntil?.toMillis?.() || 0;
+    const active = until > Date.now();
+    const approvedAt = u.approvedAt?.toMillis?.() || 0;
+    const photo = u.photo ? `<img src="${esc(u.photo)}" alt="">` : esc((u.name || "U")[0].toUpperCase());
+    return bar(t("userDetails"), "admUsers") + `
+    <div class="card" style="text-align:center;position:relative;overflow:hidden">
+      <div style="position:absolute;top:-50px;left:50%;transform:translateX(-50%);width:200px;height:120px;background:var(--grad);filter:blur(70px);opacity:.14;border-radius:50%"></div>
+      <div style="position:relative;z-index:1">
+        <div class="profile-avatar-lg" style="margin:0 auto 14px">${photo}</div>
+        <div style="font-weight:800;font-size:18px">${esc(u.name || "User")}</div>
+        <div class="muted" style="margin-top:2px">${esc(u.email || "")}</div>
+        ${u.email === ADMIN_EMAIL ? `<span class="badge mod" style="margin-top:8px">${t("admin")}</span>` : u.role === "moderator" ? `<span class="badge mod" style="margin-top:8px">${t("moderator")}</span>` : ""}
+        ${u.bio ? `<p class="muted" style="margin-top:10px;font-style:italic">"${esc(u.bio)}"</p>` : ""}
+      </div>
+    </div>
+    <div class="card">
+      <h3 style="margin:0 0 12px;font-size:16px;font-weight:800">${t("userDetails")}</h3>
+      <div class="detail-row"><span class="dl">${t("name")}</span><span class="dv">${esc(u.name || "—")}</span></div>
+      <div class="detail-row"><span class="dl">${t("email")}</span><span class="dv">${esc(u.email || "—")}</span></div>
+      <div class="detail-row"><span class="dl">${t("phone")}</span><span class="dv">${esc(u.phone || "—")}</span></div>
+      <div class="detail-row"><span class="dl">${t("status")}</span><span class="dv">${active ? `<span class="badge approved">${t("active")}</span>` : `<span class="badge rejected">${t("locked")}</span>`}</span></div>
+      <div class="detail-row"><span class="dl">${t("joinedOn")}</span><span class="dv">${fmtDate(u.createdAt?.toMillis?.())}</span></div>
+      ${approvedAt ? `<div class="detail-row"><span class="dl">${t("approvedOn")}</span><span class="dv">${fmtDate(approvedAt)}</span></div>` : ""}
+      ${until ? `<div class="detail-row"><span class="dl">${t("lockedOn")}</span><span class="dv">${fmtDate(until)}</span></div>` : ""}
+    </div>
+    ${until > Date.now() ? `<div class="card"><h3 style="margin:0 0 12px;font-size:16px;font-weight:800">${t("accessUntil")}</h3>${buildCountdownHTML(until)}</div>` : ""}`;
+  },
+
   async payHistory(){
     const q = query(collection(db, "payments"), where("uid","==",me.uid));
     const s = await getDocs(q);
@@ -856,7 +1087,7 @@ const VIEWS = {
           <span class="badge ${esc(p.status)}">${esc(p.status)}</span>
         </div>
         <div class="muted" style="margin-top:6px;font-size:13px">${esc(p.method)} • ${esc(p.txId)}</div>
-        <div class="muted" style="margin-top:4px;font-size:12px">${p.createdAt ? new Date(p.createdAt.toMillis()).toLocaleString() : ""}</div>
+        <div class="muted" style="margin-top:4px;font-size:12px">${p.createdAt ? fmtDate(p.createdAt) : ""}</div>
       </div>`).join("") || `<div class="card" style="text-align:center;padding:28px"><p class="muted" style="margin:0">${t("noPayments")}</p></div>`);
   },
 
@@ -907,7 +1138,7 @@ const VIEWS = {
   async exmList(c){
     if(!hasAccess()) return bar(c.subject, "exm") + locked();
     const ex = (await getAll("exams")).filter(e => (e.type || "exam") === "exam" && e.subject === c.subject);
-    return bar(c.subject, "exm") + list(ex.map(e => item(e.title, "rules", { id: e.id, back: "exmList", bc: { subject: c.subject } }, t("start"))));
+    return bar(c.subject, "exm") + list(ex.map(e => item(`${e.title} (${e.questions?.length || 0} ${LANG==="bn"?"প্রশ্ন":"Q"})`, "marksPicker", { id: e.id, back: "exmList", bc: { subject: c.subject } }, t("start"))));
   },
 
   async adm(){
@@ -919,8 +1150,46 @@ const VIEWS = {
   async admList(c){
     if(!hasAccess()) return bar(c.inst, "adm") + locked();
     const ex = (await getAll("exams")).filter(e => e.type === "admission" && e.institution === c.inst);
-    return bar(c.inst, "adm") + list(ex.map(e => item(e.title, "rules", { id: e.id, back: "admList", bc: { inst: c.inst } }, t("start"))));
+    return bar(c.inst, "adm") + list(ex.map(e => item(`${e.title} (${e.questions?.length || 0} ${LANG==="bn"?"প্রশ্ন":"Q"})`, "marksPicker", { id: e.id, back: "admList", bc: { inst: c.inst } }, t("start"))));
   },
+
+  async marksPicker(c){
+    if(!hasAccess()) return bar(t("exam"), "home") + locked();
+    const e = await getExam(c.id);
+    const totalQ = e.questions?.length || 0;
+    const opts = MARKS_OPTIONS.filter(o => o.m <= totalQ);
+    return bar(e.title, c.back || "home", c.bc || {}) + `
+    <div class="card">
+      <div style="text-align:center;margin-bottom:6px">
+        <h3 style="margin:0;font-size:18px;font-weight:800">${t("chooseMarks")}</h3>
+        <p class="muted" style="margin:6px 0 0;font-size:13px">${t("chooseMarksDesc")}</p>
+      </div>
+      <div style="text-align:center;margin-top:10px">
+        <span class="badge">${t("availableQuestions")}: ${totalQ}</span>
+      </div>
+      ${opts.length === 0
+        ? `<p class="muted" style="text-align:center;margin-top:16px">${t("notEnoughQuestions")}</p>`
+        : `<div class="marks-grid" id="marksGrid">
+            ${opts.map(o => `
+              <div class="marks-btn" data-act="pickMarks" data-id="${e.id}" data-m="${o.m}" data-t="${o.t}" data-back="${c.back || "home"}" data-bc='${esc(JSON.stringify(c.bc || {}))}'>
+                <div class="m-num">${o.m}</div>
+                <div class="m-lbl">${t("totalMarks").split(" ")[0]}</div>
+                <div class="m-time">${o.t} ${t("minutes")}</div>
+              </div>`).join("")}
+          </div>`}
+    </div>
+    <div class="card">
+      <h3 style="margin:0 0 8px;font-size:15px;font-weight:800">${t("rules")}</h3>
+      <ul style="line-height:1.9;margin:0;padding-left:20px;font-size:13.5px">
+        <li>${LANG==="bn"?"প্রশ্ন র‍্যান্ডমলি নির্বাচিত হবে":"Questions are randomly selected"}</li>
+        <li>${LANG==="bn"?"প্রতি সঠিক উত্তরে ১ মার্ক":"Each correct answer = 1 mark"}</li>
+        <li>${LANG==="bn"?"প্রতি ভুল উত্তরে":"Negative marking"}: ${e.neg ?? 0.25}</li>
+        <li>${LANG==="bn"?"সময় স্বয়ংক্রিয়ভাবে সেট হবে":"Time is set automatically"}</li>
+        <li>${LANG==="bn"?"মাঝপথে বাতিল বা জমা দিতে পারবেন":"You can cancel or submit anytime"}</li>
+      </ul>
+    </div>`;
+  },
+
   async rules(c){
     if(!hasAccess()) return bar(t("exam"), "home") + locked();
     const e = await getExam(c.id);
@@ -935,8 +1204,6 @@ const VIEWS = {
           <li>${LANG==="bn"?"প্রশ্ন সংখ্যা":"Questions"}: <b>${e.questions.length} MCQ</b></li>
           <li>${LANG==="bn"?"প্রতিটি প্রশ্নের মান ১":"Each question = 1 mark"}</li>
           <li>${LANG==="bn"?"প্রতি ভুল উত্তরে":"Negative marking"}: <b>${e.neg ?? 0.25}</b></li>
-          <li>${LANG==="bn"?"সঠিক উত্তরে টিক দিন":"Select the correct answer"}</li>
-          <li>${LANG==="bn"?"সময় শেষ হলে পরীক্ষা নিজে থেকে জমা হবে":"Auto-submit when time ends"}</li>
         </ul>
       </div>
       <label class="row" style="cursor:pointer;padding:12px;background:rgba(255,255,255,.02);border-radius:12px;border:1px solid var(--line);margin-bottom:14px">
@@ -986,16 +1253,10 @@ const VIEWS = {
     <div class="card">
       <h3 style="margin:0 0 12px;font-size:16px;font-weight:800">${t("newExam")}</h3>
       <p class="muted" style="margin:0 0 12px;font-size:13px">${LANG==="bn"?"পরীক্ষার তথ্য দিন, তারপর প্রশ্ন যোগ করুন।":"Fill exam info, then add questions."}</p>
-      <select id="et">
-        <option value="exam">${LANG==="bn"?"Exam (বিষয়/অধ্যায়)":"Exam (Subject/Chapter)"}</option>
-        <option value="admission">${LANG==="bn"?"Admission (বিশ্ববিদ্যালয়)":"Admission (University)"}</option>
-      </select>
-      <input id="es" placeholder="${LANG==="bn"?"বিষয় (Exam হলে, যেমন Physics)":"Subject (for Exam, e.g. Physics)"}">
-      <input id="ei" placeholder="${LANG==="bn"?"বিশ্ববিদ্যালয় (Admission হলে, যেমন RU)":"University (for Admission, e.g. RU)"}">
       <input id="etl" placeholder="${LANG==="bn"?"শিরোনাম (যেমন Physics - Chapter 1)":"Title (e.g. Physics - Chapter 1)"}">
       <input id="em" type="number" placeholder="${t("timeLabel")}" value="60">
       <input id="en" type="number" step="0.05" placeholder="${t("negLabel")}" value="0.25">
-      <button class="btn" data-act="startExamBuilder" style="width:100%">${t("createExam")}</button>
+      <button class="btn" data-act="chooseExamType" style="width:100%">${t("createExam")}</button>
     </div>` + list(ex.map(e => `<div class="item"><span style="font-size:14px">${esc(e.title)} <span class="muted" style="font-size:12px">(${esc(e.type || "exam")}, ${e.questions?.length || 0}${LANG==="bn"?"টি":" items"})</span></span><button class="btn danger sm" data-act="del" data-col="exams" data-id="${e.id}">${LANG==="bn"?"মুছুন":"Delete"}</button></div>`));
   },
   async admExamBuilder(){
@@ -1008,7 +1269,7 @@ const VIEWS = {
         <b style="font-size:15px">${esc(draftExam.title || "(untitled)")}</b>
         <span class="badge">${qs.length} ${LANG==="bn"?"প্রশ্ন":"questions"}</span>
       </div>
-      <div class="muted" style="margin-top:4px">${esc(draftExam.type)} • ${esc(draftExam.subject || draftExam.institution || "")} • ${draftExam.minutes} ${LANG==="bn"?"মিনিট":"min"}</div>
+      <div class="muted" style="margin-top:4px">${esc(draftExam.type)} • ${esc(draftExam.subject || draftExam.institution || "")}</div>
     </div>
     <div class="card">
       <h3 style="margin:0 0 12px;font-size:16px;font-weight:800">${t("addQuestion")}</h3>
@@ -1085,8 +1346,8 @@ async function renderUsersList(){
     const status = isAd ? `<span class="badge mod">${t("admin")}</span>` :
       (active ? `<span class="badge approved">${LANG==="bn"?"আনলক • বাকি":"Unlocked • left"} ${left} ${LANG==="bn"?"দিন":"d"}</span>` : `<span class="badge rejected">${LANG==="bn"?"লক":"Locked"}</span>`);
     const modBadge = isModerator ? `<span class="badge mod" style="margin-left:6px">${t("moderator")}</span>` : "";
-    return `<div class="item" style="align-items:flex-start">
-      <span style="font-size:14px;flex:1">
+    return `<div class="item" style="align-items:flex-start;cursor:default">
+      <span style="font-size:14px;flex:1;cursor:pointer" data-act="nav" data-route="userDetail" data-ctx="${esc(JSON.stringify({uid:u.id}))}">
         ${esc(u.name || "")}${modBadge}<br>
         <span class="muted" style="font-size:12.5px">${esc(u.email || "")}</span><br>
         ${status}
@@ -1153,17 +1414,40 @@ async function sendTx(){
   alertOk(t("success"), t("paymentSubmitted"), "success");
 }
 
-/* Test */
-async function startTest(id){
+/* Shuffle */
+function shuffle(arr){
+  const a = arr.slice();
+  for(let i = a.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+/* Test — random selection & auto-time */
+async function startTestFromMarks(id, marks){
   const e = await getExam(id);
+  const total = e.questions?.length || 0;
+  const opt = MARKS_OPTIONS.find(o => o.m === marks);
+  if(!opt || total < marks){
+    return alertOk(t("error"), t("notEnoughQuestionsMsg", {n: total, m: marks}), "warn");
+  }
+  const picked = shuffle(e.questions).slice(0, marks);
   clearInterval(T.tm);
-  T = { e, ans: Array(e.questions.length).fill(-1), idx: 0, end: Date.now() + e.minutes*60000 };
+  T = {
+    e: { ...e, title: e.title + ` • ${marks} ${LANG==="bn"?"প্রশ্ন":"Q"}`, neg: e.neg, minutes: opt.t },
+    questions: picked,
+    ans: Array(picked.length).fill(-1),
+    idx: 0,
+    end: Date.now() + opt.t * 60000
+  };
   route = "test";
   T.tm = setInterval(tick, 1000);
   draw();
 }
+
 function draw(){
-  const n = T.e.questions.length, q = T.e.questions[T.idx], cur = T.ans[T.idx];
+  const n = T.questions.length, q = T.questions[T.idx], cur = T.ans[T.idx];
   $("#app").innerHTML = `
   <div class="row" style="justify-content:space-between;margin-bottom:14px">
     <b style="font-size:17px;font-weight:800">${esc(T.e.title)}</b>
@@ -1173,10 +1457,11 @@ function draw(){
     <div class="muted" style="font-size:12.5px;margin-bottom:6px">${LANG==="bn"?"প্রশ্ন":"Question"} ${T.idx+1} / ${n}</div>
     <div class="q">${esc(q.q)}</div>
     ${q.o.map((o, i) => `<div class="opt ${cur === i ? "sel" : ""}" data-act="pick" data-id="${i}">${BN[i]}. ${esc(o)}</div>`).join("")}
-    <div class="row" style="justify-content:space-between;margin-top:14px">
+    <div class="row" style="justify-content:space-between;margin-top:14px;gap:8px">
       <button class="btn ghost sm" data-act="prev">${t("prev")}</button>
       <button class="btn ghost sm" data-act="next">${t("next")}</button>
-      <button class="btn danger sm" data-act="submit">${t("submit")}</button>
+      <button class="btn danger sm" data-act="cancelExam">${t("cancelExam")}</button>
+      <button class="btn sm" data-act="submit">${t("submit")}</button>
     </div>
   </div>
   <div class="card"><div class="nav">${T.ans.map((a, i) => `<span class="${i === T.idx ? "cur" : a >= 0 ? "done" : ""}" data-act="jump" data-id="${i}">${i+1}</span>`).join("")}</div></div>`;
@@ -1190,7 +1475,7 @@ function submit(){
   clearInterval(T.tm);
   const neg = T.e.neg ?? 0.25;
   let right = 0, wrong = 0, skip = 0;
-  const rows = T.e.questions.map((q, i) => {
+  const rows = T.questions.map((q, i) => {
     const a = T.ans[i];
     if(a < 0) skip++; else if(a === q.a) right++; else wrong++;
     return `<div class="card"><div style="font-weight:600;margin-bottom:8px">${i+1}. ${esc(q.q)}</div>${q.o.map((o, j) => `<div class="opt ${j === q.a ? "right" : a === j ? "wrong" : ""}">${BN[j]}. ${esc(o)}</div>`).join("")}</div>`;
@@ -1202,25 +1487,59 @@ function submit(){
       <div style="position:absolute;top:-30px;left:50%;transform:translateX(-50%);width:200px;height:100px;background:var(--grad);filter:blur(70px);opacity:.12;border-radius:50%"></div>
       <div style="position:relative;z-index:1">
         <h2 style="margin:0 0 6px;font-size:22px;font-weight:800">${t("result")}</h2>
-        <p style="margin:0;font-size:15px">${t("totalMarks")}: <b style="font-size:22px;color:var(--acc)">${marks.toFixed(2)}</b> / ${T.e.questions.length}</p>
+        <p style="margin:0;font-size:15px">${t("totalMarks")}: <b style="font-size:22px;color:var(--acc)">${marks.toFixed(2)}</b> / ${T.questions.length}</p>
         <p class="muted" style="margin:6px 0 16px">${t("correct")}: ${right} | ${t("wrong")}: ${wrong} | ${t("skipped")}: ${skip}</p>
         <button class="btn" data-act="nav" data-route="home">${t("goHome")}</button>
       </div>
     </div>` + rows;
 }
 
-/* Exam builder helpers */
-function readExamBuilderForm(){
-  const type = $("#et").value;
+function cancelExam(){
+  clearInterval(T.tm);
+  T = {};
+  route = "home";
+  go("home");
+}
+
+/* Exam type chooser — premium alert style */
+function chooseExamTypeModal(){
+  return new Promise(resolve => {
+    alertResolve = resolve;
+    $("#alertBox").innerHTML = `
+      <div class="alert-ico"><svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div>
+      <h3 class="alert-title">${esc(t("examTypeTitle"))}</h3>
+      <p class="alert-msg">${esc(t("examTypeDesc"))}</p>
+      <div class="exam-type-card">
+        <div class="exam-type-opt" id="etExam">
+          <div class="et-title">${esc(t("examSubjectTitle"))}</div>
+          <div class="et-desc">${esc(t("examSubjectDesc"))}</div>
+        </div>
+        <div class="exam-type-opt" id="etAdm">
+          <div class="et-title">${esc(t("examAdmissionTitle"))}</div>
+          <div class="et-desc">${esc(t("examAdmissionDesc"))}</div>
+        </div>
+      </div>
+      <div class="alert-btns">
+        <button class="btn ghost" id="alertCancel">${esc(t("cancel"))}</button>
+      </div>`;
+    $("#alertOverlay").classList.add("show");
+    const close = (val) => {
+      $("#alertOverlay").classList.remove("show");
+      if(alertResolve){ alertResolve(val); alertResolve = null; }
+    };
+    $("#etExam").onclick = () => close("exam");
+    $("#etAdm").onclick = () => close("admission");
+    $("#alertCancel").onclick = () => close(null);
+  });
+}
+
+/* Read exam basic info (from admExams form) */
+function readExamBasic(){
   const title = $("#etl").value.trim();
-  const subject = $("#es").value.trim();
-  const institution = $("#ei").value.trim();
   const minutes = Number($("#em").value) || 60;
   const neg = Number($("#en").value) || 0.25;
   if(!title) return {error: t("fillAllFields")};
-  if(type === "exam" && !subject) return {error: t("fillAllFields")};
-  if(type === "admission" && !institution) return {error: t("fillAllFields")};
-  return {type, title, subject, institution, minutes, neg};
+  return {title, minutes, neg};
 }
 
 /* Actions */
@@ -1240,13 +1559,17 @@ const A = {
   closeModal: () => { $("#modal").style.display = "none"; },
   sendTx: () => sendTx(),
   agree: el => { const sb = $("#startBtn"); if(sb) sb.disabled = !el.checked; },
-  start: el => startTest(el.dataset.id),
+  start: el => startTestFromMarks(el.dataset.id, 0), // legacy — not used
+  pickMarks: el => startTestFromMarks(el.dataset.id, Number(el.dataset.m)),
   pick: el => { T.ans[T.idx] = +el.dataset.id; draw(); },
   prev: () => { T.idx = Math.max(0, T.idx - 1); draw(); },
-  next: () => { T.idx = Math.min(T.e.questions.length - 1, T.idx + 1); draw(); },
+  next: () => { T.idx = Math.min(T.questions.length - 1, T.idx + 1); draw(); },
   jump: el => { T.idx = +el.dataset.id; draw(); },
   submit: async () => {
-    if(await alertConfirm(t("submit"), LANG==="bn"?"পরীক্ষা জমা দেবেন?":"Submit exam?", "warn")) submit();
+    if(await alertConfirm(t("submit"), LANG==="bn"?"পরীক্ষা জমা দেবেন?":"Submit exam?", "warn", t("submit"))) submit();
+  },
+  cancelExam: async () => {
+    if(await alertConfirm(t("cancelExamConfirm"), t("cancelExamWarn"), "warn", t("yesCancel"))) cancelExam();
   },
   prqChip: el => handlePrqChip(el),
   editPhoto: () => openPhotoModal(),
@@ -1294,7 +1617,7 @@ const A = {
     const ref = doc(db, "users", el.dataset.uid);
     const u = (await getDoc(ref)).data() || {};
     const base = Math.max(Date.now(), u.accessUntil?.toMillis?.() || 0);
-    await updateDoc(ref, { accessUntil: Timestamp.fromMillis(base + 30*DAY) });
+    await updateDoc(ref, { accessUntil: Timestamp.fromMillis(base + 30*DAY), approvedAt: serverTimestamp() });
     await updateDoc(doc(db, "payments", el.dataset.id), { status: "approved" });
     alertOk(t("success"), t("accessGranted"), "success");
     go("admPay");
@@ -1308,12 +1631,12 @@ const A = {
     const ref = doc(db, "users", el.dataset.uid);
     const u = (await getDoc(ref)).data() || {};
     const base = Math.max(Date.now(), u.accessUntil?.toMillis?.() || 0);
-    await updateDoc(ref, { accessUntil: Timestamp.fromMillis(base + 30*DAY) });
+    await updateDoc(ref, { accessUntil: Timestamp.fromMillis(base + 30*DAY), approvedAt: serverTimestamp() });
     alertOk(t("success"), t("accessGranted"), "success");
     renderUsersList();
   },
   async lock(el){
-    if(!await alertConfirm(t("lock"), LANG==="bn"?"এই ইউজারকে লক করবেন?":"Lock this user?", "warn")) return;
+    if(!await alertConfirm(t("lock"), LANG==="bn"?"এই ইউজারকে লক করবেন?":"Lock this user?", "warn", t("yesDelete"))) return;
     await updateDoc(doc(db, "users", el.dataset.uid), { accessUntil: Timestamp.fromMillis(Date.now() - 1000) });
     renderUsersList();
   },
@@ -1329,7 +1652,7 @@ const A = {
     }
   },
   async del(el){
-    if(!await alertConfirm(t("confirmDelete"), t("confirmDeleteMsg"), "warn")) return;
+    if(!await alertConfirm(t("confirmDelete"), t("confirmDeleteMsg"), "warn", t("yesDelete"))) return;
     await deleteDoc(doc(db, el.dataset.col, el.dataset.id));
     alertOk(t("success"), t("deleted"), "success");
     go(route, ctx);
@@ -1341,10 +1664,20 @@ const A = {
     alertOk(t("success"), t("paperAdded"), "success");
     go("admPapers");
   },
-  async startExamBuilder(){
-    const f = readExamBuilderForm();
-    if(f.error) return alertOk(t("error"), f.error, "warn");
-    draftExam = { ...f, questions: [] };
+  async chooseExamType(){
+    const b = readExamBasic();
+    if(b.error) return alertOk(t("error"), b.error, "warn");
+    const type = await chooseExamTypeModal();
+    if(!type) return;
+    if(type === "exam"){
+      const subject = prompt(LANG==="bn"?"বিষয় লিখুন (যেমন Physics)":"Enter subject (e.g. Physics)");
+      if(!subject || !subject.trim()) return alertOk(t("error"), t("fillAllFields"), "warn");
+      draftExam = { type:"exam", title:b.title, subject:subject.trim(), institution:"", minutes:b.minutes, neg:b.neg, questions:[] };
+    } else {
+      const inst = prompt(LANG==="bn"?"বিশ্ববিদ্যালয় লিখুন (যেমন ঢাবি)":"Enter university (e.g. DU)");
+      if(!inst || !inst.trim()) return alertOk(t("error"), t("fillAllFields"), "warn");
+      draftExam = { type:"admission", title:b.title, subject:"", institution:inst.trim(), minutes:b.minutes, neg:b.neg, questions:[] };
+    }
     go("admExamBuilder");
   },
   async addQuestionToDraft(){
@@ -1379,7 +1712,7 @@ const A = {
     go("admExams");
   },
   async cancelExamBuilder(){
-    if(!await alertConfirm(t("cancel"), LANG==="bn"?"খসড়া বাতিল করবেন?":"Discard draft?", "warn")) return;
+    if(!await alertConfirm(t("cancel"), LANG==="bn"?"খসড়া বাতিল করবেন?":"Discard draft?", "warn", t("yesDelete"))) return;
     draftExam = null;
     go("admExams");
   },
@@ -1388,7 +1721,7 @@ const A = {
     alertOk(t("success"), t("saved"), "success");
   },
   async deleteAccount(){
-    if(!await alertConfirm(t("deleteTitle"), t("deleteWarn"), "warn")) return;
+    if(!await alertConfirm(t("deleteTitle"), t("deleteWarn"), "warn", t("yesDelete"))) return;
     try {
       await deleteDoc(doc(db, "users", me.uid));
       await deleteUser(me);
