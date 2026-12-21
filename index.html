@@ -292,9 +292,9 @@ iframe{width:100%;height:78vh;border:0;border-radius:var(--r2);background:#fff;b
   backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
   display:flex;align-items:center;justify-content:center;
   padding:20px;z-index:100;
-  opacity:0;transition:opacity .3s ease;
+  opacity:0;visibility:hidden;transition:opacity .3s ease,visibility .3s;
 }
-.alert-overlay.show{opacity:1}
+.alert-overlay.show{opacity:1;visibility:visible}
 .alert-box{
   background:linear-gradient(160deg,var(--card) 0%,var(--card2) 100%);
   border:1px solid var(--line);
@@ -349,15 +349,6 @@ iframe{width:100%;height:78vh;border:0;border-radius:var(--r2);background:#fff;b
   width:26px;height:26px;border-radius:8px;
   background:var(--card2);display:flex;align-items:center;justify-content:center;
   font-size:12px;font-weight:800;color:var(--mut);flex-shrink:0;
-}
-.q-opt-row.correct .opt-letter{background:var(--grad-ok);color:#fff}
-
-/* Moderator badge on user */
-.mod-indicator{
-  display:inline-flex;align-items:center;gap:4px;
-  font-size:11px;font-weight:700;color:#b48cff;
-  background:rgba(180,140,255,.12);border:1px solid rgba(180,140,255,.3);
-  padding:3px 9px;border-radius:99px;margin-left:6px;
 }
 
 /* Scrollbar */
@@ -593,7 +584,7 @@ function applyLang(){
     const val = t(k);
     if(val) el.textContent = val;
   });
-  $("#langLabel").textContent = LANG === "bn" ? "বাংলা" : "English";
+  const ll = $("#langLabel"); if(ll) ll.textContent = LANG === "bn" ? "বাংলা" : "English";
   document.documentElement.lang = LANG === "bn" ? "bn" : "en";
 }
 
@@ -648,7 +639,7 @@ function premiumAlert({title, msg, type="info", confirmText, cancelText, showCan
       <p class="alert-msg">${esc(msg || "")}</p>
       <div class="alert-btns">
         ${showCancel ? `<button class="btn ghost" id="alertCancel">${esc(cancelText || t("cancel"))}</button>` : ""}
-        <button class="btn ${type === "error" ? "danger" : type === "warn" ? "" : ""}" id="alertConfirm">${esc(confirmText || "OK")}</button>
+        <button class="btn" id="alertConfirm">${esc(confirmText || "OK")}</button>
       </div>`;
     $("#alertOverlay").classList.add("show");
     const close = (val) => {
@@ -1065,11 +1056,11 @@ async function loadPrqList(cat){
   const el = $("#prqList");
   if(el) el.innerHTML = list(insts.map(i => item(i, "prqYear", { cat, inst: i })));
 }
-A.prqChip = el => {
+async function handlePrqChip(el){
   document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
   el.classList.add("active");
-  loadPrqList(el.dataset.cat);
-};
+  await loadPrqList(el.dataset.cat);
+}
 
 /* Dynamic: users list */
 async function renderUsersList(){
@@ -1248,7 +1239,7 @@ const A = {
   buy: () => openBuy(),
   closeModal: () => { $("#modal").style.display = "none"; },
   sendTx: () => sendTx(),
-  agree: el => { $("#startBtn").disabled = !el.checked; },
+  agree: el => { const sb = $("#startBtn"); if(sb) sb.disabled = !el.checked; },
   start: el => startTest(el.dataset.id),
   pick: el => { T.ans[T.idx] = +el.dataset.id; draw(); },
   prev: () => { T.idx = Math.max(0, T.idx - 1); draw(); },
@@ -1257,6 +1248,7 @@ const A = {
   submit: async () => {
     if(await alertConfirm(t("submit"), LANG==="bn"?"পরীক্ষা জমা দেবেন?":"Submit exam?", "warn")) submit();
   },
+  prqChip: el => handlePrqChip(el),
   editPhoto: () => openPhotoModal(),
   async savePhoto(){
     const f = $("#photoFile").files[0];
@@ -1437,8 +1429,10 @@ $("#langToggle").addEventListener("click", () => {
 /* Global events */
 document.addEventListener("click", async e => {
   const el = e.target.closest("[data-act]");
-  if(!el || !A[el.dataset.act]) return;
-  try { clearErr(); await A[el.dataset.act](el); } catch(err) { showErr(err); }
+  if(!el) return;
+  const act = el.dataset.act;
+  if(!A[act]) return;
+  try { clearErr(); await A[act](el); } catch(err) { showErr(err); }
 });
 document.addEventListener("change", e => {
   const el = e.target.closest("[data-act]");
