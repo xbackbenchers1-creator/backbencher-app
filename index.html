@@ -209,6 +209,19 @@ header b {
 }
 body.light header b { background: linear-gradient(135deg, #141a24, #3b7bf0); -webkit-background-clip: text; background-clip: text; }
 .header-right { display: flex; align-items: center; gap: 10px; }
+.bell-wrap { position: relative; display: inline-flex; }
+.bell-btn {
+  background: var(--surface2); border: 1px solid var(--line); color: var(--fg);
+  width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center;
+  cursor: pointer; transition: all 0.2s ease; position: relative;
+}
+.bell-btn:hover { border-color: var(--acc); color: var(--acc); }
+.bell-dot {
+  position: absolute; top: -4px; right: -4px; min-width: 17px; height: 17px;
+  padding: 0 4px; border-radius: 99px; background: var(--bad); color: #fff;
+  font-size: 10px; font-weight: 800; display: grid; place-items: center;
+  box-shadow: 0 0 10px rgba(248,113,113,0.7);
+}
 .menu-btn {
   background: var(--surface2); border: 1px solid var(--line); color: var(--fg);
   width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center;
@@ -242,8 +255,7 @@ body.light #drawer { background: linear-gradient(180deg, #ffffff, #f8faff); box-
 }
 #drawerOverlay.open { opacity: 1; pointer-events: auto; }
 .drawer-head {
-  padding: 22px 20px 18px;
-  border-bottom: 1px solid var(--line);
+  padding: 22px 20px 18px; border-bottom: 1px solid var(--line);
   display: flex; align-items: center; gap: 14px;
   background: linear-gradient(135deg, rgba(108,158,255,0.08), transparent 70%);
 }
@@ -266,8 +278,7 @@ body.light #drawer { background: linear-gradient(180deg, #ffffff, #f8faff); box-
 .drawer-item {
   display: flex; align-items: center; gap: 12px; padding: 12px 20px;
   cursor: pointer; transition: all 0.2s ease;
-  font-size: 14px; font-weight: 500; color: var(--fg);
-  position: relative;
+  font-size: 14px; font-weight: 500; color: var(--fg); position: relative;
 }
 .drawer-item:hover { background: rgba(108,158,255,0.08); color: var(--acc); padding-left: 24px; }
 .drawer-item .di {
@@ -298,8 +309,6 @@ body.light #drawer { background: linear-gradient(180deg, #ffffff, #f8faff); box-
   box-shadow: 0 4px 14px rgba(248,113,113,0.4);
 }
 .drawer-divider { height: 1px; background: var(--line); margin: 8px 20px; }
-.drawer-foot { padding: 12px 20px 16px; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 8px; }
-.drawer-foot .btn { width: 100%; }
 
 #errBox {
   max-width: 720px; margin: 12px auto 0; padding: 0 20px;
@@ -339,10 +348,8 @@ body.light .card { box-shadow: 0 4px 24px rgba(0,0,0,0.06); }
 
 .prem-item {
   display: flex; justify-content: space-between; align-items: center;
-  gap: 12px; padding: 16px 20px;
-  cursor: pointer; transition: all 0.25s ease;
-  font-size: 15px; font-weight: 600;
-  position: relative; overflow: hidden;
+  gap: 12px; padding: 16px 20px; cursor: pointer; transition: all 0.25s ease;
+  font-size: 15px; font-weight: 600; position: relative; overflow: hidden;
   border-bottom: 1px solid var(--line);
 }
 .prem-item:last-child { border-bottom: 0; }
@@ -357,8 +364,7 @@ body.light .card { box-shadow: 0 4px 24px rgba(0,0,0,0.06); }
   width: 28px; height: 28px; border-radius: 8px;
   display: grid; place-items: center;
   background: var(--surface2); border: 1px solid var(--line);
-  color: var(--mut); font-size: 14px;
-  transition: all 0.25s ease;
+  color: var(--mut); font-size: 14px; transition: all 0.25s ease;
 }
 .prem-item:hover .arrow {
   background: linear-gradient(135deg, var(--acc), var(--acc2));
@@ -509,16 +515,12 @@ body.light .welcome-card { background: linear-gradient(135deg, #ffffff, #f0f5ff)
 .lb-info .muted { font-size: 12px; }
 .lb-score { font-weight: 800; font-size: 16px; color: var(--acc); }
 
-/* ===== PREMIUM PROFILE ===== */
+/* Profile */
 .profile-hero {
   position: relative;
   background: linear-gradient(135deg, rgba(108,158,255,0.15) 0%, rgba(124,92,255,0.1) 50%, transparent 100%);
-  border-radius: 20px;
-  padding: 28px 20px 22px;
-  text-align: center;
-  overflow: hidden;
-  border: 1px solid var(--line);
-  margin-bottom: 14px;
+  border-radius: 20px; padding: 28px 20px 22px; text-align: center;
+  overflow: hidden; border: 1px solid var(--line); margin-bottom: 14px;
 }
 .profile-hero::before {
   content: ''; position: absolute; inset: 0;
@@ -532,20 +534,17 @@ body.light .welcome-card { background: linear-gradient(135deg, #ffffff, #f0f5ff)
 }
 .profile-hero > * { position: relative; z-index: 1; }
 .profile-avatar {
-  width: 96px; height: 96px; margin: 0 auto 14px;
-  border-radius: 26px;
+  width: 96px; height: 96px; margin: 0 auto 14px; border-radius: 26px;
   background: linear-gradient(135deg, #8fb4ff, #4a7cf0);
   display: grid; place-items: center;
   font-weight: 800; font-size: 36px; color: #0a0f1a;
-  overflow: hidden;
-  box-shadow: 0 12px 34px rgba(108,158,255,0.42), inset 0 1px 0 rgba(255,255,255,0.5);
+  overflow: hidden; box-shadow: 0 12px 34px rgba(108,158,255,0.42), inset 0 1px 0 rgba(255,255,255,0.5);
   position: relative;
 }
 .profile-avatar::after {
   content: ''; position: absolute; inset: -6px;
   border-radius: 32px; border: 1px solid rgba(108,158,255,0.3);
-  animation: pulseRing 3s ease-out infinite;
-  pointer-events: none;
+  animation: pulseRing 3s ease-out infinite; pointer-events: none;
 }
 .profile-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .profile-name {
@@ -563,7 +562,6 @@ body.light .profile-name { background: linear-gradient(135deg, #141a24, #3b7bf0)
 }
 .profile-role-badge.admin { background: rgba(52,211,153,0.12); border-color: rgba(52,211,153,0.35); color: var(--ok); }
 .profile-role-badge.moderator { background: rgba(168,139,250,0.12); border-color: rgba(168,139,250,0.35); color: #c9a7ff; }
-
 .profile-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
 .stat-card {
   background: var(--card); border: 1px solid var(--line);
@@ -579,32 +577,24 @@ body.light .profile-name { background: linear-gradient(135deg, #141a24, #3b7bf0)
 .stat-card:hover::before { opacity: 1; }
 .stat-card .stat-num { font-size: 26px; font-weight: 800; color: var(--acc); font-variant-numeric: tabular-nums; }
 .stat-card .stat-lbl { font-size: 11px; color: var(--mut); text-transform: uppercase; letter-spacing: 0.08em; margin-top: 4px; }
-
 .access-card {
   background: linear-gradient(135deg, var(--card) 0%, rgba(52,211,153,0.06) 100%);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  padding: 20px; margin-bottom: 14px;
-  position: relative; overflow: hidden;
+  border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 20px; margin-bottom: 14px; position: relative; overflow: hidden;
 }
 .access-card.expired { background: linear-gradient(135deg, var(--card) 0%, rgba(248,113,113,0.06) 100%); }
 .access-card::before {
   content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
-  background: linear-gradient(90deg, var(--acc), var(--ok), var(--acc));
-  opacity: 0.6;
+  background: linear-gradient(90deg, var(--acc), var(--ok), var(--acc)); opacity: 0.6;
 }
 .access-card.expired::before { background: linear-gradient(90deg, var(--bad), var(--warn), var(--bad)); }
 .access-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
 .access-dates { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
-.access-date-item {
-  padding: 12px 14px; background: var(--surface2); border: 1px solid var(--line);
-  border-radius: 12px;
-}
+.access-date-item { padding: 12px 14px; background: var(--surface2); border: 1px solid var(--line); border-radius: 12px; }
 .access-date-item .lbl { font-size: 10px; color: var(--mut); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 4px; }
 .access-date-item .val { font-size: 14px; font-weight: 700; }
 .access-date-item.unlock .val { color: var(--ok); }
 .access-date-item.lock .val { color: var(--bad); }
-
 .countdown-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
 .cd-cell {
   text-align: center; padding: 14px 6px;
@@ -667,6 +657,93 @@ body.light .profile-name { background: linear-gradient(135deg, #141a24, #3b7bf0)
 }
 .qrow .qdel:hover { background: rgba(248,113,113,0.25); }
 
+/* ===== USER DETAILS MODAL ===== */
+.ud-hero {
+  text-align: center; padding: 18px 14px 16px;
+  background: linear-gradient(135deg, rgba(108,158,255,0.15), rgba(124,92,255,0.08));
+  border-radius: 16px; margin-bottom: 14px;
+  position: relative; overflow: hidden;
+  border: 1px solid var(--line);
+}
+.ud-hero::before {
+  content: ''; position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(108,158,255,0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(108,158,255,0.06) 1px, transparent 1px);
+  background-size: 24px 24px;
+  mask-image: radial-gradient(ellipse 80% 80% at 50% 30%, #000 10%, transparent 80%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 80% at 50% 30%, #000 10%, transparent 80%);
+  pointer-events: none;
+}
+.ud-hero > * { position: relative; z-index: 1; }
+.ud-avatar {
+  width: 68px; height: 68px; margin: 0 auto 10px; border-radius: 18px;
+  background: linear-gradient(135deg, #8fb4ff, #4a7cf0);
+  display: grid; place-items: center;
+  font-weight: 800; font-size: 26px; color: #0a0f1a;
+  overflow: hidden;
+  box-shadow: 0 8px 22px rgba(108,158,255,0.4), inset 0 1px 0 rgba(255,255,255,0.5);
+}
+.ud-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ud-name { font-size: 17px; font-weight: 800; margin-bottom: 2px; }
+.ud-email { font-size: 12px; color: var(--mut); }
+.ud-badges { display: flex; gap: 6px; justify-content: center; margin-top: 10px; flex-wrap: wrap; }
+.ud-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+.ud-cell {
+  background: var(--surface2); border: 1px solid var(--line);
+  border-radius: 12px; padding: 12px 14px;
+  position: relative; overflow: hidden;
+}
+.ud-cell::before {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(108,158,255,0.08), transparent 60%);
+  pointer-events: none;
+}
+.ud-cell .lbl {
+  font-size: 10px; color: var(--mut); text-transform: uppercase;
+  letter-spacing: 0.08em; margin-bottom: 4px; position: relative;
+}
+.ud-cell .val { font-size: 16px; font-weight: 800; color: var(--fg); position: relative; }
+.ud-cell .val.acc { color: var(--acc); }
+.ud-cell .val.ok { color: var(--ok); }
+.ud-cell .val.bad { color: var(--bad); }
+.ud-cell .val.warn { color: var(--warn); }
+.ud-full {
+  background: var(--surface2); border: 1px solid var(--line);
+  border-radius: 12px; padding: 12px 14px; margin-bottom: 10px;
+}
+.ud-full .lbl { font-size: 10px; color: var(--mut); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 4px; }
+.ud-full .val { font-size: 14px; font-weight: 600; word-break: break-all; }
+.ud-progress {
+  height: 6px; background: var(--bg); border-radius: 99px;
+  overflow: hidden; margin-top: 8px;
+}
+.ud-progress > div {
+  height: 100%; background: linear-gradient(90deg, var(--acc), var(--ok));
+  border-radius: 99px; transition: width 0.5s ease;
+}
+
+/* Image upload */
+.img-upload {
+  display: flex; align-items: center; gap: 12px;
+  padding: 10px 14px; border: 1.5px dashed var(--line);
+  border-radius: 12px; margin: 8px 0;
+  cursor: pointer; transition: all 0.2s ease;
+}
+.img-upload:hover { border-color: var(--acc); background: rgba(108,158,255,0.04); }
+.img-upload input[type=file] { display: none; }
+.img-upload .up-btn {
+  background: var(--surface2); border: 1px solid var(--line);
+  padding: 8px 14px; border-radius: 8px; font-size: 13px; font-weight: 600;
+  color: var(--acc);
+}
+.img-upload .up-info { font-size: 12px; color: var(--mut); flex: 1; }
+.img-preview {
+  max-height: 90px; max-width: 140px; border-radius: 8px;
+  margin-top: 6px; display: block; border: 1px solid var(--line);
+}
+.img-preview-lg { max-height: 140px; max-width: 100%; border-radius: 10px; margin: 8px 0; display: block; border: 1px solid var(--line); }
+
 @media (max-width: 480px) {
   main { padding: 14px; }
   .tile { padding: 20px 10px; font-size: 14px; }
@@ -677,6 +754,7 @@ body.light .profile-name { background: linear-gradient(135deg, #141a24, #3b7bf0)
   .mark-grid { grid-template-columns: 1fr; }
   .profile-avatar { width: 82px; height: 82px; font-size: 30px; border-radius: 22px; }
   .profile-name { font-size: 18px; }
+  .ud-grid { grid-template-columns: 1fr; }
 }
 </style>
 </head>
@@ -684,6 +762,12 @@ body.light .profile-name { background: linear-gradient(135deg, #141a24, #3b7bf0)
 <header>
   <b>Backbencher</b>
   <div class="header-right">
+    <div class="bell-wrap">
+      <button class="bell-btn" data-act="nav" data-route="notifs" id="bellBtn" title="Notifications">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+      </button>
+      <span class="bell-dot" id="bellDot" style="display:none">0</span>
+    </div>
     <button class="menu-btn" id="menuBtn" data-act="toggleMenu" aria-label="Menu">
       <span></span><span></span><span></span>
     </button>
@@ -701,6 +785,7 @@ body.light .profile-name { background: linear-gradient(135deg, #141a24, #3b7bf0)
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
 import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged, setPersistence, browserLocalPersistence, deleteUser } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
 import { getFirestore, doc, getDoc, setDoc, getDocs, collection, addDoc, updateDoc, deleteDoc, serverTimestamp, Timestamp, query, orderBy, limit } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+import { getStorage, ref as sref, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-storage.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyD0iTNcF-GaiGhwaqUoFtACyRS3POeuZ9A",
@@ -720,13 +805,8 @@ const ADM_INST = ["ঢাবি","রাবি","চবি","জাবি","শ�
 const SUBJECTS = ["Physics","Chemistry","Math","Biology","ICT"];
 const BN = ["ক","খ","গ","ঘ"];
 const DEFAULT_MARKS = [
-  { marks: 10, minutes: 8 },
-  { marks: 20, minutes: 15 },
-  { marks: 30, minutes: 20 },
-  { marks: 45, minutes: 30 },
-  { marks: 60, minutes: 45 },
-  { marks: 80, minutes: 55 },
-  { marks: 100, minutes: 60 },
+  { marks: 10, minutes: 8 }, { marks: 20, minutes: 15 }, { marks: 30, minutes: 20 },
+  { marks: 45, minutes: 30 }, { marks: 60, minutes: 45 }, { marks: 80, minutes: 55 }, { marks: 100, minutes: 60 },
 ];
 
 const ERR = {
@@ -743,6 +823,7 @@ const ERR = {
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
+const storage = getStorage(app);
 const provider = new GoogleAuthProvider();
 provider.setCustomParameters({ prompt: "select_account" });
 
@@ -787,6 +868,8 @@ const L = {
     live: "লাইভ", archiveBadge: "আর্কাইভ", marksConfig: "মার্ক ও সময় সেটিংস",
     addMarkOption: "নতুন মার্ক অপশন", marks: "মার্ক", minutesLabel: "মিনিট",
     add: "যোগ করুন", markSaved: "সংরক্ষিত হয়েছে", noMarkOpts: "কোনো মার্ক অপশন নেই",
+    uploadImage: "ছবি আপলোড", uploading: "আপলোড হচ্ছে...", uploaded: "আপলোড সম্পন্ন",
+    saveQuestions: "প্রশ্ন সেভ করুন", editQuestions: "প্রশ্ন এডিট করুন", addQuestionToLive: "+ প্রশ্ন যোগ করুন",
   },
   en: {
     home: "Home", profile: "Profile", notifs: "Notifications", questionBank: "Question Bank",
@@ -822,6 +905,8 @@ const L = {
     live: "Live", archiveBadge: "Archive", marksConfig: "Marks & Time Settings",
     addMarkOption: "Add Mark Option", marks: "Marks", minutesLabel: "Minutes",
     add: "Add", markSaved: "Saved", noMarkOpts: "No mark options",
+    uploadImage: "Upload Image", uploading: "Uploading...", uploaded: "Uploaded",
+    saveQuestions: "Save Questions", editQuestions: "Edit Questions", addQuestionToLive: "+ Add Question",
   }
 };
 const t = k => (L[lang] && L[lang][k]) || L.bn[k] || k;
@@ -889,6 +974,8 @@ async function loadNotifs(){
     notifs = s.docs.map(d => ({ id: d.id, ...d.data() }));
     const seen = profile?.seenNotifs || [];
     unreadCount = notifs.filter(n => !seen.includes(n.id)).length;
+    const dot = $("#bellDot");
+    if(dot){ dot.style.display = unreadCount > 0 ? "grid" : "none"; dot.textContent = unreadCount > 9 ? "9+" : unreadCount; }
   } catch(e){ /* ignore */ }
 }
 
@@ -904,8 +991,7 @@ function renderLogin(){
   if(me) return;
   const el = $("#loginScreen");
   el.innerHTML = `
-    <div class="orb o1"></div>
-    <div class="orb o2"></div>
+    <div class="orb o1"></div><div class="orb o2"></div>
     <div class="login-wrap">
       <div class="login-card">
         <div class="login-badge"><span class="dot"></span> PREMIUM ACCESS</div>
@@ -927,7 +1013,7 @@ function renderLogin(){
 }
 function hideLogin(){ const el = $("#loginScreen"); el.style.display = "none"; el.innerHTML = ""; }
 
-/* ===== ৩ লাইন DRAWER (সিরিয়ালি সব অপশন) ===== */
+/* ===== ৩ লাইন DRAWER (পরিষ্কার সিরিয়াল) ===== */
 function renderDrawer(){
   if(!me){ $("#drawer").innerHTML = ""; return; }
   const pic = profile?.photo || me.photoURL || "";
@@ -948,10 +1034,6 @@ function renderDrawer(){
       <div class="drawer-item" data-act="menuNav" data-route="profile">
         <span class="di"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
         <span>${t("profile")}</span>
-      </div>
-      <div class="drawer-item" data-act="menuNav" data-route="notifs">
-        <span class="di"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></span>
-        <span>${t("notifs")}${unreadCount > 0 ? ` <span style="background:var(--bad);color:#fff;font-size:10px;padding:1px 6px;border-radius:99px;margin-left:4px;font-weight:800">${unreadCount}</span>` : ""}</span>
       </div>
       ${isModerator() ? `
       <div class="drawer-divider"></div>
@@ -975,9 +1057,10 @@ function renderDrawer(){
         <span class="di danger-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/></svg></span>
         <span>${t("deleteAccount")}</span>
       </div>
-    </div>
-    <div class="drawer-foot">
-      <button class="btn danger" data-act="logout">${t("logout")}</button>
+      <div class="drawer-item danger" data-act="logout" style="margin-top:4px">
+        <span class="di danger-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></span>
+        <span>${t("logout")}</span>
+      </div>
     </div>`;
 }
 function openMenu(){ $("#drawer").classList.add("open"); $("#drawerOverlay").classList.add("open"); $("#menuBtn").classList.add("open"); }
@@ -1104,6 +1187,16 @@ function randomPick(arr, n){
   return a.slice(0, n);
 }
 
+/* ===== ছবি আপলোড (Firebase Storage) ===== */
+async function uploadImage(file, pathPrefix){
+  if(!file) throw new Error("No file");
+  const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+  const path = `${pathPrefix}/${Date.now()}_${Math.random().toString(36).slice(2,8)}_${safeName}`;
+  const r = sref(storage, path);
+  await uploadBytes(r, file);
+  return await getDownloadURL(r);
+}
+
 const VIEWS = {
   async home(){
     const acc = hasAccess();
@@ -1121,7 +1214,6 @@ const VIEWS = {
     ${!acc ? `<div class="row" style="margin-top:16px"><button class="btn" data-act="buy">${t("buy")}</button></div>` : ""}`;
   },
 
-  /* ===== প্রিমিয়াম প্রোফাইল ===== */
   async profile(){
     const acc = hasAccess();
     const pic = profile?.photo || me.photoURL || "";
@@ -1166,6 +1258,29 @@ const VIEWS = {
       <div class="stat-card"><div class="stat-num">${avg}</div><div class="stat-lbl">${t("avgMarks")}</div></div>
     </div>
     ${accCard}`;
+  },
+
+  async notifs(){
+    const seen = profile?.seenNotifs || [];
+    const rows = notifs.map(n => {
+      const unread = !seen.includes(n.id);
+      const icCls = n.type === "live" ? "live" : n.type === "admin" ? "admin" : "";
+      const icChar = n.type === "live" ? "L" : n.type === "admin" ? "A" : "N";
+      let action = "";
+      if(n.type === "live" && n.examId){
+        action = `<span style="margin-top:8px;display:inline-block;font-size:12px;font-weight:700;color:var(--acc);cursor:pointer" data-act="nav" data-route="liveCheck" data-ctx="${esc(JSON.stringify({ id: n.examId }))}">${lang === "bn" ? "পরীক্ষা দিতে যান →" : "Go to exam →"}</span>`;
+      }
+      return `<div class="notif ${unread ? "unread" : ""}">
+        <div class="ic ${icCls}">${icChar}</div>
+        <div class="body">
+          <b>${esc(n.title || t("notifs"))}</b>
+          <div class="muted">${esc(n.body || "")}</div>
+          <div class="muted" style="margin-top:4px;opacity:.7">${fmtDT(n.createdAt)}</div>
+          ${action}
+        </div>
+      </div>`;
+    }).join("");
+    return bar(t("notifs"), "home") + `<div class="card" style="padding:0">${rows || '<p class="muted" style="padding:18px">কিছু নেই</p>'}</div>`;
   },
 
   async prq(){
@@ -1374,7 +1489,6 @@ const VIEWS = {
     return bar(t("ai")) + `<div class="card" style="text-align:center;padding:32px"><p class="muted">AI ${lang === "bn" ? "শীঘ্রই যুক্ত হবে।" : "coming soon."}</p></div>`;
   },
 
-  /* ===== Admin Panel ===== */
   async admin(){
     if(!isModerator()) return denied();
     return bar(isAdmin() ? t("adminPanel") : t("modPanel")) + `<div class="grid">
@@ -1479,24 +1593,24 @@ const VIEWS = {
     <div class="card">
       <h3 style="margin-top:0">${t("addQuestion")}</h3>
       <input id="qText" placeholder="${t("question")}">
-      <input id="qImg" placeholder="${t("imageLink")}">
+      <div class="img-upload" data-act="triggerUpload" data-target="qImgFile">
+        <input type="file" id="qImgFile" accept="image/*" data-act="uploadQ" data-kind="qImg">
+        <span class="up-btn">${t("uploadImage")}</span>
+        <span class="up-info" id="qImgInfo">${t("imageLink")}</span>
+      </div>
+      <img id="qImgPreview" class="img-preview-lg" style="display:none">
       <div style="margin-top:8px;font-weight:600;font-size:13px">${t("option")} ৪টি</div>
-      <div class="row" style="gap:8px;margin-top:6px">
-        <input id="opt0" placeholder="Option ক" style="flex:1;min-width:140px">
-        <input id="optImg0" placeholder="${t("imageLink")}" style="flex:1;min-width:140px">
-      </div>
-      <div class="row" style="gap:8px">
-        <input id="opt1" placeholder="Option খ" style="flex:1;min-width:140px">
-        <input id="optImg1" placeholder="${t("imageLink")}" style="flex:1;min-width:140px">
-      </div>
-      <div class="row" style="gap:8px">
-        <input id="opt2" placeholder="Option গ" style="flex:1;min-width:140px">
-        <input id="optImg2" placeholder="${t("imageLink")}" style="flex:1;min-width:140px">
-      </div>
-      <div class="row" style="gap:8px">
-        <input id="opt3" placeholder="Option ঘ" style="flex:1;min-width:140px">
-        <input id="optImg3" placeholder="${t("imageLink")}" style="flex:1;min-width:140px">
-      </div>
+      ${[0,1,2,3].map(i => `
+        <div class="row" style="gap:8px;margin-top:6px">
+          <input id="opt${i}" placeholder="Option ${BN[i]}" style="flex:1;min-width:140px">
+        </div>
+        <div class="img-upload" data-act="triggerUpload" data-target="optImgFile${i}">
+          <input type="file" id="optImgFile${i}" accept="image/*" data-act="uploadOpt" data-idx="${i}">
+          <span class="up-btn">${t("uploadImage")}</span>
+          <span class="up-info" id="optImgInfo${i}">${t("option")} ${BN[i]}</span>
+        </div>
+        <img id="optImgPreview${i}" class="img-preview" style="display:none">
+      `).join("")}
       <div style="margin-top:8px;font-weight:600;font-size:13px">${t("correctAnswer")}</div>
       <div class="row" style="gap:8px;margin-top:6px">
         ${[0,1,2,3].map(i => `<label style="display:flex;align-items:center;gap:4px;font-size:13px"><input type="radio" name="ansr" value="${i}" ${i===0?'checked':''} style="width:auto;margin:0">${BN[i]}</label>`).join("")}
@@ -1509,10 +1623,10 @@ const VIEWS = {
     </div>`;
   },
 
+  /* ===== Live Exam: প্রশ্ন এডিটর (আলাদা ভিউ) ===== */
   async admLive(){
     if(!isModerator()) return denied();
     const ex = (await getAll("exams")).filter(e => e.type === "live");
-    const papers = (await getAll("papers2"));
     return bar(t("liveExam"), "admin") + `
     <div class="card"><h3 style="margin-top:0">${t("newLive")}</h3>
       <input id="lt" placeholder="${t("title")}">
@@ -1523,23 +1637,74 @@ const VIEWS = {
       <input id="ls" type="datetime-local">
       <label class="muted" style="display:block">${t("endTime")}</label>
       <input id="le" type="datetime-local">
-      <select id="lpaper">
-        <option value="">${lang === "bn" ? "সরাসরি প্রশ্ন যোগ করুন" : "Add questions directly"}</option>
-        ${papers.map(p => `<option value="${p.id}">${esc(p.title || p.subject)} (${p.questions?.length || 0})</option>`).join("")}
-      </select>
-      <textarea id="lq" rows="6" placeholder='Questions JSON: [{"q":"প্রশ্ন","o":["ক","খ","গ","ঘ"],"a":0}]'></textarea>
-      <button class="btn" data-act="addLive">${t("createDraft")}</button>
+      <button class="btn" data-act="createLiveDraft">${t("createDraft")}</button>
     </div>` + list(ex.map(e => {
       const st = liveStatus(e);
       return `<div class="item" style="flex-wrap:wrap;gap:8px">
         <span style="flex:1;min-width:140px"><b>${esc(e.title)}</b><br>
           <span class="muted">${fmtDT(e.startAt)} → ${fmtDT(e.endAt)}</span><br>
-          ${statusBadge(st)} <span class="muted">${e.marks || e.questions?.length || 0} ${t("marks")}</span></span>
+          ${statusBadge(st)} <span class="muted">${e.marks || e.questions?.length || 0} ${t("marks")} · ${e.questions?.length || 0} ${t("questions")}</span></span>
         <span class="row" style="gap:6px">
+          <button class="btn ghost sm" data-act="liveEditor" data-id="${e.id}">${t("editQuestions")}</button>
           ${e.live !== true ? `<button class="btn ok sm" data-act="goLive" data-id="${e.id}">${t("goLive")}</button>` : ""}
           <button class="btn danger sm" data-act="del" data-col="exams" data-id="${e.id}">${t("delete")}</button>
         </span></div>`;
     }));
+  },
+
+  async liveEditor(c){
+    if(!isModerator()) return denied();
+    const e = await getExam(c.id);
+    const qs = e.questions || [];
+    const isLive = e.live === true;
+    return bar(e.title, "admLive") + `
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+        <div>
+          <div style="font-weight:700;font-size:15px">${esc(e.title)}</div>
+          <div class="muted" style="margin-top:4px">${fmtDT(e.startAt)} → ${fmtDT(e.endAt)}</div>
+        </div>
+        ${statusBadge(liveStatus(e))}
+      </div>
+      <div class="muted" style="margin-top:8px">${e.marks || qs.length} ${t("marks")} · ${e.minutes} ${t("minutes")} · ${qs.length} ${t("questions")}</div>
+      ${isLive ? `<p class="muted" style="margin-top:8px">${lang === "bn" ? "এই পরীক্ষা লাইভ। প্রশ্ন পরিবর্তন করা যাবে না।" : "This exam is live. Questions cannot be changed."}</p>` : ""}
+    </div>
+    ${!isLive ? `
+    <div class="card">
+      <h3 style="margin-top:0">${t("addQuestion")}</h3>
+      <input id="lqText" placeholder="${t("question")}">
+      <div class="img-upload" data-act="triggerUpload" data-target="lqImgFile">
+        <input type="file" id="lqImgFile" accept="image/*" data-act="uploadLq" data-kind="qImg">
+        <span class="up-btn">${t("uploadImage")}</span>
+        <span class="up-info" id="lqImgInfo">${t("imageLink")}</span>
+      </div>
+      <img id="lqImgPreview" class="img-preview-lg" style="display:none">
+      <div style="margin-top:8px;font-weight:600;font-size:13px">${t("option")} ৪টি</div>
+      ${[0,1,2,3].map(i => `
+        <div class="row" style="gap:8px;margin-top:6px">
+          <input id="lopt${i}" placeholder="Option ${BN[i]}" style="flex:1;min-width:140px">
+        </div>
+        <div class="img-upload" data-act="triggerUpload" data-target="loptImgFile${i}">
+          <input type="file" id="loptImgFile${i}" accept="image/*" data-act="uploadLopt" data-idx="${i}">
+          <span class="up-btn">${t("uploadImage")}</span>
+          <span class="up-info" id="loptImgInfo${i}">${t("option")} ${BN[i]}</span>
+        </div>
+        <img id="loptImgPreview${i}" class="img-preview" style="display:none">
+      `).join("")}
+      <div style="margin-top:8px;font-weight:600;font-size:13px">${t("correctAnswer")}</div>
+      <div class="row" style="gap:8px;margin-top:6px">
+        ${[0,1,2,3].map(i => `<label style="display:flex;align-items:center;gap:4px;font-size:13px"><input type="radio" name="lansr" value="${i}" ${i===0?'checked':''} style="width:auto;margin:0">${BN[i]}</label>`).join("")}
+      </div>
+      <button class="btn" data-act="addQuestionToLive" data-id="${e.id}" style="margin-top:12px">${t("addQuestionBtn")}</button>
+    </div>` : ""}
+    <div class="card">
+      <div style="font-weight:700;margin-bottom:8px">${qs.length} ${t("questions")}</div>
+      ${qs.map((q, i) => `<div class="qrow">
+        <span class="qnum">${i+1}</span>
+        <span class="qtext">${esc(q.q)}</span>
+        ${!isLive ? `<button class="qdel" data-act="delLiveQuestion" data-id="${e.id}" data-idx="${i}">×</button>` : ""}
+      </div>`).join("") || `<p class="muted">${t("noQuestions")}</p>`}
+    </div>`;
   },
 
   async admNotif(){
@@ -1712,6 +1877,9 @@ async function submit(){
     </div>` + rows;
 }
 
+/* ===== প্রশ্নের ছবি আপলোড স্টেট (আলাদা কী) ===== */
+let uploadState = {};
+
 const A = {
   login: () => doLogin(),
   logout: async () => {
@@ -1765,20 +1933,100 @@ const A = {
         <div class="welcome-avatar" style="margin:0 auto;width:80px;height:80px;font-size:30px">${pic ? `<img src="${esc(pic)}" alt="">` : "?"}</div>
       </div>
       <input id="epName" value="${esc(profile?.name || me.displayName || "")}" placeholder="${t("name")}">
-      <input id="epPhoto" value="${esc(profile?.photo || me.photoURL || "")}" placeholder="${t("changeDp")} (URL)">
+      <div class="img-upload" data-act="triggerUpload" data-target="epPhotoFile">
+        <input type="file" id="epPhotoFile" accept="image/*" data-act="uploadDp">
+        <span class="up-btn">${t("changeDp")}</span>
+        <span class="up-info" id="epPhotoInfo">${lang === "bn" ? "ছবি আপলোড করুন" : "Upload photo"}</span>
+      </div>
+      <img id="epPhotoPreview" class="img-preview-lg" style="display:none" src="${esc(pic)}">
       <div class="row" style="margin-top:10px">
         <button class="btn" data-act="saveProfile">${t("save")}</button>
         <button class="btn ghost" data-act="closeModal">Cancel</button>
       </div>`;
+    if(pic) $("#epPhotoPreview").style.display = "block";
+    uploadState.epPhoto = pic;
     $("#modal").style.display = "flex";
   },
   saveProfile: async () => {
     const name = $("#epName").value.trim();
-    const photo = $("#epPhoto").value.trim();
+    const photo = uploadState.epPhoto || "";
     await updateDoc(doc(db, "users", me.uid), { name, photo });
     $("#modal").style.display = "none";
     pNotice("Saved", "OK", "ok");
     go("profile");
+  },
+
+  triggerUpload: el => {
+    const target = el.dataset.target;
+    const f = $("#"+target);
+    if(f) f.click();
+  },
+  uploadDp: async el => {
+    const file = el.files?.[0];
+    if(!file) return;
+    const info = $("#epPhotoInfo");
+    info.textContent = t("uploading");
+    try {
+      const url = await uploadImage(file, "dp");
+      uploadState.epPhoto = url;
+      const prev = $("#epPhotoPreview");
+      prev.src = url; prev.style.display = "block";
+      info.textContent = t("uploaded");
+    } catch(e){ showErr(e); info.textContent = "Error"; }
+  },
+  uploadQ: async el => {
+    const file = el.files?.[0];
+    if(!file) return;
+    const info = $("#qImgInfo");
+    info.textContent = t("uploading");
+    try {
+      const url = await uploadImage(file, "questions");
+      uploadState.qImg = url;
+      const prev = $("#qImgPreview");
+      prev.src = url; prev.style.display = "block";
+      info.textContent = t("uploaded");
+    } catch(e){ showErr(e); info.textContent = "Error"; }
+  },
+  uploadOpt: async el => {
+    const file = el.files?.[0];
+    if(!file) return;
+    const idx = +el.dataset.idx;
+    const info = $("#optImgInfo"+idx);
+    info.textContent = t("uploading");
+    try {
+      const url = await uploadImage(file, "options");
+      uploadState["optImg"+idx] = url;
+      const prev = $("#optImgPreview"+idx);
+      prev.src = url; prev.style.display = "block";
+      info.textContent = t("uploaded");
+    } catch(e){ showErr(e); info.textContent = "Error"; }
+  },
+  uploadLq: async el => {
+    const file = el.files?.[0];
+    if(!file) return;
+    const info = $("#lqImgInfo");
+    info.textContent = t("uploading");
+    try {
+      const url = await uploadImage(file, "questions");
+      uploadState.lqImg = url;
+      const prev = $("#lqImgPreview");
+      prev.src = url; prev.style.display = "block";
+      info.textContent = t("uploaded");
+    } catch(e){ showErr(e); info.textContent = "Error"; }
+  },
+  uploadLopt: async el => {
+    const file = el.files?.[0];
+    if(!file) return;
+    const idx = +el.dataset.idx;
+    const info = $("#loptImgInfo"+idx);
+    info.textContent = t("uploading");
+    try {
+      const url = await uploadImage(file, "options");
+      uploadState["loptImg"+idx] = url;
+      const prev = $("#loptImgPreview"+idx);
+      prev.src = url; prev.style.display = "block";
+      info.textContent = t("uploaded");
+    } catch(e){ showErr(e); info.textContent = "Error"; }
   },
 
   createPaper2: async () => {
@@ -1800,10 +2048,10 @@ const A = {
     const id = el.dataset.id;
     const q = $("#qText").value.trim();
     const o = [0,1,2,3].map(i => $("#opt"+i).value.trim());
-    const oImg = [0,1,2,3].map(i => $("#optImg"+i).value.trim());
+    const oImg = [0,1,2,3].map(i => uploadState["optImg"+i] || "");
     const a = document.querySelector('input[name="ansr"]:checked')?.value ?? "0";
     if(!q || !o.every(x => x)) return pNotice("প্রশ্ন ও ৪টি অপশন দিন।", "ভুল", "bad");
-    const qImg = $("#qImg").value.trim();
+    const qImg = uploadState.qImg || "";
     const newQ = { q, o, a: +a };
     if(qImg) newQ.qImg = qImg;
     if(oImg.some(x => x)) newQ.oImg = oImg;
@@ -1811,6 +2059,8 @@ const A = {
     const cur = s.data().questions || [];
     cur.push(newQ);
     await updateDoc(doc(db, "papers2", id), { questions: cur });
+    // Reset upload state
+    uploadState = {};
     pNotice(`প্রশ্ন যোগ হয়েছে (মোট ${cur.length}টি)`, "সফল", "ok");
     go("paperEditor", { id });
   },
@@ -1824,40 +2074,60 @@ const A = {
     go("paperEditor", { id });
   },
 
-  async addLive(){
-    let qs = [];
-    const pid = $("#lpaper").value;
-    if(pid){
-      const s = await getDoc(doc(db, "papers2", pid));
-      qs = s.data().questions || [];
-    } else {
-      try { qs = JSON.parse($("#lq").value); } catch(e){ return pNotice("প্রশ্নের JSON ঠিক নেই।", "ভুল", "bad"); }
-    }
-    if(!Array.isArray(qs) || !qs.length) return pNotice("প্রশ্ন নেই।", "ভুল", "bad");
-    if(!qs.every(q => q.q && Array.isArray(q.o) && q.o.length === 4 && Number.isInteger(q.a) && q.a >= 0 && q.a < 4))
-      return pNotice("প্রতিটি প্রশ্নে q, o (৪টি), a (০-৩) থাকতে হবে।", "ভুল", "bad");
+  /* ===== Live Exam create draft + editor ===== */
+  createLiveDraft: async () => {
     const st = $("#ls").value, en = $("#le").value;
     if(!st || !en) return pNotice("শুরু ও শেষের সময় দিন।", "ভুল", "bad");
     const startMs = new Date(st).getTime(), endMs = new Date(en).getTime();
     if(endMs <= startMs) return pNotice("শেষের সময় শুরুর পরে হতে হবে।", "ভুল", "bad");
-    await addDoc(collection(db, "exams"), {
+    const ref = await addDoc(collection(db, "exams"), {
       type: "live",
       title: $("#lt").value.trim() || "Live Exam",
-      marks: Number($("#lm").value) || qs.length,
+      marks: Number($("#lm").value) || 0,
       minutes: Number($("#lmin").value) || 30,
       neg: Number($("#ln").value) || 0.25,
       startAt: Timestamp.fromMillis(startMs),
       endAt: Timestamp.fromMillis(endMs),
       live: false,
-      questions: qs
+      questions: []
     });
-    pNotice("লাইভ পরীক্ষা ড্রাফট তৈরি হয়েছে।", "সফল", "ok");
-    go("admLive");
+    pNotice("ড্রাফট তৈরি হয়েছে। এখন প্রশ্ন যোগ করুন।", "সফল", "ok");
+    go("liveEditor", { id: ref.id });
+  },
+  liveEditor: el => go("liveEditor", { id: el.dataset.id }),
+  addQuestionToLive: async el => {
+    const id = el.dataset.id;
+    const q = $("#lqText").value.trim();
+    const o = [0,1,2,3].map(i => $("#lopt"+i).value.trim());
+    const oImg = [0,1,2,3].map(i => uploadState["loptImg"+i] || "");
+    const a = document.querySelector('input[name="lansr"]:checked')?.value ?? "0";
+    if(!q || !o.every(x => x)) return pNotice("প্রশ্ন ও ৪টি অপশন দিন।", "ভুল", "bad");
+    const qImg = uploadState.lqImg || "";
+    const newQ = { q, o, a: +a };
+    if(qImg) newQ.qImg = qImg;
+    if(oImg.some(x => x)) newQ.oImg = oImg;
+    const s = await getDoc(doc(db, "exams", id));
+    const cur = s.data().questions || [];
+    cur.push(newQ);
+    await updateDoc(doc(db, "exams", id), { questions: cur });
+    uploadState = {};
+    pNotice(`প্রশ্ন যোগ হয়েছে (মোট ${cur.length}টি)`, "সফল", "ok");
+    go("liveEditor", { id });
+  },
+  delLiveQuestion: async el => {
+    const id = el.dataset.id; const idx = +el.dataset.idx;
+    if(!(await pConfirm("মুছে ফেলবেন?", "Delete"))) return;
+    const s = await getDoc(doc(db, "exams", id));
+    const cur = s.data().questions || [];
+    cur.splice(idx, 1);
+    await updateDoc(doc(db, "exams", id), { questions: cur });
+    go("liveEditor", { id });
   },
   async goLive(el){
     const id = el.dataset.id;
-    if(!(await pConfirm("এই পরীক্ষা লাইভ করবেন?", "Go Live"))) return;
     const e = await getExam(id);
+    if(!e.questions || !e.questions.length) return pNotice("প্রথমে প্রশ্ন যোগ করুন।", "ভুল", "bad");
+    if(!(await pConfirm("এই পরীক্ষা লাইভ করবেন?", "Go Live"))) return;
     await updateDoc(doc(db, "exams", id), { live: true });
     await addDoc(collection(db, "notifications"), {
       type: "live", examId: id,
@@ -1918,23 +2188,69 @@ const A = {
     await updateDoc(doc(db, "users", el.dataset.uid), { role: "user" });
     go("admUsers");
   },
+
+  /* ===== প্রিমিয়াম User Details মোডাল ===== */
   async userDetail(el){
-    const u = (await getDoc(doc(db, "users", el.dataset.uid))).data() || {};
-    const subs = (await getAll("submissions")).filter(s => s.uid === el.dataset.uid);
+    const uid = el.dataset.uid;
+    const u = (await getDoc(doc(db, "users", uid))).data() || {};
+    const subs = (await getAll("submissions")).filter(s => s.uid === uid);
     const total = subs.length;
     const avg = total ? (subs.reduce((a, s) => a + (s.marks || 0), 0) / total).toFixed(2) : "0.00";
     const left = u.accessUntil ? Math.max(0, Math.ceil((u.accessUntil.toMillis() - Date.now())/DAY)) : 0;
+    const untilTs = u.accessUntil;
+    const isAdm = u.email === ADMIN_EMAIL;
+    const isMod = u.role === "moderator";
+    const isLocked = u.locked === true;
+    const pic = u.photo || "";
+    const initial = (u.name || u.email || "U").trim().charAt(0).toUpperCase();
+    const roleText = isAdm ? "Admin" : isMod ? "Moderator" : "User";
+    const roleBadge = isAdm ? '<span class="badge approved">Admin</span>'
+      : isMod ? '<span class="badge moderator">Moderator</span>'
+      : '<span class="badge">User</span>';
+    const accBadge = isLocked ? '<span class="badge rejected">Locked</span>'
+      : left > 0 ? '<span class="badge approved">Active</span>'
+      : '<span class="badge locked">Inactive</span>';
+    const progressPct = left > 0 ? Math.min(100, (left / 30) * 100) : 0;
     $("#modalBox").innerHTML = `
-      <h3 style="margin-top:0">${t("details")}</h3>
-      <div style="margin:8px 0"><b>${t("name")}:</b> ${esc(u.name || "User")}</div>
-      <div style="margin:8px 0"><b>${t("email")}:</b> ${esc(u.email || "")}</div>
-      <div style="margin:8px 0"><b>Role:</b> ${u.email === ADMIN_EMAIL ? "Admin" : u.role === "moderator" ? "Moderator" : "User"}</div>
-      <div style="margin:8px 0"><b>${t("accessLeft")}:</b> ${left}</div>
-      <div style="margin:8px 0"><b>${t("totalExams")}:</b> ${total}</div>
-      <div style="margin:8px 0"><b>${t("avgMarks")}:</b> ${avg}</div>
-      <div class="row" style="margin-top:14px"><button class="btn ghost" data-act="closeModal">Close</button></div>`;
+      <div class="ud-hero">
+        <div class="ud-avatar">${pic ? `<img src="${esc(pic)}" alt="">` : esc(initial)}</div>
+        <div class="ud-name">${esc(u.name || "User")}</div>
+        <div class="ud-email">${esc(u.email || "")}</div>
+        <div class="ud-badges">${roleBadge} ${accBadge}</div>
+      </div>
+      <div class="ud-grid">
+        <div class="ud-cell">
+          <div class="lbl">${t("totalExams")}</div>
+          <div class="val acc">${total}</div>
+        </div>
+        <div class="ud-cell">
+          <div class="lbl">${t("avgMarks")}</div>
+          <div class="val ok">${avg}</div>
+        </div>
+        <div class="ud-cell">
+          <div class="lbl">${t("accessLeft")}</div>
+          <div class="val ${left > 0 ? "ok" : "bad"}">${left} ${lang === "bn" ? "দিন" : "days"}</div>
+        </div>
+        <div class="ud-cell">
+          <div class="lbl">${lang === "bn" ? "স্ট্যাটাস" : "Status"}</div>
+          <div class="val ${isLocked ? "bad" : left > 0 ? "ok" : "warn"}">${isLocked ? (lang === "bn" ? "লকড" : "Locked") : left > 0 ? (lang === "bn" ? "সক্রিয়" : "Active") : (lang === "bn" ? "নিষ্ক্রিয়" : "Inactive")}</div>
+        </div>
+      </div>
+      <div class="ud-full">
+        <div class="lbl">${t("accessUntil")}</div>
+        <div class="val">${untilTs ? fmtDT(untilTs) : "—"}</div>
+        <div class="ud-progress"><div style="width:${progressPct}%"></div></div>
+      </div>
+      <div class="ud-full">
+        <div class="lbl">UID</div>
+        <div class="val">${esc(uid)}</div>
+      </div>
+      <div class="row" style="margin-top:14px;justify-content:flex-end">
+        <button class="btn ghost" data-act="closeModal">${lang === "bn" ? "বন্ধ করুন" : "Close"}</button>
+      </div>`;
     $("#modal").style.display = "flex";
   },
+
   async del(el){
     if(!(await pConfirm("মুছে ফেলবেন?", "Delete"))) return;
     await deleteDoc(doc(db, el.dataset.col, el.dataset.id));
@@ -1957,9 +2273,13 @@ document.addEventListener("click", async e => {
   if(!el || !A[el.dataset.act]) return;
   try { clearErr(); await A[el.dataset.act](el); } catch(err) { showErr(err); }
 });
-document.addEventListener("change", e => {
+document.addEventListener("change", async e => {
   const el = e.target.closest("[data-act]");
-  if(el && el.dataset.act === "agree") A.agree(el);
+  if(!el) return;
+  if(el.dataset.act === "agree") A.agree(el);
+  else if(["uploadQ","uploadOpt","uploadLq","uploadLopt","uploadDp"].includes(el.dataset.act)) {
+    try { await A[el.dataset.act](el); } catch(err){ showErr(err); }
+  }
 });
 document.addEventListener("contextmenu", e => e.preventDefault());
 
