@@ -522,7 +522,6 @@ iframe { width: 100%; height: 78vh; border: 0; border-radius: var(--radius-sm); 
   place-items: center;
   box-shadow: 0 0 10px rgba(248,113,113,0.7);
 }
-/* Notifications page */
 .notif {
   display: flex;
   gap: 12px;
@@ -553,7 +552,6 @@ iframe { width: 100%; height: 78vh; border: 0; border-radius: var(--radius-sm); 
   cursor: pointer;
 }
 .notif.unread { background: rgba(108,158,255,0.04); }
-/* Welcome box (no filter glow) */
 .welcome-card {
   background: linear-gradient(135deg, var(--card) 0%, #1a2035 100%);
   display: flex;
@@ -573,7 +571,6 @@ iframe { width: 100%; height: 78vh; border: 0; border-radius: var(--radius-sm); 
   overflow: hidden;
 }
 .welcome-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
-/* Leaderboard */
 .lb-row {
   display: flex;
   align-items: center;
@@ -628,7 +625,7 @@ iframe { width: 100%; height: 78vh; border: 0; border-radius: var(--radius-sm); 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
 import { getAuth, GoogleAuthProvider, signInWithRedirect, getRedirectResult, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
-import { getFirestore, doc, getDoc, setDoc, getDocs, collection, addDoc, updateDoc, deleteDoc, serverTimestamp, Timestamp, query, where, orderBy, limit } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+import { getFirestore, doc, getDoc, setDoc, getDocs, collection, addDoc, updateDoc, deleteDoc, serverTimestamp, Timestamp, query, orderBy, limit } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyD0iTNcF-GaiGhwaqUoFtACyRS3POeuZ9A",
@@ -684,7 +681,6 @@ async function getAll(col){ const s = await getDocs(collection(db, col)); return
 async function refresh(){ const s = await getDoc(doc(db, "users", me.uid)); profile = s.data() || {}; }
 async function getExam(id){ const s = await getDoc(doc(db, "exams", id)); if(!s.exists()) throw new Error("পরীক্ষা পাওয়া যায়নি"); return { id, ...s.data() }; }
 
-// ---------- Notification helpers ----------
 async function loadNotifs(){
   try {
     const s = await getDocs(query(collection(db, "notifications"), orderBy("createdAt", "desc"), limit(50)));
@@ -714,7 +710,6 @@ const tile = (r, t) => `<div class="tile" data-act="nav" data-route="${r}">${t}<
 const locked = () => `<div class="card" style="text-align:center;padding:32px"><p style="margin-bottom:16px">এই অংশটি পেইড। আনলক করতে Buy করুন।</p><button class="btn" data-act="buy">Buy</button></div>`;
 const denied = () => `<div class="card">অনুমতি নেই</div>`;
 
-// ---------- Login ----------
 function renderLogin(){
   $("#who").textContent = "";
   const el = $("#loginScreen");
@@ -750,7 +745,6 @@ function renderLogin(){
 }
 function hideLogin(){ const el = $("#loginScreen"); el.style.display = "none"; el.innerHTML = ""; }
 
-// ---------- Auth ----------
 onAuthStateChanged(auth, async u => {
   try {
     me = u;
@@ -766,7 +760,6 @@ onAuthStateChanged(auth, async u => {
   } catch(e){ showErr(e); }
 });
 
-// ---------- Router ----------
 async function go(r, c = {}){
   clearInterval(T.tm);
   route = r; ctx = c;
@@ -778,14 +771,15 @@ async function go(r, c = {}){
     await refresh();
     await loadNotifs();
     if(r === "notifs") await markNotifsSeen();
-    $("#app").innerHTML = await VIEWS[r](c);
+    const view = VIEWS[r];
+    if(!view) throw new Error("পেজ পাওয়া যায়নি: " + r);
+    $("#app").innerHTML = await view(c);
   } catch(e) {
     showErr(e);
     $("#app").innerHTML = `<div class="card"><div class="row" style="margin-top:4px"><button class="btn" data-act="nav" data-route="home">হোম</button></div></div>`;
   }
 }
 
-// ---------- Live exam status helper ----------
 function liveStatus(e){
   const now = Date.now();
   if(e.live !== true) return "draft";
@@ -802,7 +796,6 @@ function statusBadge(st){
   return `<span class="badge">DRAFT</span>`;
 }
 
-// ---------- Views ----------
 const VIEWS = {
   async home(){
     const acc = hasAccess();
@@ -833,7 +826,7 @@ const VIEWS = {
       const icCls = n.type === "live" ? "live" : n.type === "admin" ? "admin" : "";
       let action = "";
       if(n.type === "live" && n.examId){
-        action = `<span class="go" data-act="nav" data-route="rules" data-ctx="${esc(JSON.stringify({ id: n.examId, back: "notifs", bc: {} }))}">পরীক্ষা দিতে যান →</span>`;
+        action = `<span class="go" data-act="nav" data-route="liveCheck" data-ctx="${esc(JSON.stringify({ id: n.examId }))}">পরীক্ষা দিতে যান →</span>`;
       }
       return `<div class="notif ${unread ? "unread" : ""}">
         <div class="ic ${icCls}">${icon}</div>
@@ -870,7 +863,6 @@ const VIEWS = {
     return bar(c.title, "prqYear", { cat: c.cat, inst: c.inst }) + `<iframe src="${esc(c.url)}#toolbar=0"></iframe>`;
   },
 
-  // ===== EXAM HUB: Live + Archive =====
   async exm(){
     if(!hasAccess()) return bar("Exam") + locked();
     return bar("Exam") + list([
@@ -879,25 +871,21 @@ const VIEWS = {
     ]);
   },
 
-  // ---- LIVE EXAMS ----
   async exmLive(){
     if(!hasAccess()) return bar("Live Exam", "exm") + locked();
-    const ex = (await getAll("exams")).filter(e => e.type === "live");
+    const ex = (await getAll("exams")).filter(e => e.type === "live" && e.live === true);
     const liveNow = ex.filter(e => liveStatus(e) === "live");
     const upcoming = ex.filter(e => liveStatus(e) === "upcoming");
     const parts = [];
     if(liveNow.length){
       parts.push(`<h3 style="margin:0 0 8px;font-size:15px;color:#ff9d9d">● এখন লাইভ</h3>`);
-      parts.push(list(liveNow.map(e => {
-        const done = e._mySubmitted; // handled below via submissions
-        return `<div class="item" data-act="liveCheck" data-id="${e.id}">
-          <span><b>${esc(e.title)}</b><br><span class="muted">${e.minutes} মিনিট • ${e.questions?.length||0}টি প্রশ্ন</span></span>
-          <span>${statusBadge("live")}</span></div>`;
-      })));
+      parts.push(list(liveNow.map(e => `<div class="item" data-act="nav" data-route="liveCheck" data-ctx="${esc(JSON.stringify({ id: e.id }))}">
+        <span><b>${esc(e.title)}</b><br><span class="muted">${e.minutes} মিনিট • ${e.questions?.length||0}টি প্রশ্ন</span></span>
+        <span>${statusBadge("live")}</span></div>`)));
     }
     if(upcoming.length){
       parts.push(`<h3 style="margin:14px 0 8px;font-size:15px;color:var(--warn)">⏳ আপকামিং</h3>`);
-      parts.push(list(upcoming.map(e => `<div class="item" data-act="liveCheck" data-id="${e.id}">
+      parts.push(list(upcoming.map(e => `<div class="item" data-act="nav" data-route="liveCheck" data-ctx="${esc(JSON.stringify({ id: e.id }))}">
         <span><b>${esc(e.title)}</b><br><span class="muted">শুরু: ${fmtDT(e.startAt)}</span></span>
         <span>${statusBadge("upcoming")}</span></div>`)));
     }
@@ -905,8 +893,9 @@ const VIEWS = {
     return bar("Live Exam", "exm") + parts.join("");
   },
 
-  // check if user already submitted this live exam
+  // FIXED: liveCheck is now a proper view
   async liveCheck(c){
+    if(!hasAccess()) return bar("Live Exam", "exmLive") + locked();
     const e = await getExam(c.id);
     const st = liveStatus(e);
     if(st === "upcoming"){
@@ -916,48 +905,65 @@ const VIEWS = {
         <button class="btn ghost" data-act="nav" data-route="exmLive">ফিরে যান</button></div>`;
     }
     if(st === "archive"){
-      // it moved to archive — go to archive rules/result page
-      return go("archiveExam", { id: e.id });
+      // moved to archive — redirect
+      setTimeout(() => go("archiveExam", { id: e.id }), 0);
+      return `<p class="muted">আর্কাইভে নিয়ে যাওয়া হচ্ছে...</p>`;
     }
     // live — check submission
-    const subs = await getDocs(collection(db, "submissions"));
-    let mine = null;
-    subs.forEach(d => { const x = d.data(); if(x.examId === e.id && x.uid === me.uid) mine = { id: d.id, ...x }; });
+    const subs = await getAll("submissions");
+    const mine = subs.find(s => s.examId === e.id && s.uid === me.uid);
     if(mine){
       return bar(e.title, "exmLive") + `<div class="card" style="text-align:center">
         <p>আপনি এই পরীক্ষায় অংশ নিয়েছেন।</p>
         <p class="muted">লাইভ চলাকালীন রেজাল্ট দেখা যাবে না। পরীক্ষা শেষ হলে Archive-এ ফলাফল ও র‍্যাঙ্ক দেখতে পাবেন।</p>
         <button class="btn ghost" data-act="nav" data-route="exmLive">ফিরে যান</button></div>`;
     }
-    return go("rules", { id: e.id, back: "exmLive", bc: {} });
+    // Not submitted yet → go to rules
+    return bar(e.title, "exmLive") + `
+    <div class="card"><h3 style="margin-top:0">নিয়মাবলি</h3>
+      <ul style="line-height:1.9;padding-left:18px">
+        <li>সময়: ${e.minutes} মিনিট</li>
+        <li>প্রশ্ন সংখ্যা: ${e.questions.length}টি MCQ</li>
+        <li>প্রতিটি প্রশ্নের মান ১</li>
+        <li>প্রতি ভুল উত্তরে ${e.neg ?? 0.25} মার্ক কাটা যাবে</li>
+        <li>সঠিক উত্তরে টিক দিন</li>
+        <li>সময় শেষ হলে পরীক্ষা নিজে থেকে জমা হবে</li>
+        <li><b>লাইভ পরীক্ষা:</b> একবার জমা দিলে আর ঢোকা যাবে না। ফলাফল পরীক্ষা শেষে Archive-এ।</li>
+      </ul>
+      <label class="row" style="margin:12px 0"><input type="checkbox" data-act="agree" style="width:auto;margin:0 6px 0 0"> আমি নিয়মাবলি মেনে নিচ্ছি</label>
+      <button class="btn" id="startBtn" disabled data-act="start" data-id="${e.id}" style="margin-top:8px">পরীক্ষা শুরু করুন</button>
+    </div>`;
   },
 
-  // ---- ARCHIVE ----
   async exmArchive(){
     if(!hasAccess()) return bar("Archive", "exm") + locked();
-    const ex = (await getAll("exams")).filter(e => e.type === "live" && liveStatus(e) === "archive");
+    const ex = (await getAll("exams")).filter(e => e.type === "live" && e.live === true && liveStatus(e) === "archive");
     return bar("Archive", "exm") + list(ex.map(e => item(e.title, "archiveExam", { id: e.id }, "দেখুন ›")));
   },
+
   async archiveExam(c){
     if(!hasAccess()) return bar("Archive", "exmArchive") + locked();
     const e = await getExam(c.id);
     const subs = await getAll("submissions");
     const examSubs = subs.filter(s => s.examId === e.id);
-    let mine = examSubs.find(s => s.uid === me.uid);
-    // rank order: marks desc, then submittedAt asc
-    examSubs.sort((a, b) => {
+    // dedupe per uid keeping best (for archive re-attempts, keep latest)
+    const byUid = {};
+    examSubs.forEach(s => { byUid[s.uid] = s; });
+    const ranking = Object.values(byUid);
+    ranking.sort((a, b) => {
       if(b.marks !== a.marks) return b.marks - a.marks;
       const ta = a.submittedAt?.toMillis?.() ?? 0, tb = b.submittedAt?.toMillis?.() ?? 0;
       return ta - tb;
     });
-    const myRank = mine ? examSubs.findIndex(s => s.uid === me.uid) + 1 : 0;
+    const mine = byUid[me.uid];
+    const myRank = mine ? ranking.findIndex(s => s.uid === me.uid) + 1 : 0;
     let resultBox = "";
     if(mine){
       resultBox = `<div class="card" style="text-align:center">
         <h3 style="margin-top:0">আপনার ফলাফল</h3>
         <p style="font-size:20px;margin:8px 0"><b>${Number(mine.marks).toFixed(2)}</b> / ${e.questions.length}</p>
         <p class="muted">সঠিক: ${mine.right} | ভুল: ${mine.wrong} | উত্তর দেননি: ${mine.skip}</p>
-        <p class="muted">আপনার র‍্যাঙ্ক: <b style="color:var(--acc)">#${myRank}</b> / ${examSubs.length}</p>
+        <p class="muted">আপনার র‍্যাঙ্ক: <b style="color:var(--acc)">#${myRank}</b> / ${ranking.length}</p>
         <button class="btn ghost" data-act="startArchive" data-id="${e.id}" style="margin-top:8px">পুনরায় পরীক্ষা দিন</button>
       </div>`;
     } else {
@@ -966,8 +972,7 @@ const VIEWS = {
         <button class="btn" data-act="startArchive" data-id="${e.id}">পরীক্ষা দিন</button>
       </div>`;
     }
-    // leaderboard
-    const lb = examSubs.map((s, i) => {
+    const lb = ranking.map((s, i) => {
       const rank = i + 1;
       const cls = rank === 1 ? "g1" : rank === 2 ? "g2" : rank === 3 ? "g3" : "";
       const isMe = s.uid === me.uid;
@@ -997,7 +1002,6 @@ const VIEWS = {
         <li>প্রতি ভুল উত্তরে ${e.neg ?? 0.25} মার্ক কাটা যাবে</li>
         <li>সঠিক উত্তরে টিক দিন</li>
         <li>সময় শেষ হলে পরীক্ষা নিজে থেকে জমা হবে</li>
-        ${e.type === "live" ? `<li><b>লাইভ পরীক্ষা:</b> একবার জমা দিলে আর ঢোকা যাবে না। ফলাফল পরীক্ষা শেষে Archive-এ।</li>` : ""}
       </ul>
       <label class="row" style="margin:12px 0"><input type="checkbox" data-act="agree" style="width:auto;margin:0 6px 0 0"> আমি নিয়মাবলি মেনে নিচ্ছি</label>
       <button class="btn" id="startBtn" disabled data-act="start" data-id="${e.id}" style="margin-top:8px">পরীক্ষা শুরু করুন</button>
@@ -1051,7 +1055,6 @@ const VIEWS = {
     </div>` + list(ps.map(p => `<div class="item"><span>${esc(CATS[p.category])} · ${esc(p.institution)} · ${esc(p.year)}</span><button class="btn danger" data-act="del" data-col="papers" data-id="${p.id}">মুছুন</button></div>`));
   },
 
-  // ===== ADMIN: regular exam management (for non-live) =====
   async admExams(){
     if(!isAdmin()) return denied();
     const ex = (await getAll("exams")).filter(e => e.type !== "live");
@@ -1068,7 +1071,6 @@ const VIEWS = {
     </div>` + list(ex.map(e => `<div class="item"><span>${esc(e.title)} <span class="muted">(${esc(e.type || "exam")}, ${e.questions?.length || 0}টি)</span></span><button class="btn danger" data-act="del" data-col="exams" data-id="${e.id}">মুছুন</button></div>`));
   },
 
-  // ===== ADMIN: Live exam management =====
   async admLive(){
     if(!isAdmin()) return denied();
     const ex = (await getAll("exams")).filter(e => e.type === "live");
@@ -1126,7 +1128,6 @@ const VIEWS = {
   }
 };
 
-// ---------- Buy / payment ----------
 async function openBuy(){
   let s = (await getDoc(doc(db, "settings", "payment"))).data() || {};
   payInfo = { price: s.price ?? 100, number: s.number ?? "(নম্বর সেট হয়নি)" };
@@ -1150,7 +1151,6 @@ async function sendTx(){
   alert("জমা হয়েছে। ১০-২০ মিনিট অপেক্ষা করুন।");
 }
 
-// ---------- Test ----------
 async function startTest(id, isArchive=false){
   const e = await getExam(id);
   clearInterval(T.tm);
@@ -1192,7 +1192,6 @@ async function submit(){
   }).join("");
   const marks = right - wrong * neg;
 
-  // Save submission
   const sub = {
     examId: e.id, examType: e.type, uid: me.uid,
     name: me.displayName || me.email || "User",
@@ -1205,7 +1204,6 @@ async function submit(){
   const isLive = e.type === "live" && liveStatus(e) === "live";
 
   if(isLive){
-    // Live exam: do NOT show result. Show a message.
     route = "result";
     $("#app").innerHTML = `
       <div class="card" style="text-align:center;padding:28px">
@@ -1217,9 +1215,7 @@ async function submit(){
     return;
   }
 
-  // Non-live or archive: show detailed result + rank if archive
   if(e.type === "live" && liveStatus(e) === "archive"){
-    // archive re-attempt — go to archive result view
     return go("archiveExam", { id: e.id });
   }
   route = "result";
@@ -1231,7 +1227,6 @@ async function submit(){
     </div>` + rows;
 }
 
-// ---------- Actions ----------
 const A = {
   login: () => signInWithRedirect(auth, provider),
   logout: () => signOut(auth),
@@ -1247,7 +1242,6 @@ const A = {
   next: () => { T.idx = Math.min(T.e.questions.length - 1, T.idx + 1); draw(); },
   jump: el => { T.idx = +el.dataset.id; draw(); },
   submit: () => { if(confirm("পরীক্ষা জমা দেবেন?")) submit(); },
-  liveCheck: el => go("liveCheck", { id: el.dataset.id }),
 
   async approve(el){
     const ref = doc(db, "users", el.dataset.uid);
