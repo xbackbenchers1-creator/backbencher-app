@@ -26,7 +26,6 @@ body {
 }
 input, select, textarea { user-select: text; -webkit-user-select: text; }
 
-/* PREMIUM ALERT */
 #premiumAlert {
   position: fixed; inset: 0; z-index: 200; display: none;
   align-items: center; justify-content: center; padding: 20px;
@@ -61,7 +60,6 @@ body.light .pa-title { background: linear-gradient(135deg, #141a24, #3b7bf0); -w
 .pa-actions { display: flex; gap: 10px; justify-content: center; }
 .pa-actions .btn { flex: 1; padding: 11px 16px; }
 
-/* LOGIN */
 #loginScreen {
   position: fixed; inset: 0; z-index: 100; display: none;
   align-items: center; justify-content: center; padding: 20px;
@@ -118,8 +116,7 @@ body.light #loginScreen {
 }
 body.light .login-card {
   background: linear-gradient(180deg, rgba(255,255,255,0.95), rgba(248,250,255,0.98));
-  border-color: var(--line);
-  box-shadow: 0 24px 64px rgba(0,0,0,0.12);
+  border-color: var(--line); box-shadow: 0 24px 64px rgba(0,0,0,0.12);
 }
 .login-logo {
   width: 54px; height: 54px; margin: 0 auto 14px; border-radius: 15px;
@@ -198,7 +195,6 @@ body.light .login-feats span { color: var(--acc); }
 }
 .login-foot b { color: #8b95ab; font-weight: 600; }
 
-/* HEADER + MENU */
 header {
   position: sticky; top: 0;
   background: rgba(11,13,20,0.85); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
@@ -230,7 +226,6 @@ body.light header b { background: linear-gradient(135deg, #141a24, #3b7bf0); -we
 .menu-btn.open span:nth-child(2) { opacity: 0; }
 .menu-btn.open span:nth-child(3) { top: 18px; transform: translateX(-50%) rotate(-45deg); }
 
-/* DRAWER */
 #drawer {
   position: fixed; top: 0; right: -320px; width: 300px; height: 100vh;
   background: linear-gradient(180deg, #141822, #0f1218);
@@ -247,37 +242,65 @@ body.light #drawer { background: linear-gradient(180deg, #ffffff, #f8faff); box-
 }
 #drawerOverlay.open { opacity: 1; pointer-events: auto; }
 .drawer-head {
-  padding: 20px 20px 16px; border-bottom: 1px solid var(--line);
-  display: flex; align-items: center; gap: 12px;
+  padding: 22px 20px 18px;
+  border-bottom: 1px solid var(--line);
+  display: flex; align-items: center; gap: 14px;
+  background: linear-gradient(135deg, rgba(108,158,255,0.08), transparent 70%);
 }
 .drawer-avatar {
-  width: 44px; height: 44px; border-radius: 12px;
+  width: 50px; height: 50px; border-radius: 14px;
   background: linear-gradient(135deg, #8fb4ff, #4a7cf0);
-  display: grid; place-items: center; font-weight: 800; font-size: 18px;
+  display: grid; place-items: center; font-weight: 800; font-size: 20px;
   color: #0a0f1a; flex: none; overflow: hidden;
+  box-shadow: 0 6px 18px rgba(108,158,255,0.35);
 }
 .drawer-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .drawer-user { min-width: 0; flex: 1; }
-.drawer-user b { display: block; font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.drawer-user b { display: block; font-size: 15px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-bottom: 2px; }
 .drawer-user .muted { font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.drawer-body { flex: 1; overflow-y: auto; padding: 10px 0; }
-.drawer-item {
-  display: flex; align-items: center; gap: 12px; padding: 13px 20px;
-  cursor: pointer; transition: background 0.2s ease;
-  font-size: 14.5px; font-weight: 500; color: var(--fg);
+.drawer-body { flex: 1; overflow-y: auto; padding: 12px 0; }
+.drawer-section {
+  font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--mut); padding: 8px 20px 4px;
 }
-.drawer-item:hover { background: rgba(108,158,255,0.08); color: var(--acc); }
+.drawer-item {
+  display: flex; align-items: center; gap: 12px; padding: 12px 20px;
+  cursor: pointer; transition: all 0.2s ease;
+  font-size: 14px; font-weight: 500; color: var(--fg);
+  position: relative;
+}
+.drawer-item:hover { background: rgba(108,158,255,0.08); color: var(--acc); padding-left: 24px; }
 .drawer-item .di {
-  width: 32px; height: 32px; flex: none; border-radius: 9px;
+  width: 34px; height: 34px; flex: none; border-radius: 10px;
   display: grid; place-items: center;
-  background: var(--surface2); border: 1px solid var(--line); font-size: 14px;
+  background: var(--surface2); border: 1px solid var(--line);
+  transition: all 0.2s ease;
+}
+.drawer-item:hover .di {
+  background: linear-gradient(135deg, var(--acc), var(--acc2));
+  border-color: var(--acc); color: #0a0f1a;
+  box-shadow: 0 4px 14px rgba(108,158,255,0.35);
 }
 .drawer-item .di svg { width: 16px; height: 16px; }
-.drawer-divider { height: 1px; background: var(--line); margin: 10px 20px; }
-.drawer-foot { padding: 14px 20px; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 8px; }
+.drawer-item .di.admin-ic {
+  background: linear-gradient(135deg, rgba(108,158,255,0.18), rgba(74,124,240,0.1));
+  border-color: rgba(108,158,255,0.35); color: var(--acc);
+}
+.drawer-item .di.danger-ic {
+  background: rgba(248,113,113,0.12);
+  border-color: rgba(248,113,113,0.3); color: var(--bad);
+}
+.drawer-item.danger { color: var(--bad); }
+.drawer-item.danger:hover { background: rgba(248,113,113,0.08); color: var(--bad); }
+.drawer-item.danger:hover .di {
+  background: linear-gradient(135deg, #f87171, #ef4444);
+  border-color: #f87171; color: #fff;
+  box-shadow: 0 4px 14px rgba(248,113,113,0.4);
+}
+.drawer-divider { height: 1px; background: var(--line); margin: 8px 20px; }
+.drawer-foot { padding: 12px 20px 16px; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 8px; }
 .drawer-foot .btn { width: 100%; }
 
-/* MAIN */
 #errBox {
   max-width: 720px; margin: 12px auto 0; padding: 0 20px;
   color: var(--bad); font-size: 14px; line-height: 1.6; word-break: break-word;
@@ -314,7 +337,6 @@ body.light .card { box-shadow: 0 4px 24px rgba(0,0,0,0.06); }
 .item:hover { background: rgba(108,158,255,0.06); }
 .item .muted { font-size: 12px; }
 
-/* PREMIUM LIST ITEM (for question bank / admission) */
 .prem-item {
   display: flex; justify-content: space-between; align-items: center;
   gap: 12px; padding: 16px 20px;
@@ -345,7 +367,6 @@ body.light .card { box-shadow: 0 4px 24px rgba(0,0,0,0.06); }
   box-shadow: 0 4px 14px rgba(108,158,255,0.4);
 }
 
-/* BUTTONS */
 .btn {
   position: relative; background: linear-gradient(135deg, var(--acc) 0%, var(--acc2) 100%);
   color: #0a0f1a; border: 0; border-radius: var(--radius-sm);
@@ -372,7 +393,6 @@ body.light .card { box-shadow: 0 4px 24px rgba(0,0,0,0.06); }
 .btn.sm { padding: 7px 12px; font-size: 12.5px; border-radius: 8px; }
 .btn:disabled { opacity: 0.4; cursor: not-allowed; transform: none !important; box-shadow: none !important; }
 
-/* INPUTS */
 input, select, textarea {
   width: 100%; background: var(--bg); color: var(--fg);
   border: 1.5px solid var(--line); border-radius: var(--radius-sm);
@@ -457,11 +477,6 @@ iframe { width: 100%; height: 78vh; border: 0; border-radius: var(--radius-sm); 
 .notif .body { flex: 1; min-width: 0; }
 .notif .body b { display: block; font-size: 14px; margin-bottom: 2px; }
 .notif .body .muted { font-size: 12px; line-height: 1.5; }
-.notif .body .go {
-  margin-top: 8px; display: inline-block; font-size: 12px;
-  font-weight: 700; color: var(--acc); cursor: pointer;
-}
-.notif.unread { background: rgba(108,158,255,0.04); }
 
 .welcome-card {
   background: linear-gradient(135deg, var(--card) 0%, #1a2035 100%);
@@ -494,26 +509,122 @@ body.light .welcome-card { background: linear-gradient(135deg, #ffffff, #f0f5ff)
 .lb-info .muted { font-size: 12px; }
 .lb-score { font-weight: 800; font-size: 16px; color: var(--acc); }
 
-/* Countdown */
-.countdown-grid {
-  display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;
-  margin-top: 12px;
+/* ===== PREMIUM PROFILE ===== */
+.profile-hero {
+  position: relative;
+  background: linear-gradient(135deg, rgba(108,158,255,0.15) 0%, rgba(124,92,255,0.1) 50%, transparent 100%);
+  border-radius: 20px;
+  padding: 28px 20px 22px;
+  text-align: center;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  margin-bottom: 14px;
 }
-.cd-cell {
-  text-align: center; padding: 12px 6px;
-  background: var(--surface2); border: 1px solid var(--line);
+.profile-hero::before {
+  content: ''; position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(108,158,255,0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(108,158,255,0.06) 1px, transparent 1px);
+  background-size: 32px 32px;
+  mask-image: radial-gradient(ellipse 70% 70% at 50% 30%, #000 10%, transparent 80%);
+  -webkit-mask-image: radial-gradient(ellipse 70% 70% at 50% 30%, #000 10%, transparent 80%);
+  pointer-events: none;
+}
+.profile-hero > * { position: relative; z-index: 1; }
+.profile-avatar {
+  width: 96px; height: 96px; margin: 0 auto 14px;
+  border-radius: 26px;
+  background: linear-gradient(135deg, #8fb4ff, #4a7cf0);
+  display: grid; place-items: center;
+  font-weight: 800; font-size: 36px; color: #0a0f1a;
+  overflow: hidden;
+  box-shadow: 0 12px 34px rgba(108,158,255,0.42), inset 0 1px 0 rgba(255,255,255,0.5);
+  position: relative;
+}
+.profile-avatar::after {
+  content: ''; position: absolute; inset: -6px;
+  border-radius: 32px; border: 1px solid rgba(108,158,255,0.3);
+  animation: pulseRing 3s ease-out infinite;
+  pointer-events: none;
+}
+.profile-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.profile-name {
+  font-size: 20px; font-weight: 800; margin-bottom: 4px;
+  background: linear-gradient(135deg, #ffffff, #a8bdff);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+body.light .profile-name { background: linear-gradient(135deg, #141a24, #3b7bf0); -webkit-background-clip: text; background-clip: text; }
+.profile-email { font-size: 13px; color: var(--mut); margin-bottom: 10px; }
+.profile-role-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+  padding: 5px 12px; border-radius: 99px;
+  background: rgba(108,158,255,0.12); border: 1px solid rgba(108,158,255,0.3); color: var(--acc);
+}
+.profile-role-badge.admin { background: rgba(52,211,153,0.12); border-color: rgba(52,211,153,0.35); color: var(--ok); }
+.profile-role-badge.moderator { background: rgba(168,139,250,0.12); border-color: rgba(168,139,250,0.35); color: #c9a7ff; }
+
+.profile-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
+.stat-card {
+  background: var(--card); border: 1px solid var(--line);
+  border-radius: 14px; padding: 16px 14px; text-align: center;
+  transition: all 0.25s ease; position: relative; overflow: hidden;
+}
+.stat-card::before {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(108,158,255,0.08), transparent 60%);
+  opacity: 0; transition: opacity 0.3s ease;
+}
+.stat-card:hover { border-color: rgba(108,158,255,0.4); transform: translateY(-2px); }
+.stat-card:hover::before { opacity: 1; }
+.stat-card .stat-num { font-size: 26px; font-weight: 800; color: var(--acc); font-variant-numeric: tabular-nums; }
+.stat-card .stat-lbl { font-size: 11px; color: var(--mut); text-transform: uppercase; letter-spacing: 0.08em; margin-top: 4px; }
+
+.access-card {
+  background: linear-gradient(135deg, var(--card) 0%, rgba(52,211,153,0.06) 100%);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 20px; margin-bottom: 14px;
+  position: relative; overflow: hidden;
+}
+.access-card.expired { background: linear-gradient(135deg, var(--card) 0%, rgba(248,113,113,0.06) 100%); }
+.access-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, var(--acc), var(--ok), var(--acc));
+  opacity: 0.6;
+}
+.access-card.expired::before { background: linear-gradient(90deg, var(--bad), var(--warn), var(--bad)); }
+.access-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+.access-dates { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
+.access-date-item {
+  padding: 12px 14px; background: var(--surface2); border: 1px solid var(--line);
   border-radius: 12px;
 }
+.access-date-item .lbl { font-size: 10px; color: var(--mut); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 4px; }
+.access-date-item .val { font-size: 14px; font-weight: 700; }
+.access-date-item.unlock .val { color: var(--ok); }
+.access-date-item.lock .val { color: var(--bad); }
+
+.countdown-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.cd-cell {
+  text-align: center; padding: 14px 6px;
+  background: var(--surface2); border: 1px solid var(--line);
+  border-radius: 12px; position: relative; overflow: hidden;
+}
+.cd-cell::before {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(108,158,255,0.12), transparent 60%);
+  pointer-events: none;
+}
 .cd-cell .num {
-  font-size: 22px; font-weight: 800; color: var(--acc);
-  font-variant-numeric: tabular-nums; line-height: 1;
+  font-size: 24px; font-weight: 800; color: var(--acc);
+  font-variant-numeric: tabular-nums; line-height: 1; position: relative;
 }
 .cd-cell .lbl {
   font-size: 10px; color: var(--mut);
-  text-transform: uppercase; letter-spacing: 0.08em; margin-top: 4px;
+  text-transform: uppercase; letter-spacing: 0.08em; margin-top: 6px; position: relative;
 }
 
-/* Mark options */
 .mark-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
 .mark-opt {
   background: var(--card); border: 1px solid var(--line);
@@ -534,7 +645,6 @@ body.light .welcome-card { background: linear-gradient(135deg, #ffffff, #f0f5ff)
 .mark-opt .m { font-size: 20px; font-weight: 800; color: var(--acc); }
 .mark-opt .t { font-size: 12px; color: var(--mut); margin-top: 2px; }
 
-/* Admin question row */
 .qrow {
   display: flex; align-items: center; gap: 10px;
   padding: 10px 12px; border: 1px solid var(--line);
@@ -563,9 +673,10 @@ body.light .welcome-card { background: linear-gradient(135deg, #ffffff, #f0f5ff)
   .card { padding: 16px; }
   header { padding: 12px 16px; }
   .nav { grid-template-columns: repeat(8, 1fr); }
-  .welcome-avatar { width: 46px; height: 46px; font-size: 18px; }
   #drawer { width: 280px; }
   .mark-grid { grid-template-columns: 1fr; }
+  .profile-avatar { width: 82px; height: 82px; font-size: 30px; border-radius: 22px; }
+  .profile-name { font-size: 18px; }
 }
 </style>
 </head>
@@ -573,7 +684,7 @@ body.light .welcome-card { background: linear-gradient(135deg, #ffffff, #f0f5ff)
 <header>
   <b>Backbencher</b>
   <div class="header-right">
-    <button class="menu-btn" id="menuBtn" data-act="toggleMenu" aria-label="মেনু">
+    <button class="menu-btn" id="menuBtn" data-act="toggleMenu" aria-label="Menu">
       <span></span><span></span><span></span>
     </button>
   </div>
@@ -641,7 +752,6 @@ let lang = localStorage.getItem("bb_lang") || "bn";
 let theme = localStorage.getItem("bb_theme") || "dark";
 let cdTimer = null;
 
-/* ===== ভাষা ===== */
 const L = {
   bn: {
     home: "হোম", profile: "প্রোফাইল", notifs: "নোটিফিকেশন", questionBank: "প্রশ্নব্যাংক",
@@ -677,7 +787,6 @@ const L = {
     live: "লাইভ", archiveBadge: "আর্কাইভ", marksConfig: "মার্ক ও সময় সেটিংস",
     addMarkOption: "নতুন মার্ক অপশন", marks: "মার্ক", minutesLabel: "মিনিট",
     add: "যোগ করুন", markSaved: "সংরক্ষিত হয়েছে", noMarkOpts: "কোনো মার্ক অপশন নেই",
-    selectSubject: "বিষয় নির্বাচন করুন", selectChapter: "অধ্যায় নির্বাচন করুন",
   },
   en: {
     home: "Home", profile: "Profile", notifs: "Notifications", questionBank: "Question Bank",
@@ -713,14 +822,11 @@ const L = {
     live: "Live", archiveBadge: "Archive", marksConfig: "Marks & Time Settings",
     addMarkOption: "Add Mark Option", marks: "Marks", minutesLabel: "Minutes",
     add: "Add", markSaved: "Saved", noMarkOpts: "No mark options",
-    selectSubject: "Select Subject", selectChapter: "Select Chapter",
   }
 };
 const t = k => (L[lang] && L[lang][k]) || L.bn[k] || k;
 
-function applyTheme(){
-  document.body.classList.toggle("light", theme === "light");
-}
+function applyTheme(){ document.body.classList.toggle("light", theme === "light"); }
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -821,35 +927,57 @@ function renderLogin(){
 }
 function hideLogin(){ const el = $("#loginScreen"); el.style.display = "none"; el.innerHTML = ""; }
 
+/* ===== ৩ লাইন DRAWER (সিরিয়ালি সব অপশন) ===== */
 function renderDrawer(){
   if(!me){ $("#drawer").innerHTML = ""; return; }
-  const pic = me.photoURL || profile?.photo || "";
-  const initial = (me.displayName || me.email || "B").trim().charAt(0).toUpperCase();
+  const pic = profile?.photo || me.photoURL || "";
+  const initial = (profile?.name || me.displayName || me.email || "B").trim().charAt(0).toUpperCase();
+  const acc = hasAccess();
+  const left = profile?.accessUntil ? Math.max(0, Math.ceil((profile.accessUntil.toMillis() - Date.now())/DAY)) : 0;
+  const roleText = isAdmin() ? "Admin" : isModerator() ? "Moderator" : acc ? `${left} ${t("accessLeft")}` : t("noAccess");
   $("#drawer").innerHTML = `
     <div class="drawer-head">
       <div class="drawer-avatar">${pic ? `<img src="${esc(pic)}" alt="">` : esc(initial)}</div>
       <div class="drawer-user">
-        <b>${esc(me.displayName || me.email || "")}</b>
-        <span class="muted">${esc(me.email || "")}</span>
+        <b>${esc(profile?.name || me.displayName || me.email || "")}</b>
+        <span class="muted">${roleText}</span>
       </div>
     </div>
     <div class="drawer-body">
+      <div class="drawer-section">${lang === "bn" ? "অ্যাকাউন্ট" : "Account"}</div>
       <div class="drawer-item" data-act="menuNav" data-route="profile">
         <span class="di"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
         <span>${t("profile")}</span>
       </div>
+      <div class="drawer-item" data-act="menuNav" data-route="notifs">
+        <span class="di"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></span>
+        <span>${t("notifs")}${unreadCount > 0 ? ` <span style="background:var(--bad);color:#fff;font-size:10px;padding:1px 6px;border-radius:99px;margin-left:4px;font-weight:800">${unreadCount}</span>` : ""}</span>
+      </div>
+      ${isModerator() ? `
+      <div class="drawer-divider"></div>
+      <div class="drawer-section">${lang === "bn" ? "ম্যানেজমেন্ট" : "Management"}</div>
+      <div class="drawer-item" data-act="menuNav" data-route="admin">
+        <span class="di admin-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"/></svg></span>
+        <span>${isAdmin() ? t("adminPanel") : t("modPanel")}</span>
+      </div>` : ""}
+      <div class="drawer-divider"></div>
+      <div class="drawer-section">${lang === "bn" ? "সেটিংস" : "Settings"}</div>
       <div class="drawer-item" data-act="toggleLang">
         <span class="di"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span>
-        <span>${t("language")}: ${lang === "bn" ? "বাংলা" : "English"}</span>
+        <span>${t("language")}: <b style="color:var(--acc)">${lang === "bn" ? "বাংলা" : "English"}</b></span>
       </div>
       <div class="drawer-item" data-act="toggleTheme">
         <span class="di"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span>
-        <span>${t("theme")}: ${theme === "dark" ? t("dark") : t("light")}</span>
+        <span>${t("theme")}: <b style="color:var(--acc)">${theme === "dark" ? t("dark") : t("light")}</b></span>
+      </div>
+      <div class="drawer-divider"></div>
+      <div class="drawer-item danger" data-act="deleteAccount">
+        <span class="di danger-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/></svg></span>
+        <span>${t("deleteAccount")}</span>
       </div>
     </div>
     <div class="drawer-foot">
       <button class="btn danger" data-act="logout">${t("logout")}</button>
-      <button class="btn ghost" data-act="deleteAccount" style="font-size:13px">${t("deleteAccount")}</button>
     </div>`;
 }
 function openMenu(){ $("#drawer").classList.add("open"); $("#drawerOverlay").classList.add("open"); $("#menuBtn").classList.add("open"); }
@@ -940,7 +1068,6 @@ function renderQ(q, cur, showAnswer){
   return `<div class="q">${esc(q.q)}</div>${qImg}${opts}`;
 }
 
-/* ===== Countdown ===== */
 function startCountdown(){
   if(cdTimer) clearInterval(cdTimer);
   const tick = () => {
@@ -968,7 +1095,6 @@ function startCountdown(){
   cdTimer = setInterval(tick, 1000);
 }
 
-/* ===== প্রশ্ন পুল থেকে র‍্যান্ডম প্রশ্ন ===== */
 function randomPick(arr, n){
   const a = [...arr];
   for(let i = a.length - 1; i > 0; i--){
@@ -995,6 +1121,7 @@ const VIEWS = {
     ${!acc ? `<div class="row" style="margin-top:16px"><button class="btn" data-act="buy">${t("buy")}</button></div>` : ""}`;
   },
 
+  /* ===== প্রিমিয়াম প্রোফাইল ===== */
   async profile(){
     const acc = hasAccess();
     const pic = profile?.photo || me.photoURL || "";
@@ -1004,33 +1131,41 @@ const VIEWS = {
     const avg = totalExams ? (subs.reduce((a, s) => a + (s.marks || 0), 0) / totalExams).toFixed(2) : "0.00";
     const untilTs = profile?.accessUntil;
     const lockDate = untilTs ? new Date(untilTs.toMillis()) : null;
+    const isAdm = isAdmin();
+    const isMod = isModerator() && !isAdm;
+    const roleBadge = isAdm ? `<span class="profile-role-badge admin">Admin</span>` : isMod ? `<span class="profile-role-badge moderator">Moderator</span>` : "";
+    const accCard = (acc && !isAdm && !isMod) ? `
+      <div class="access-card">
+        <div class="access-header">
+          <div>
+            <div style="font-size:13px;color:var(--mut);text-transform:uppercase;letter-spacing:.08em;font-weight:700">${lang === "bn" ? "সাবস্ক্রিপশন" : "Subscription"}</div>
+            <div style="font-size:18px;font-weight:800;color:var(--ok);margin-top:2px">${lang === "bn" ? "সক্রিয়" : "Active"}</div>
+          </div>
+          <button class="btn ghost sm" data-act="buy">${lang === "bn" ? "বাড়ান" : "Extend"}</button>
+        </div>
+        <div class="access-dates">
+          <div class="access-date-item unlock"><div class="lbl">${t("accessUntil")}</div><div class="val">${untilTs ? fmtDate(untilTs) : "—"}</div></div>
+          <div class="access-date-item lock"><div class="lbl">${t("accessLockAt")}</div><div class="val">${lockDate ? lockDate.toLocaleDateString(lang === "bn" ? "bn-BD" : "en-US", { day:"2-digit", month:"short", year:"numeric" }) : "—"}</div></div>
+        </div>
+        <div id="cdDisplay"></div>
+      </div>` : isAdm ? `<div class="access-card"><div style="text-align:center;padding:8px"><div style="font-size:16px;font-weight:700;color:var(--acc)">Admin</div><div class="muted" style="margin-top:4px">${lang === "bn" ? "সম্পূর্ণ অ্যাক্সেস" : "Full access"}</div></div></div>`
+        : isMod ? `<div class="access-card"><div style="text-align:center;padding:8px"><div style="font-size:16px;font-weight:700;color:#c9a7ff">Moderator</div><div class="muted" style="margin-top:4px">${lang === "bn" ? "ম্যানেজমেন্ট অ্যাক্সেস" : "Management access"}</div></div></div>`
+        : `<div class="access-card expired"><div style="text-align:center;padding:8px"><div style="font-size:14px;color:var(--mut)">${t("noAccess")}</div><button class="btn" data-act="buy" style="margin-top:10px">${t("buy")}</button></div></div>`;
     return bar(t("profile"), "home") + `
-    <div class="card" style="text-align:center">
-      <div class="welcome-avatar" style="margin:0 auto 12px;width:80px;height:80px;font-size:30px">${pic ? `<img src="${esc(pic)}" alt="">` : esc(initial)}</div>
-      <div style="font-size:18px;font-weight:700">${esc(profile?.name || me.displayName || me.email || "")}</div>
-      <div class="muted">${esc(me.email || "")}</div>
-      <button class="btn ghost sm" data-act="editProfile" style="margin-top:12px">${t("editProfile")}</button>
-    </div>
-    <div class="grid">
-      <div class="card" style="text-align:center;margin:0">
-        <div style="font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.05em">${t("totalExams")}</div>
-        <div style="font-size:24px;font-weight:800;margin-top:4px">${totalExams}</div>
-      </div>
-      <div class="card" style="text-align:center;margin:0">
-        <div style="font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.05em">${t("avgMarks")}</div>
-        <div style="font-size:24px;font-weight:800;margin-top:4px">${avg}</div>
+    <div class="profile-hero">
+      <div class="profile-avatar">${pic ? `<img src="${esc(pic)}" alt="">` : esc(initial)}</div>
+      <div class="profile-name">${esc(profile?.name || me.displayName || me.email || "")}</div>
+      <div class="profile-email">${esc(me.email || "")}</div>
+      ${roleBadge}
+      <div style="margin-top:16px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
+        <button class="btn sm" data-act="editProfile">${t("editProfile")}</button>
       </div>
     </div>
-    ${acc && !isAdmin() && !isModerator() ? `
-    <div class="card">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
-        <div><div class="muted">${t("accessUntil")}</div><div style="font-weight:700">${fmtDate(untilTs) }</div></div>
-        <div><div class="muted">${t("accessLockAt")}</div><div style="font-weight:700;color:var(--bad)">${lockDate ? lockDate.toLocaleDateString(lang === "bn" ? "bn-BD" : "en-US", { day:"2-digit", month:"short", year:"numeric" }) : "—"}</div></div>
-      </div>
-      <div id="cdDisplay"></div>
-    </div>` : isAdmin() ? `<div class="card" style="text-align:center"><div style="font-size:16px;font-weight:700;color:var(--acc)">Admin</div></div>`
-      : isModerator() ? `<div class="card" style="text-align:center"><div style="font-size:16px;font-weight:700;color:#c9a7ff">Moderator</div></div>`
-      : `<div class="card" style="text-align:center"><div style="font-size:14px;color:var(--mut)">${t("noAccess")}</div><button class="btn" data-act="buy" style="margin-top:8px">${t("buy")}</button></div>`}`;
+    <div class="profile-stats">
+      <div class="stat-card"><div class="stat-num">${totalExams}</div><div class="stat-lbl">${t("totalExams")}</div></div>
+      <div class="stat-card"><div class="stat-num">${avg}</div><div class="stat-lbl">${t("avgMarks")}</div></div>
+    </div>
+    ${accCard}`;
   },
 
   async prq(){
@@ -1239,6 +1374,7 @@ const VIEWS = {
     return bar(t("ai")) + `<div class="card" style="text-align:center;padding:32px"><p class="muted">AI ${lang === "bn" ? "শীঘ্রই যুক্ত হবে।" : "coming soon."}</p></div>`;
   },
 
+  /* ===== Admin Panel ===== */
   async admin(){
     if(!isModerator()) return denied();
     return bar(isAdmin() ? t("adminPanel") : t("modPanel")) + `<div class="grid">
@@ -1302,7 +1438,6 @@ const VIEWS = {
     </div>` + list(ps.map(p => `<div class="item"><span>${esc(CATS[p.category])} · ${esc(p.institution)} · ${esc(p.year)}</span><button class="btn danger sm" data-act="del" data-col="papers" data-id="${p.id}">${t("delete")}</button></div>`));
   },
 
-  /* ===== Admin: পরীক্ষা (নতুন প্রশ্ন-ভিত্তিক সিস্টেম) ===== */
   async admExams(){
     if(!isModerator()) return denied();
     const papers = await getAll("papers2");
@@ -1452,10 +1587,6 @@ const VIEWS = {
   }
 };
 
-/* register paperEditor route */
-VIEWS.paperEditor = VIEWS.paperEditor || (async function(c){ return VIEWS.paperEditor(c); });
-VIEWS.exmPaperList = VIEWS.exmPaperList || (async function(c){ return VIEWS.exmPaperList(c); });
-
 async function openBuy(){
   let s = (await getDoc(doc(db, "settings", "payment"))).data() || {};
   payInfo = { price: s.price ?? 100, number: s.number ?? "—" };
@@ -1479,7 +1610,6 @@ async function sendTx(){
   pNotice("জমা হয়েছে। ১০-২০ মিনিট অপেক্ষা করুন।", "সফল", "ok");
 }
 
-/* ===== র‍্যান্ডম পরীক্ষা শুরু ===== */
 async function startRandom(paperId, marks, minutes){
   const s = await getDoc(doc(db, "papers2", paperId));
   if(!s.exists()) return pNotice("Paper not found", "Error", "bad");
@@ -1651,7 +1781,6 @@ const A = {
     go("profile");
   },
 
-  /* ===== Admin paper2 ===== */
   createPaper2: async () => {
     const type = $("#p2type").value;
     const d = {
