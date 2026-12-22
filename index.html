@@ -675,6 +675,11 @@ function clearErr(){ $("#errBox").textContent = ""; }
 
 let me = null, profile = {}, route = "home", ctx = {}, payInfo = {}, T = {}, notifs = [], unreadCount = 0;
 
+/* ===== AUTH STATE GUARDS ===== */
+let redirectInProgress = false;   // true while signInWithRedirect is in flight
+let authSettled = false;          // true once we know the final auth state
+let booting = false;              // prevent double-boot
+
 const isAdmin = () => !!me && me.email === ADMIN_EMAIL;
 const hasAccess = () => isAdmin() || (profile?.accessUntil?.toMillis?.() > Date.now());
 async function getAll(col){ const s = await getDocs(collection(db, col)); return s.docs.map(d => ({ id: d.id, ...d.data() })); }
@@ -689,7 +694,7 @@ async function loadNotifs(){
     unreadCount = notifs.filter(n => !seen.includes(n.id)).length;
     const dot = $("#bellDot");
     if(dot){ dot.style.display = unreadCount > 0 ? "grid" : "none"; dot.textContent = unreadCount > 9 ? "9+" : unreadCount; }
-  } catch(e){ /* ignore if rules block */ }
+  } catch(e){ /* ignore */ }
 }
 async function markNotifsSeen(){
   if(!me || !notifs.length) return;
@@ -711,6 +716,7 @@ const locked = () => `<div class="card" style="text-align:center;padding:32px"><
 const denied = () => `<div class="card">অনুমতি নেই</div>`;
 
 function renderLogin(){
+  if(me) return; // never show login if already signed in
   $("#who").textContent = "";
   const el = $("#loginScreen");
   el.innerHTML = `
@@ -745,10 +751,12 @@ function renderLogin(){
 }
 function hideLogin(){ const el = $("#loginScreen"); el.style.display = "none"; el.innerHTML = ""; }
 
-onAuthStateChanged(auth, async u => {
+/* ===== BOOT AFTER SIGN-IN ===== */
+async function bootAfterAuth(u){
+  if(booting) return;
+  booting = true;
   try {
     me = u;
-    if(!u){ return renderLogin(); }
     hideLogin();
     const ref = doc(db, "users", u.uid);
     const s = await getDoc(ref);
@@ -758,13 +766,52 @@ onAuthStateChanged(auth, async u => {
     await loadNotifs();
     await go("home");
   } catch(e){ showErr(e); }
-});
+  finally { booting = false; }
+}
 
+/* ===== AUTH HANDLING (sequential, no race) ===== */
+async function initAuth(){
+  // 1) Handle redirect result first (if returning from Google redirect)
+  try {
+    const res = await getRedirectResult(auth);
+    if(res && res.user){
+      redirectInProgress = false;
+      await bootAfterAuth(res.user);
+      authSettled = true;
+      return;
+    }
+  } catch(e){
+    redirectInProgress = false;
+    showErr(e);
+  }
+
+  // 2) Then observe auth state
+  onAuthStateChanged(auth, async u => {
+    // If redirect is in progress, wait — don't decide yet
+    if(redirectInProgress) return;
+    if(u){
+      authSettled = true;
+      await bootAfterAuth(u);
+    } else {
+      if(!authSettled){
+        authSettled = true;
+        me = null;
+        renderLogin();
+      } else {
+        // signed out explicitly
+        me = null; profile = {}; notifs = [];
+        renderLogin();
+      }
+    }
+  });
+}
+
+/* ===== ROUTER ===== */
 async function go(r, c = {}){
   clearInterval(T.tm);
   route = r; ctx = c;
   window.scrollTo(0, 0);
-  if(!me) return renderLogin();
+  if(!me){ return renderLogin(); }
   $("#who").textContent = isAdmin() ? "Admin" : (me.displayName || me.email || "");
   $("#app").innerHTML = `<p class="muted">লোড হচ্ছে...</p>`;
   try {
@@ -893,7 +940,6 @@ const VIEWS = {
     return bar("Live Exam", "exm") + parts.join("");
   },
 
-  // FIXED: liveCheck is now a proper view
   async liveCheck(c){
     if(!hasAccess()) return bar("Live Exam", "exmLive") + locked();
     const e = await getExam(c.id);
@@ -905,11 +951,9 @@ const VIEWS = {
         <button class="btn ghost" data-act="nav" data-route="exmLive">ফিরে যান</button></div>`;
     }
     if(st === "archive"){
-      // moved to archive — redirect
       setTimeout(() => go("archiveExam", { id: e.id }), 0);
       return `<p class="muted">আর্কাইভে নিয়ে যাওয়া হচ্ছে...</p>`;
     }
-    // live — check submission
     const subs = await getAll("submissions");
     const mine = subs.find(s => s.examId === e.id && s.uid === me.uid);
     if(mine){
@@ -918,7 +962,6 @@ const VIEWS = {
         <p class="muted">লাইভ চলাকালীন রেজাল্ট দেখা যাবে না। পরীক্ষা শেষ হলে Archive-এ ফলাফল ও র‍্যাঙ্ক দেখতে পাবেন।</p>
         <button class="btn ghost" data-act="nav" data-route="exmLive">ফিরে যান</button></div>`;
     }
-    // Not submitted yet → go to rules
     return bar(e.title, "exmLive") + `
     <div class="card"><h3 style="margin-top:0">নিয়মাবলি</h3>
       <ul style="line-height:1.9;padding-left:18px">
@@ -946,7 +989,6 @@ const VIEWS = {
     const e = await getExam(c.id);
     const subs = await getAll("submissions");
     const examSubs = subs.filter(s => s.examId === e.id);
-    // dedupe per uid keeping best (for archive re-attempts, keep latest)
     const byUid = {};
     examSubs.forEach(s => { byUid[s.uid] = s; });
     const ranking = Object.values(byUid);
@@ -1228,8 +1270,15 @@ async function submit(){
 }
 
 const A = {
-  login: () => signInWithRedirect(auth, provider),
-  logout: () => signOut(auth),
+  login: async () => {
+    redirectInProgress = true;
+    try { await signInWithRedirect(auth, provider); }
+    catch(e){ redirectInProgress = false; showErr(e); }
+  },
+  logout: async () => {
+    authSettled = true; // signed-out is intentional
+    await signOut(auth);
+  },
   nav: el => go(el.dataset.route, JSON.parse(el.dataset.ctx || "{}")),
   buy: () => openBuy(),
   closeModal: () => { $("#modal").style.display = "none"; },
@@ -1389,7 +1438,8 @@ document.addEventListener("change", e => {
 });
 document.addEventListener("contextmenu", e => e.preventDefault());
 
-getRedirectResult(auth).catch(showErr);
+/* ===== START AUTH ===== */
+initAuth();
 </script>
 </body>
 </html>
