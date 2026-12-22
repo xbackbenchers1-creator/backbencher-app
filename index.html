@@ -35,7 +35,59 @@ body {
 }
 input, select, textarea { user-select: text; -webkit-user-select: text; }
 
-/* ============ LOGIN ============ */
+/* ============ PREMIUM ALERT ============ */
+#premiumAlert {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(5,8,15,0.82);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  animation: fadeIn 0.2s ease;
+}
+.pa-box {
+  background: linear-gradient(180deg, rgba(24,29,42,0.98), rgba(18,22,32,0.99));
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 20px;
+  padding: 28px 24px 22px;
+  max-width: 380px;
+  width: 100%;
+  text-align: center;
+  box-shadow: 0 30px 80px rgba(0,0,0,0.7), 0 0 0 1px rgba(108,158,255,0.08), inset 0 1px 0 rgba(255,255,255,0.06);
+  animation: slideUp 0.25s cubic-bezier(0.22,1,0.36,1);
+}
+.pa-icon {
+  width: 56px; height: 56px;
+  margin: 0 auto 14px;
+  border-radius: 16px;
+  display: grid; place-items: center;
+  font-size: 26px;
+  background: linear-gradient(135deg, rgba(108,158,255,0.18), rgba(74,124,240,0.1));
+  border: 1px solid rgba(108,158,255,0.3);
+  color: var(--acc);
+  box-shadow: 0 0 30px rgba(108,158,255,0.2);
+}
+.pa-icon.ok { background: linear-gradient(135deg, rgba(52,211,153,0.18), rgba(16,185,129,0.1)); border-color: rgba(52,211,153,0.35); color: var(--ok); }
+.pa-icon.warn { background: linear-gradient(135deg, rgba(251,191,36,0.18), rgba(245,158,11,0.1)); border-color: rgba(251,191,36,0.35); color: var(--warn); }
+.pa-icon.bad { background: linear-gradient(135deg, rgba(248,113,113,0.18), rgba(239,68,68,0.1)); border-color: rgba(248,113,113,0.35); color: var(--bad); }
+.pa-title {
+  font-size: 18px; font-weight: 800; margin: 0 0 8px;
+  background: linear-gradient(135deg, #ffffff, #a8bdff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.pa-msg {
+  font-size: 14px; color: var(--mut); line-height: 1.6; margin: 0 0 20px;
+}
+.pa-actions { display: flex; gap: 10px; justify-content: center; }
+.pa-actions .btn { flex: 1; padding: 11px 16px; }
+
+/* ============ PREMIUM LOGIN ============ */
 #loginScreen {
   position: fixed;
   inset: 0;
@@ -68,12 +120,9 @@ input, select, textarea { user-select: text; -webkit-user-select: text; }
   to { background-position: 50px 50px, 50px 50px; }
 }
 #loginScreen .orb {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(64px);
-  opacity: 0.5;
-  pointer-events: none;
-  animation: floatOrb 12s ease-in-out infinite;
+  position: absolute; border-radius: 50%;
+  filter: blur(64px); opacity: 0.5;
+  pointer-events: none; animation: floatOrb 12s ease-in-out infinite;
 }
 #loginScreen .orb.o1 { width: 230px; height: 230px; background: rgba(108,158,255,0.5); top: -70px; left: -50px; }
 #loginScreen .orb.o2 { width: 200px; height: 200px; background: rgba(124,92,255,0.4); bottom: -60px; right: -40px; animation-delay: -4s; }
@@ -82,10 +131,8 @@ input, select, textarea { user-select: text; -webkit-user-select: text; }
   50% { transform: translate(16px,-20px) scale(1.07); }
 }
 .login-wrap {
-  position: relative;
-  z-index: 2;
-  width: 100%;
-  max-width: 360px;
+  position: relative; z-index: 2;
+  width: 100%; max-width: 360px;
   animation: loginIn 0.55s cubic-bezier(0.22, 1, 0.36, 1);
 }
 @keyframes loginIn {
@@ -98,22 +145,16 @@ input, select, textarea { user-select: text; -webkit-user-select: text; }
   border-radius: 20px;
   padding: 26px 24px 22px;
   text-align: center;
-  box-shadow:
-    0 24px 64px rgba(0,0,0,0.6),
-    0 0 0 1px rgba(108,158,255,0.06),
-    inset 0 1px 0 rgba(255,255,255,0.06);
+  box-shadow: 0 24px 64px rgba(0,0,0,0.6), 0 0 0 1px rgba(108,158,255,0.06), inset 0 1px 0 rgba(255,255,255,0.06);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
 }
 .login-logo {
-  width: 54px;
-  height: 54px;
+  width: 54px; height: 54px;
   margin: 0 auto 14px;
   border-radius: 15px;
-  display: grid;
-  place-items: center;
-  font-size: 26px;
-  font-weight: 800;
+  display: grid; place-items: center;
+  font-size: 26px; font-weight: 800;
   color: #0a0f1a;
   background: linear-gradient(135deg, #8fb4ff 0%, #6c9eff 45%, #4a7cf0 100%);
   box-shadow: 0 10px 26px rgba(108,158,255,0.42), inset 0 1px 0 rgba(255,255,255,0.5);
@@ -121,8 +162,7 @@ input, select, textarea { user-select: text; -webkit-user-select: text; }
 }
 .login-logo::after {
   content: '';
-  position: absolute;
-  inset: -6px;
+  position: absolute; inset: -6px;
   border-radius: 19px;
   border: 1px solid rgba(108,158,255,0.35);
   animation: pulseRing 2.6s ease-out infinite;
@@ -132,70 +172,47 @@ input, select, textarea { user-select: text; -webkit-user-select: text; }
   100% { opacity: 0; transform: scale(1.16); }
 }
 .login-card h1 {
-  font-size: 22px;
-  font-weight: 800;
-  margin: 0 0 4px;
-  letter-spacing: -0.03em;
+  font-size: 22px; font-weight: 800;
+  margin: 0 0 4px; letter-spacing: -0.03em;
   background: linear-gradient(135deg, #ffffff 0%, #a8bdff 55%, #7b95ff 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
 .login-card .sub {
-  font-size: 12.5px;
-  color: var(--mut);
-  margin: 0 0 18px;
-  line-height: 1.55;
+  font-size: 12.5px; color: var(--mut);
+  margin: 0 0 18px; line-height: 1.55;
 }
 .login-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
-  color: #c9d6ff;
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 10px; font-weight: 700; letter-spacing: 0.09em;
+  text-transform: uppercase; color: #c9d6ff;
   background: rgba(108,158,255,0.1);
   border: 1px solid rgba(108,158,255,0.25);
-  padding: 4px 11px;
-  border-radius: 99px;
-  margin-bottom: 12px;
+  padding: 4px 11px; border-radius: 99px; margin-bottom: 12px;
 }
 .login-badge .dot {
   width: 5px; height: 5px; border-radius: 50%;
-  background: var(--ok);
-  box-shadow: 0 0 8px var(--ok);
+  background: var(--ok); box-shadow: 0 0 8px var(--ok);
   animation: blink 1.8s ease-in-out infinite;
 }
 @keyframes blink { 0%,100%{opacity:1} 50%{opacity:.35} }
 .google-btn {
   width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  background: #ffffff;
-  color: #1a1f2e;
-  border: 0;
-  border-radius: 12px;
-  padding: 12px 16px;
-  font-size: 14px;
-  font-weight: 700;
-  cursor: pointer;
-  font-family: inherit;
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  background: #ffffff; color: #1a1f2e;
+  border: 0; border-radius: 12px;
+  padding: 12px 16px; font-size: 14px; font-weight: 700;
+  cursor: pointer; font-family: inherit;
   box-shadow: 0 8px 22px rgba(0,0,0,0.32);
   transition: transform 0.2s ease, box-shadow 0.25s ease;
-  position: relative;
-  overflow: hidden;
+  position: relative; overflow: hidden;
 }
 .google-btn::after {
   content: '';
-  position: absolute;
-  inset: 0;
+  position: absolute; inset: 0;
   background: linear-gradient(120deg, transparent 25%, rgba(255,255,255,0.7) 50%, transparent 75%);
-  transform: translateX(-120%);
-  transition: transform 0.7s ease;
+  transform: translateX(-120%); transition: transform 0.7s ease;
 }
 .google-btn:hover { transform: translateY(-2px); box-shadow: 0 14px 34px rgba(0,0,0,0.42); }
 .google-btn:hover::after { transform: translateX(120%); }
@@ -203,103 +220,166 @@ input, select, textarea { user-select: text; -webkit-user-select: text; }
 .google-btn:disabled { opacity: 0.65; cursor: wait; }
 .google-btn svg { width: 18px; height: 18px; flex: none; }
 .login-divider {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin: 16px 0 12px;
-  color: #5c647a;
-  font-size: 10px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  display: flex; align-items: center; gap: 10px;
+  margin: 16px 0 12px; color: #5c647a;
+  font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase;
 }
 .login-divider::before, .login-divider::after {
-  content: '';
-  flex: 1;
-  height: 1px;
+  content: ''; flex: 1; height: 1px;
   background: linear-gradient(90deg, transparent, rgba(255,255,255,0.12), transparent);
 }
 .login-feats {
-  display: flex;
-  gap: 6px;
-  flex-wrap: wrap;
-  justify-content: center;
+  display: flex; gap: 6px; flex-wrap: wrap; justify-content: center;
 }
 .login-feats span {
-  font-size: 11px;
-  font-weight: 600;
-  color: #a8b8e0;
+  font-size: 11px; font-weight: 600; color: #a8b8e0;
   background: rgba(108,158,255,0.08);
   border: 1px solid rgba(108,158,255,0.18);
-  padding: 5px 10px;
-  border-radius: 99px;
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
+  padding: 5px 10px; border-radius: 99px;
+  display: inline-flex; align-items: center; gap: 4px;
 }
 .login-feats span i { font-style: normal; color: var(--ok); font-size: 11px; }
 .login-foot {
-  margin-top: 14px;
-  font-size: 11px;
-  color: #5c647a;
-  line-height: 1.6;
-  text-align: center;
-  position: relative;
-  z-index: 2;
+  margin-top: 14px; font-size: 11px; color: #5c647a;
+  line-height: 1.6; text-align: center; position: relative; z-index: 2;
 }
 .login-foot b { color: #8b95ab; font-weight: 600; }
 
+/* ============ HEADER + 3-LINE MENU ============ */
 header {
-  position: sticky;
-  top: 0;
+  position: sticky; top: 0;
   background: rgba(11,13,20,0.85);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   padding: 14px 20px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  z-index: 5;
+  display: flex; align-items: center; justify-content: space-between;
+  z-index: 50;
   border-bottom: 1px solid rgba(255,255,255,0.06);
 }
 header b {
-  font-size: 19px;
-  font-weight: 700;
-  letter-spacing: -0.02em;
+  font-size: 19px; font-weight: 700; letter-spacing: -0.02em;
   background: linear-gradient(135deg, #fff 0%, #a0b4ff 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
   background-clip: text;
 }
-#who {
-  font-size: 13px;
-  color: var(--mut);
-  background: var(--surface2);
-  padding: 5px 12px;
-  border-radius: 99px;
-  border: 1px solid var(--line);
+.header-right { display: flex; align-items: center; gap: 10px; }
+.bell-wrap { position: relative; display: inline-flex; }
+.bell-btn {
+  background: var(--surface2); border: 1px solid var(--line);
+  color: var(--fg); width: 38px; height: 38px;
+  border-radius: 12px; display: grid; place-items: center;
+  cursor: pointer; font-size: 17px;
+  transition: all 0.2s ease; position: relative;
 }
-#errBox {
-  max-width: 720px;
-  margin: 12px auto 0;
-  padding: 0 20px;
-  color: var(--bad);
+.bell-btn:hover { border-color: var(--acc); color: var(--acc); }
+.bell-dot {
+  position: absolute; top: -4px; right: -4px;
+  min-width: 17px; height: 17px; padding: 0 4px;
+  border-radius: 99px; background: var(--bad); color: #fff;
+  font-size: 10px; font-weight: 800;
+  display: grid; place-items: center;
+  box-shadow: 0 0 10px rgba(248,113,113,0.7);
+}
+.menu-btn {
+  background: var(--surface2); border: 1px solid var(--line);
+  color: var(--fg); width: 38px; height: 38px;
+  border-radius: 12px; display: grid; place-items: center;
+  cursor: pointer; transition: all 0.2s ease;
+  position: relative;
+}
+.menu-btn:hover { border-color: var(--acc); color: var(--acc); }
+.menu-btn span {
+  display: block; width: 16px; height: 2px;
+  background: currentColor; border-radius: 2px;
+  position: absolute; left: 50%; transform: translateX(-50%);
+  transition: all 0.25s ease;
+}
+.menu-btn span:nth-child(1) { top: 11px; }
+.menu-btn span:nth-child(2) { top: 18px; }
+.menu-btn span:nth-child(3) { top: 25px; }
+.menu-btn.open span:nth-child(1) { top: 18px; transform: translateX(-50%) rotate(45deg); }
+.menu-btn.open span:nth-child(2) { opacity: 0; }
+.menu-btn.open span:nth-child(3) { top: 18px; transform: translateX(-50%) rotate(-45deg); }
+
+/* Drawer menu */
+#drawer {
+  position: fixed; top: 0; right: -320px;
+  width: 300px; height: 100vh;
+  background: linear-gradient(180deg, #141822, #0f1218);
+  border-left: 1px solid var(--line);
+  z-index: 60;
+  transition: right 0.3s cubic-bezier(0.22,1,0.36,1);
+  display: flex; flex-direction: column;
+  box-shadow: -20px 0 60px rgba(0,0,0,0.5);
+}
+#drawer.open { right: 0; }
+#drawerOverlay {
+  position: fixed; inset: 0;
+  background: rgba(5,8,15,0.6);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  z-index: 55;
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+#drawerOverlay.open { opacity: 1; pointer-events: auto; }
+.drawer-head {
+  padding: 20px 20px 16px;
+  border-bottom: 1px solid var(--line);
+  display: flex; align-items: center; gap: 12px;
+}
+.drawer-avatar {
+  width: 44px; height: 44px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #8fb4ff, #4a7cf0);
+  display: grid; place-items: center;
+  font-weight: 800; font-size: 18px; color: #0a0f1a;
+  flex: none; overflow: hidden;
+}
+.drawer-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.drawer-user { min-width: 0; flex: 1; }
+.drawer-user b { display: block; font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.drawer-user .muted { font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.drawer-body { flex: 1; overflow-y: auto; padding: 10px 0; }
+.drawer-item {
+  display: flex; align-items: center; gap: 12px;
+  padding: 13px 20px;
+  cursor: pointer; transition: background 0.2s ease;
+  font-size: 14.5px; font-weight: 500;
+  color: var(--fg);
+}
+.drawer-item:hover { background: rgba(108,158,255,0.08); color: var(--acc); }
+.drawer-item .di {
+  width: 32px; height: 32px; flex: none;
+  border-radius: 9px;
+  display: grid; place-items: center;
+  background: var(--surface2);
+  border: 1px solid var(--line);
   font-size: 14px;
-  line-height: 1.6;
-  word-break: break-word;
+}
+.drawer-item .di svg { width: 16px; height: 16px; }
+.drawer-divider {
+  height: 1px; background: var(--line);
+  margin: 10px 20px;
+}
+.drawer-foot { padding: 14px 20px; border-top: 1px solid var(--line); }
+.drawer-foot .btn { width: 100%; }
+
+/* ============ MAIN ============ */
+#errBox {
+  max-width: 720px; margin: 12px auto 0; padding: 0 20px;
+  color: var(--bad); font-size: 14px; line-height: 1.6; word-break: break-word;
 }
 #errBox:empty { display: none; }
 main {
-  padding: 20px;
-  max-width: 720px;
-  margin: auto;
+  padding: 20px; max-width: 720px; margin: auto;
   min-height: calc(100vh - 60px);
 }
 .card {
   background: var(--card);
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  padding: 20px;
-  margin-bottom: 14px;
+  padding: 20px; margin-bottom: 14px;
   box-shadow: 0 4px 24px rgba(0,0,0,0.25);
   transition: border-color 0.25s ease, box-shadow 0.25s ease;
 }
@@ -312,22 +392,15 @@ main {
   background: var(--card);
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  padding: 26px 14px;
-  text-align: center;
-  font-weight: 600;
-  font-size: 15px;
-  cursor: pointer;
-  transition: all 0.25s ease;
-  position: relative;
-  overflow: hidden;
+  padding: 26px 14px; text-align: center;
+  font-weight: 600; font-size: 15px;
+  cursor: pointer; transition: all 0.25s ease;
+  position: relative; overflow: hidden;
 }
 .tile::before {
-  content: '';
-  position: absolute;
-  inset: 0;
+  content: ''; position: absolute; inset: 0;
   background: linear-gradient(135deg, rgba(108,158,255,0.1), transparent 60%);
-  opacity: 0;
-  transition: opacity 0.3s ease;
+  opacity: 0; transition: opacity 0.3s ease;
 }
 .tile:hover {
   border-color: var(--acc);
@@ -337,51 +410,75 @@ main {
 .tile:hover::before { opacity: 1; }
 .tile:active { transform: translateY(0); }
 .item {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px;
-  padding: 15px 18px;
+  display: flex; justify-content: space-between; align-items: center;
+  gap: 10px; padding: 15px 18px;
   border-bottom: 1px solid var(--line);
-  cursor: pointer;
-  transition: background 0.2s ease;
-  font-size: 15px;
+  cursor: pointer; transition: background 0.2s ease; font-size: 15px;
 }
 .item:last-child { border-bottom: 0; }
 .item:hover { background: rgba(108,158,255,0.06); }
 .item .muted { font-size: 12px; }
+
+/* ============ PREMIUM BUTTONS ============ */
 .btn {
+  position: relative;
   background: linear-gradient(135deg, var(--acc) 0%, var(--acc2) 100%);
   color: #0a0f1a;
   border: 0;
   border-radius: var(--radius-sm);
   padding: 11px 20px;
-  font-weight: 600;
+  font-weight: 700;
   cursor: pointer;
   font-size: 15px;
-  transition: all 0.2s ease;
-  box-shadow: 0 2px 12px rgba(108,158,255,0.3);
+  transition: all 0.25s cubic-bezier(0.22,1,0.36,1);
+  box-shadow: 0 4px 16px rgba(108,158,255,0.35), inset 0 1px 0 rgba(255,255,255,0.3);
+  overflow: hidden;
+  letter-spacing: 0.01em;
 }
-.btn:hover { transform: translateY(-1px); box-shadow: 0 4px 20px rgba(108,158,255,0.45); }
-.btn:active { transform: translateY(0); }
+.btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, transparent 30%, rgba(255,255,255,0.4) 50%, transparent 70%);
+  transform: translateX(-100%);
+  transition: transform 0.6s ease;
+}
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 26px rgba(108,158,255,0.5), inset 0 1px 0 rgba(255,255,255,0.4);
+}
+.btn:hover::before { transform: translateX(100%); }
+.btn:active { transform: translateY(0) scale(0.98); }
 .btn.ghost {
   background: transparent;
   color: var(--acc);
   border: 1.5px solid var(--acc);
   box-shadow: none;
 }
-.btn.ghost:hover { background: rgba(108,158,255,0.1); box-shadow: 0 0 20px rgba(108,158,255,0.15); }
+.btn.ghost::before { display: none; }
+.btn.ghost:hover {
+  background: rgba(108,158,255,0.1);
+  box-shadow: 0 0 24px rgba(108,158,255,0.2);
+}
 .btn.danger {
   background: linear-gradient(135deg, #f87171, #ef4444);
   color: #fff;
-  box-shadow: 0 2px 12px rgba(248,113,113,0.3);
+  box-shadow: 0 4px 16px rgba(248,113,113,0.35), inset 0 1px 0 rgba(255,255,255,0.25);
 }
+.btn.danger:hover { box-shadow: 0 8px 26px rgba(248,113,113,0.5), inset 0 1px 0 rgba(255,255,255,0.3); }
 .btn.ok {
   background: linear-gradient(135deg, #34d399, #10b981);
   color: #06131f;
-  box-shadow: 0 2px 12px rgba(52,211,153,0.3);
+  box-shadow: 0 4px 16px rgba(52,211,153,0.35), inset 0 1px 0 rgba(255,255,255,0.3);
 }
-.btn:disabled { opacity: 0.4; cursor: not-allowed; transform: none !important; box-shadow: none !important; }
+.btn.ok:hover { box-shadow: 0 8px 26px rgba(52,211,153,0.5), inset 0 1px 0 rgba(255,255,255,0.4); }
+.btn.sm { padding: 7px 12px; font-size: 12.5px; border-radius: 8px; }
+.btn:disabled {
+  opacity: 0.4; cursor: not-allowed;
+  transform: none !important; box-shadow: none !important;
+}
+
+/* ============ INPUTS ============ */
 input, select, textarea {
   width: 100%;
   background: var(--bg);
@@ -403,13 +500,11 @@ input::placeholder, textarea::placeholder { color: var(--mut); }
 .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
 .muted { color: var(--mut); font-size: 13px; }
 .badge {
-  font-size: 11px;
-  padding: 4px 10px;
+  font-size: 11px; padding: 4px 10px;
   border-radius: 99px;
   background: var(--surface2);
   border: 1px solid var(--line);
-  font-weight: 600;
-  letter-spacing: 0.02em;
+  font-weight: 600; letter-spacing: 0.02em;
   text-transform: uppercase;
 }
 .badge.pending { color: var(--warn); border-color: rgba(251,191,36,0.3); background: rgba(251,191,36,0.08); }
@@ -417,17 +512,16 @@ input::placeholder, textarea::placeholder { color: var(--mut); }
 .badge.rejected { color: var(--bad); border-color: rgba(248,113,113,0.3); background: rgba(248,113,113,0.08); }
 .badge.live { color: #ff9d9d; border-color: rgba(248,113,113,0.4); background: rgba(248,113,113,0.1); }
 .badge.archive { color: #a8b8e0; border-color: rgba(108,158,255,0.3); background: rgba(108,158,255,0.08); }
+.badge.locked { color: var(--mut); border-color: var(--line); background: var(--surface2); }
+.badge.moderator { color: #c9a7ff; border-color: rgba(168,139,250,0.35); background: rgba(168,139,250,0.1); }
+
 #modal {
-  position: fixed;
-  inset: 0;
+  position: fixed; inset: 0;
   background: rgba(5,8,15,0.8);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
-  display: none;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-  z-index: 10;
+  display: none; align-items: center; justify-content: center;
+  padding: 20px; z-index: 10;
   animation: fadeIn 0.2s ease;
 }
 @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
@@ -435,13 +529,10 @@ input::placeholder, textarea::placeholder { color: var(--mut); }
   background: var(--card);
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  padding: 24px;
-  max-width: 420px;
-  width: 100%;
+  padding: 24px; max-width: 460px; width: 100%;
   box-shadow: 0 24px 64px rgba(0,0,0,0.6);
   animation: slideUp 0.25s ease;
-  max-height: 86vh;
-  overflow-y: auto;
+  max-height: 86vh; overflow-y: auto;
 }
 @keyframes slideUp {
   from { opacity: 0; transform: translateY(16px) scale(0.98); }
@@ -450,143 +541,83 @@ input::placeholder, textarea::placeholder { color: var(--mut); }
 iframe { width: 100%; height: 78vh; border: 0; border-radius: var(--radius-sm); background: #fff; }
 .q { font-size: 16px; margin: 10px 0; line-height: 1.6; font-weight: 500; }
 .opt {
-  display: block;
-  padding: 12px 16px;
+  display: block; padding: 12px 16px;
   border: 1.5px solid var(--line);
   border-radius: var(--radius-sm);
-  margin: 8px 0;
-  cursor: pointer;
-  transition: all 0.2s ease;
-  font-size: 15px;
+  margin: 8px 0; cursor: pointer;
+  transition: all 0.2s ease; font-size: 15px;
 }
 .opt:hover { border-color: rgba(108,158,255,0.5); background: rgba(108,158,255,0.05); }
 .opt.sel { border-color: var(--acc); background: rgba(108,158,255,0.12); box-shadow: 0 0 0 3px rgba(108,158,255,0.1); }
 .opt.right { border-color: var(--ok); background: rgba(52,211,153,0.1); }
 .opt.wrong { border-color: var(--bad); background: rgba(248,113,113,0.1); }
 .timer {
-  font-variant-numeric: tabular-nums;
-  font-weight: 700;
-  color: var(--warn);
-  font-size: 16px;
+  font-variant-numeric: tabular-nums; font-weight: 700;
+  color: var(--warn); font-size: 16px;
   background: rgba(251,191,36,0.1);
-  padding: 4px 12px;
-  border-radius: 99px;
+  padding: 4px 12px; border-radius: 99px;
   border: 1px solid rgba(251,191,36,0.25);
 }
 .nav { display: grid; grid-template-columns: repeat(10, 1fr); gap: 5px; }
 .nav span {
-  text-align: center;
-  font-size: 12px;
-  padding: 7px 0;
-  border-radius: 7px;
-  background: var(--surface2);
+  text-align: center; font-size: 12px; padding: 7px 0;
+  border-radius: 7px; background: var(--surface2);
   border: 1px solid var(--line);
-  cursor: pointer;
-  transition: all 0.15s ease;
-  font-weight: 600;
+  cursor: pointer; transition: all 0.15s ease; font-weight: 600;
 }
 .nav span:hover { border-color: var(--acc); }
 .nav span.cur { background: var(--acc); color: #0a0f1a; border-color: var(--acc); box-shadow: 0 0 14px rgba(108,158,255,0.4); }
 .nav span.done { background: rgba(52,211,153,0.15); border-color: rgba(52,211,153,0.4); color: var(--ok); }
 
-.bell-wrap { position: relative; display: inline-flex; }
-.bell-btn {
-  background: var(--surface2);
-  border: 1px solid var(--line);
-  color: var(--fg);
-  width: 38px;
-  height: 38px;
-  border-radius: 12px;
-  display: grid;
-  place-items: center;
-  cursor: pointer;
-  font-size: 17px;
-  transition: all 0.2s ease;
-  position: relative;
-}
-.bell-btn:hover { border-color: var(--acc); color: var(--acc); }
-.bell-dot {
-  position: absolute;
-  top: -4px;
-  right: -4px;
-  min-width: 17px;
-  height: 17px;
-  padding: 0 4px;
-  border-radius: 99px;
-  background: var(--bad);
-  color: #fff;
-  font-size: 10px;
-  font-weight: 800;
-  display: grid;
-  place-items: center;
-  box-shadow: 0 0 10px rgba(248,113,113,0.7);
-}
 .notif {
-  display: flex;
-  gap: 12px;
-  padding: 14px 16px;
-  border-bottom: 1px solid var(--line);
+  display: flex; gap: 12px;
+  padding: 14px 16px; border-bottom: 1px solid var(--line);
   align-items: flex-start;
 }
 .notif:last-child { border-bottom: 0; }
 .notif .ic {
   width: 34px; height: 34px; flex: none;
-  border-radius: 10px;
-  display: grid; place-items: center;
-  font-size: 16px;
+  border-radius: 10px; display: grid; place-items: center;
+  font-size: 15px; font-weight: 800;
   background: rgba(108,158,255,0.12);
   border: 1px solid rgba(108,158,255,0.25);
+  color: var(--acc);
 }
-.notif .ic.live { background: rgba(248,113,113,0.12); border-color: rgba(248,113,113,0.35); }
-.notif .ic.admin { background: rgba(251,191,36,0.12); border-color: rgba(251,191,36,0.35); }
+.notif .ic.live { background: rgba(248,113,113,0.12); border-color: rgba(248,113,113,0.35); color: var(--bad); }
+.notif .ic.admin { background: rgba(251,191,36,0.12); border-color: rgba(251,191,36,0.35); color: var(--warn); }
 .notif .body { flex: 1; min-width: 0; }
 .notif .body b { display: block; font-size: 14px; margin-bottom: 2px; }
 .notif .body .muted { font-size: 12px; line-height: 1.5; }
 .notif .body .go {
-  margin-top: 8px;
-  display: inline-block;
-  font-size: 12px;
-  font-weight: 700;
-  color: var(--acc);
-  cursor: pointer;
+  margin-top: 8px; display: inline-block;
+  font-size: 12px; font-weight: 700;
+  color: var(--acc); cursor: pointer;
 }
 .notif.unread { background: rgba(108,158,255,0.04); }
+
 .welcome-card {
   background: linear-gradient(135deg, var(--card) 0%, #1a2035 100%);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 14px;
+  display: flex; justify-content: space-between; align-items: center; gap: 14px;
 }
 .welcome-avatar {
-  width: 52px; height: 52px;
-  border-radius: 14px;
+  width: 52px; height: 52px; border-radius: 14px;
   background: linear-gradient(135deg, #8fb4ff, #4a7cf0);
   display: grid; place-items: center;
-  font-weight: 800;
-  font-size: 20px;
-  color: #0a0f1a;
-  flex: none;
-  overflow: hidden;
+  font-weight: 800; font-size: 20px; color: #0a0f1a;
+  flex: none; overflow: hidden;
 }
 .welcome-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
 .lb-row {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 12px 16px;
-  border-bottom: 1px solid var(--line);
+  display: flex; align-items: center; gap: 12px;
+  padding: 12px 16px; border-bottom: 1px solid var(--line);
 }
 .lb-row:last-child { border-bottom: 0; }
 .lb-rank {
-  width: 28px; height: 28px;
-  border-radius: 8px;
+  width: 28px; height: 28px; border-radius: 8px;
   display: grid; place-items: center;
-  font-weight: 800;
-  font-size: 13px;
-  background: var(--surface2);
-  border: 1px solid var(--line);
-  flex: none;
+  font-weight: 800; font-size: 13px;
+  background: var(--surface2); border: 1px solid var(--line); flex: none;
 }
 .lb-rank.g1 { background: linear-gradient(135deg,#ffd76a,#f0a500); color:#3a2600; border-color:#f0a500; }
 .lb-rank.g2 { background: linear-gradient(135deg,#d7dde8,#a9b4c4); color:#20262f; border-color:#a9b4c4; }
@@ -595,6 +626,55 @@ iframe { width: 100%; height: 78vh; border: 0; border-radius: var(--radius-sm); 
 .lb-info b { display: block; font-size: 14px; }
 .lb-info .muted { font-size: 12px; }
 .lb-score { font-weight: 800; font-size: 16px; color: var(--acc); }
+
+/* Question builder */
+.qb-item {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 12px;
+  position: relative;
+}
+.qb-item .qb-num {
+  position: absolute; top: -10px; left: 14px;
+  background: var(--acc); color: #0a0f1a;
+  font-size: 11px; font-weight: 800;
+  padding: 2px 10px; border-radius: 99px;
+}
+.qb-item .qb-del {
+  position: absolute; top: 10px; right: 10px;
+  background: rgba(248,113,113,0.15); color: var(--bad);
+  border: 1px solid rgba(248,113,113,0.35);
+  width: 28px; height: 28px; border-radius: 8px;
+  cursor: pointer; font-weight: 800; font-size: 14px;
+  display: grid; place-items: center;
+}
+.qb-item .qb-del:hover { background: rgba(248,113,113,0.25); }
+.qb-opt-row {
+  display: flex; gap: 8px; align-items: center;
+  margin: 6px 0;
+}
+.qb-opt-row .qb-radio {
+  width: 22px; height: 22px; flex: none;
+  border-radius: 50%;
+  border: 2px solid var(--line);
+  cursor: pointer;
+  display: grid; place-items: center;
+  transition: all 0.2s ease;
+}
+.qb-opt-row .qb-radio.sel { border-color: var(--ok); background: rgba(52,211,153,0.15); }
+.qb-opt-row .qb-radio.sel::after {
+  content: ''; width: 10px; height: 10px;
+  border-radius: 50%; background: var(--ok);
+}
+.qb-opt-row .qb-opt-input { flex: 1; margin: 0; }
+.qb-opt-row .qb-opt-img { width: 90px; margin: 0; }
+.qb-img-preview {
+  max-width: 100%; max-height: 120px;
+  border-radius: 8px; margin-top: 6px; display: block;
+}
+
 @media (max-width: 480px) {
   main { padding: 14px; }
   .tile { padding: 20px 10px; font-size: 14px; }
@@ -602,24 +682,32 @@ iframe { width: 100%; height: 78vh; border: 0; border-radius: var(--radius-sm); 
   header { padding: 12px 16px; }
   .nav { grid-template-columns: repeat(8, 1fr); }
   .welcome-avatar { width: 46px; height: 46px; font-size: 18px; }
+  #drawer { width: 280px; }
 }
 </style>
 </head>
 <body>
 <header>
   <b>Backbencher</b>
-  <div class="row" style="gap:8px">
+  <div class="header-right">
     <div class="bell-wrap">
-      <button class="bell-btn" data-act="nav" data-route="notifs" id="bellBtn" title="নোটিফিকেশন">🔔</button>
+      <button class="bell-btn" data-act="nav" data-route="notifs" id="bellBtn" title="নোটিফিকেশন">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+      </button>
       <span class="bell-dot" id="bellDot" style="display:none">0</span>
     </div>
-    <span id="who" class="muted"></span>
+    <button class="menu-btn" id="menuBtn" data-act="toggleMenu" aria-label="মেনু">
+      <span></span><span></span><span></span>
+    </button>
   </div>
 </header>
+<div id="drawerOverlay" data-act="closeMenu"></div>
+<div id="drawer"></div>
 <div id="errBox"></div>
 <main id="app"><p class="muted">লোড হচ্ছে...</p></main>
 <div id="modal"><div id="modalBox"></div></div>
 <div id="loginScreen"></div>
+<div id="premiumAlert"></div>
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
@@ -663,6 +751,7 @@ provider.setCustomParameters({ prompt: "select_account" });
 
 let me = null, profile = {}, route = "home", ctx = {}, payInfo = {}, T = {}, notifs = [], unreadCount = 0;
 let booting = false;
+let qBuilder = [];  // প্রশ্ন বিল্ডার স্টেট
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -678,8 +767,43 @@ function showErr(e){
 }
 function clearErr(){ $("#errBox").textContent = ""; }
 
+/* ===== প্রিমিয়াম অ্যালার্ট ===== */
+function pAlert(opts){
+  const { title = "বার্তা", msg = "", icon = "info", actions = [{ label: "ঠিক আছে", primary: true }] } = opts || {};
+  const icCls = icon === "ok" ? "ok" : icon === "warn" ? "warn" : icon === "bad" ? "bad" : "";
+  const icChar = icon === "ok" ? "✓" : icon === "warn" ? "!" : icon === "bad" ? "✕" : "i";
+  const el = $("#premiumAlert");
+  el.innerHTML = `
+    <div class="pa-box">
+      <div class="pa-icon ${icCls}">${icChar}</div>
+      <div class="pa-title">${esc(title)}</div>
+      <div class="pa-msg">${esc(msg)}</div>
+      <div class="pa-actions">
+        ${actions.map((a, i) => `<button class="btn ${a.primary ? "" : "ghost"}" data-act="paAction" data-idx="${i}">${esc(a.label)}</button>`).join("")}
+      </div>
+    </div>`;
+  el.style.display = "flex";
+  window.__paActions = actions;
+}
+function pConfirm(msg, title = "নিশ্চিত করুন"){
+  return new Promise(resolve => {
+    pAlert({
+      title, msg, icon: "warn",
+      actions: [
+        { label: "বাতিল", primary: false, resolve: false },
+        { label: "হ্যাঁ", primary: true, resolve: true }
+      ]
+    });
+    window.__paResolve = resolve;
+  });
+}
+function pNotice(msg, title = "ঠিক আছে", icon = "ok"){
+  pAlert({ title, msg, icon, actions: [{ label: "ঠিক আছে", primary: true }] });
+}
+
 const isAdmin = () => !!me && me.email === ADMIN_EMAIL;
-const hasAccess = () => isAdmin() || (profile?.accessUntil?.toMillis?.() > Date.now());
+const isModerator = () => isAdmin() || profile?.role === "moderator";
+const hasAccess = () => isAdmin() || isModerator() || (profile?.accessUntil?.toMillis?.() > Date.now());
 async function getAll(col){ const s = await getDocs(collection(db, col)); return s.docs.map(d => ({ id: d.id, ...d.data() })); }
 async function refresh(){ const s = await getDoc(doc(db, "users", me.uid)); profile = s.data() || {}; }
 async function getExam(id){ const s = await getDoc(doc(db, "exams", id)); if(!s.exists()) throw new Error("পরীক্ষা পাওয়া যায়নি"); return { id, ...s.data() }; }
@@ -713,9 +837,10 @@ const tile = (r, t) => `<div class="tile" data-act="nav" data-route="${r}">${t}<
 const locked = () => `<div class="card" style="text-align:center;padding:32px"><p style="margin-bottom:16px">এই অংশটি পেইড। আনলক করতে Buy করুন।</p><button class="btn" data-act="buy">Buy</button></div>`;
 const denied = () => `<div class="card">অনুমতি নেই</div>`;
 
+/* ===== লগইন ===== */
 function renderLogin(){
   if(me) return;
-  $("#who").textContent = "";
+  $("#who") && ($("#who").textContent = "");
   const el = $("#loginScreen");
   el.innerHTML = `
     <div class="orb o1"></div>
@@ -749,6 +874,60 @@ function renderLogin(){
 }
 function hideLogin(){ const el = $("#loginScreen"); el.style.display = "none"; el.innerHTML = ""; }
 
+/* ===== ড্রয়ার মেনু ===== */
+function renderDrawer(){
+  if(!me){ $("#drawer").innerHTML = ""; return; }
+  const pic = me.photoURL || "";
+  const initial = (me.displayName || me.email || "B").trim().charAt(0).toUpperCase();
+  const acc = hasAccess();
+  const left = profile?.accessUntil ? Math.max(0, Math.ceil((profile.accessUntil.toMillis() - Date.now())/DAY)) : 0;
+  $("#drawer").innerHTML = `
+    <div class="drawer-head">
+      <div class="drawer-avatar">${pic ? `<img src="${esc(pic)}" alt="">` : esc(initial)}</div>
+      <div class="drawer-user">
+        <b>${esc(me.displayName || me.email || "")}</b>
+        <span class="muted">${isAdmin() ? "Admin" : isModerator() ? "Moderator" : acc ? `বাকি ${left} দিন` : "অ্যাক্সেস নেই"}</span>
+      </div>
+    </div>
+    <div class="drawer-body">
+      <div class="drawer-item" data-act="menuNav" data-route="profile">
+        <span class="di"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
+        <span>প্রোফাইল</span>
+      </div>
+      <div class="drawer-item" data-act="menuNav" data-route="notifs">
+        <span class="di"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></span>
+        <span>নোটিফিকেশন</span>
+      </div>
+      <div class="drawer-item" data-act="menuNav" data-route="prq">
+        <span class="di"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
+        <span>প্রশ্নব্যাংক</span>
+      </div>
+      <div class="drawer-item" data-act="menuNav" data-route="adm">
+        <span class="di"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></span>
+        <span>Admission</span>
+      </div>
+      <div class="drawer-item" data-act="menuNav" data-route="exm">
+        <span class="di"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span>
+        <span>Exam</span>
+      </div>
+      <div class="drawer-item" data-act="menuNav" data-route="ai">
+        <span class="di"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a2 2 0 0 1 2 2c0 .74-.4 1.39-1 1.73V7h1a7 7 0 0 1 7 7h1a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1h-1v1a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-1H2a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1h1a7 7 0 0 1 7-7h1V5.73c-.6-.34-1-.99-1-1.73a2 2 0 0 1 2-2z"/></svg></span>
+        <span>AI সহায়ক</span>
+      </div>
+      ${isModerator() ? `
+      <div class="drawer-divider"></div>
+      <div class="drawer-item" data-act="menuNav" data-route="admin">
+        <span class="di"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"/></svg></span>
+        <span>${isAdmin() ? "Admin প্যানেল" : "Moderator প্যানেল"}</span>
+      </div>` : ""}
+    </div>
+    <div class="drawer-foot">
+      <button class="btn danger" data-act="logout">লগ আউট</button>
+    </div>`;
+}
+function openMenu(){ $("#drawer").classList.add("open"); $("#drawerOverlay").classList.add("open"); $("#menuBtn").classList.add("open"); }
+function closeMenu(){ $("#drawer").classList.remove("open"); $("#drawerOverlay").classList.remove("open"); $("#menuBtn").classList.remove("open"); }
+
 async function bootUser(u){
   if(booting) return;
   booting = true;
@@ -761,6 +940,7 @@ async function bootUser(u){
     if(!s.exists()) await setDoc(ref, { name: u.displayName || "", email: u.email || "", createdAt: serverTimestamp() });
     await refresh();
     await loadNotifs();
+    renderDrawer();
     await go("home");
   } catch(e){ showErr(e); }
   finally { booting = false; }
@@ -785,6 +965,7 @@ onAuthStateChanged(auth, async u => {
     if(!me) await bootUser(u);
   } else {
     me = null; profile = {}; notifs = [];
+    renderDrawer();
     if(!booting) renderLogin();
   }
 });
@@ -794,11 +975,12 @@ async function go(r, c = {}){
   route = r; ctx = c;
   window.scrollTo(0, 0);
   if(!me){ return renderLogin(); }
-  $("#who").textContent = isAdmin() ? "Admin" : (me.displayName || me.email || "");
   $("#app").innerHTML = `<p class="muted">লোড হচ্ছে...</p>`;
+  closeMenu();
   try {
     await refresh();
     await loadNotifs();
+    renderDrawer();
     if(r === "notifs") await markNotifsSeen();
     const view = VIEWS[r];
     if(!view) throw new Error("পেজ পাওয়া যায়নি: " + r);
@@ -825,11 +1007,11 @@ function statusBadge(st){
   return `<span class="badge">DRAFT</span>`;
 }
 
-/* ===== প্রশ্ন রেন্ডার (ছবি সাপোর্ট সহ) ===== */
-function renderQuestion(q, idx, cur, showAnswer=false){
-  const qImg = q.qImg ? `<img src="${esc(q.qImg)}" style="max-width:100%;border-radius:10px;margin:8px 0;display:block">` : "";
+/* ===== প্রশ্ন রেন্ডার (ছবি সাপোর্ট) ===== */
+function renderQ(q, idx, cur, showAnswer){
+  const qImg = q.qImg ? `<img src="${esc(q.qImg)}" class="qb-img-preview">` : "";
   const opts = q.o.map((o, j) => {
-    const oImg = q.oImg && q.oImg[j] ? `<img src="${esc(q.oImg[j])}" style="max-height:70px;border-radius:8px;margin-top:6px;display:block">` : "";
+    const oImg = q.oImg && q.oImg[j] ? `<img src="${esc(q.oImg[j])}" style="max-height:60px;border-radius:6px;margin-top:4px;display:block">` : "";
     let cls = "";
     if(showAnswer){ if(j === q.a) cls = "right"; else if(cur === j) cls = "wrong"; }
     else { if(cur === j) cls = "sel"; }
@@ -838,8 +1020,47 @@ function renderQuestion(q, idx, cur, showAnswer=false){
   return `<div class="q">${esc(q.q)}</div>${qImg}${opts}`;
 }
 
+/* ===== প্রশ্ন বিল্ডার ===== */
+function initQBuilder(existing){
+  qBuilder = (existing && existing.length ? existing : []).map(q => ({
+    q: q.q || "", qImg: q.qImg || "",
+    o: [0,1,2,3].map(i => (q.o && q.o[i]) || ""),
+    oImg: [0,1,2,3].map(i => (q.oImg && q.oImg[i]) || ""),
+    a: Number.isInteger(q.a) ? q.a : 0
+  }));
+}
+function addEmptyQ(){
+  qBuilder.push({ q: "", qImg: "", o: ["","","",""], oImg: ["","","",""], a: 0 });
+  renderQBuilder();
+}
+function renderQBuilder(){
+  const el = $("#qBuilderList");
+  if(!el) return;
+  if(!qBuilder.length){
+    el.innerHTML = `<p class="muted" style="text-align:center;padding:20px">এখনো কোনো প্রশ্ন যোগ করা হয়নি। উপরের বাটনে ক্লিক করুন।</p>`;
+    return;
+  }
+  el.innerHTML = qBuilder.map((q, i) => `
+    <div class="qb-item">
+      <div class="qb-num">প্রশ্ন ${i+1}</div>
+      <button class="qb-del" data-act="qbDel" data-idx="${i}">×</button>
+      <input placeholder="প্রশ্ন লিখুন" value="${esc(q.q)}" data-act="qbQ" data-idx="${i}" style="margin-top:8px">
+      <input placeholder="প্রশ্নের ছবির লিংক (ঐচ্ছিক)" value="${esc(q.qImg)}" data-act="qbQImg" data-idx="${i}">
+      ${q.qImg ? `<img src="${esc(q.qImg)}" class="qb-img-preview">` : ""}
+      <div style="margin-top:10px">
+        ${[0,1,2,3].map(j => `
+          <div class="qb-opt-row">
+            <div class="qb-radio ${q.a === j ? "sel" : ""}" data-act="qbAns" data-idx="${i}" data-opt="${j}" title="সঠিক উত্তর"></div>
+            <input class="qb-opt-input" placeholder="অপশন ${BN[j]}" value="${esc(q.o[j])}" data-act="qbOpt" data-idx="${i}" data-opt="${j}">
+            <input class="qb-opt-img" placeholder="ছবি লিংক" value="${esc(q.oImg[j])}" data-act="qbOptImg" data-idx="${i}" data-opt="${j}">
+          </div>
+          ${q.oImg[j] ? `<img src="${esc(q.oImg[j])}" style="max-height:60px;border-radius:6px;margin:0 0 6px 30px;display:block">` : ""}
+        `).join("")}
+      </div>
+    </div>`).join("");
+}
+
 const VIEWS = {
-  /* ===== হোম ===== */
   async home(){
     const acc = hasAccess();
     const left = profile?.accessUntil ? Math.max(0, Math.ceil((profile.accessUntil.toMillis() - Date.now())/DAY)) : 0;
@@ -849,20 +1070,14 @@ const VIEWS = {
     <div class="card welcome-card">
       <div style="min-width:0">
         <div style="font-size:18px;font-weight:600;margin-bottom:4px">স্বাগতম, ${esc(me.displayName || me.email || "")}</div>
-        <div class="muted">${isAdmin() ? "Admin" : acc ? `অ্যাক্সেস আছে: আর ${left} দিন` : "প্রশ্নব্যাংক ও পরীক্ষা আনলক করতে Buy করুন"}</div>
+        <div class="muted">${isAdmin() ? "Admin" : isModerator() ? "Moderator" : acc ? `অ্যাক্সেস আছে: আর ${left} দিন` : "প্রশ্নব্যাংক ও পরীক্ষা আনলক করতে Buy করুন"}</div>
       </div>
       <div class="welcome-avatar">${pic ? `<img src="${esc(pic)}" alt="">` : esc(initial)}</div>
     </div>
     <div class="grid">${tile("prq","প্রশ্নব্যাংক")}${tile("adm","Admission")}${tile("exm","Exam")}${tile("ai","AI")}</div>
-    <div class="row" style="margin-top:16px">
-      ${!acc ? `<button class="btn" data-act="buy">Buy</button>` : ""}
-      ${isAdmin() ? `<button class="btn ghost" data-act="nav" data-route="admin">Admin প্যানেল</button>` : ""}
-      <button class="btn ghost" data-act="nav" data-route="profile">প্রোফাইল</button>
-      <button class="btn ghost" data-act="logout">লগ আউট</button>
-    </div>`;
+    ${!acc ? `<div class="row" style="margin-top:16px"><button class="btn" data-act="buy">Buy</button></div>` : ""}`;
   },
 
-  /* ===== প্রোফাইল (কাউন্টডাউন সহ) ===== */
   async profile(){
     const acc = hasAccess();
     const left = profile?.accessUntil ? Math.max(0, Math.ceil((profile.accessUntil.toMillis() - Date.now())/DAY)) : 0;
@@ -876,6 +1091,7 @@ const VIEWS = {
       <div class="welcome-avatar" style="margin:0 auto 12px;width:72px;height:72px;font-size:28px">${pic ? `<img src="${esc(pic)}" alt="">` : esc(initial)}</div>
       <div style="font-size:18px;font-weight:700">${esc(me.displayName || me.email || "")}</div>
       <div class="muted">${esc(me.email || "")}</div>
+      ${isModerator() ? `<span class="badge ${isAdmin() ? "approved" : "moderator"}" style="margin-top:8px;display:inline-block">${isAdmin() ? "Admin" : "Moderator"}</span>` : ""}
     </div>
     <div class="grid">
       <div class="card" style="text-align:center;margin:0">
@@ -889,24 +1105,24 @@ const VIEWS = {
     </div>
     <div class="card" style="text-align:center">
       ${isAdmin() ? `<div style="font-size:16px;font-weight:700;color:var(--acc)">Admin</div>`
+        : isModerator() ? `<div style="font-size:16px;font-weight:700;color:#c9a7ff">Moderator</div>`
         : acc ? `<div style="font-size:14px;color:var(--mut)">অ্যাক্সেস বাকি</div><div style="font-size:28px;font-weight:800;color:var(--ok)">${left} দিন</div>`
         : `<div style="font-size:14px;color:var(--mut)">অ্যাক্সেস নেই</div><button class="btn" data-act="buy" style="margin-top:8px">Buy</button>`}
     </div>`;
   },
 
-  /* ===== নোটিফিকেশন ===== */
   async notifs(){
     const seen = profile?.seenNotifs || [];
     const rows = notifs.map(n => {
       const unread = !seen.includes(n.id);
-      const icon = n.type === "live" ? "🔴" : n.type === "admin" ? "📢" : "🔔";
       const icCls = n.type === "live" ? "live" : n.type === "admin" ? "admin" : "";
+      const icChar = n.type === "live" ? "L" : n.type === "admin" ? "A" : "N";
       let action = "";
       if(n.type === "live" && n.examId){
         action = `<span class="go" data-act="nav" data-route="liveCheck" data-ctx="${esc(JSON.stringify({ id: n.examId }))}">পরীক্ষা দিতে যান →</span>`;
       }
       return `<div class="notif ${unread ? "unread" : ""}">
-        <div class="ic ${icCls}">${icon}</div>
+        <div class="ic ${icCls}">${icChar}</div>
         <div class="body">
           <b>${esc(n.title || "নোটিফিকেশন")}</b>
           <div class="muted">${esc(n.body || "")}</div>
@@ -918,7 +1134,6 @@ const VIEWS = {
     return bar("নোটিফিকেশন", "home") + `<div class="card" style="padding:0">${rows || '<p class="muted" style="padding:18px">কোনো নোটিফিকেশন নেই</p>'}</div>`;
   },
 
-  /* ===== প্রশ্নব্যাংক ===== */
   async prq(){
     if(!hasAccess()) return bar("প্রশ্নব্যাংক") + locked();
     return bar("প্রশ্নব্যাংক") + list(Object.entries(CATS).map(([k, v]) => item(v, "prqInst", { cat: k })));
@@ -941,7 +1156,6 @@ const VIEWS = {
     return bar(c.title, "prqYear", { cat: c.cat, inst: c.inst }) + `<iframe src="${esc(c.url)}#toolbar=0"></iframe>`;
   },
 
-  /* ===== পরীক্ষা (আগের মতো Manual + Chapter + Live + Archive) ===== */
   async exm(){
     if(!hasAccess()) return bar("Exam") + locked();
     return bar("Exam") + list([
@@ -952,7 +1166,6 @@ const VIEWS = {
     ]);
   },
 
-  /* ===== Manual Exam (আগের মতো) ===== */
   async exmManual(){
     if(!hasAccess()) return bar("Manual Exam", "exm") + locked();
     const ex = await getAll("exams");
@@ -965,7 +1178,6 @@ const VIEWS = {
     return bar(c.subject, "exmManual") + list(ex.map(e => item(e.title, "rules", { id: e.id, back: "exmList", bc: { subject: c.subject } }, "শুরু ›")));
   },
 
-  /* ===== Chapter Wise (আগের মতো) ===== */
   async exmChapter(){
     if(!hasAccess()) return bar("Chapter Wise", "exm") + locked();
     const ex = (await getAll("exams")).filter(e => e.type === "chapter");
@@ -984,7 +1196,6 @@ const VIEWS = {
     return bar(c.chapter || "অধ্যায়", "exmChList", { subject: c.subject }) + list(ex.map(e => item(e.title, "rules", { id: e.id, back: "exmChExam", bc: { subject: c.subject, chapter: c.chapter } }, "শুরু ›")));
   },
 
-  /* ===== Admission (আগের মতো) ===== */
   async adm(){
     if(!hasAccess()) return bar("Admission") + locked();
     const ex = await getAll("exams");
@@ -997,7 +1208,6 @@ const VIEWS = {
     return bar(c.inst, "adm") + list(ex.map(e => item(e.title, "rules", { id: e.id, back: "admList", bc: { inst: c.inst } }, "শুরু ›")));
   },
 
-  /* ===== Live Exam ===== */
   async exmLive(){
     if(!hasAccess()) return bar("Live Exam", "exm") + locked();
     const ex = (await getAll("exams")).filter(e => e.type === "live" && e.live === true);
@@ -1058,7 +1268,6 @@ const VIEWS = {
     </div>`;
   },
 
-  /* ===== Archive ===== */
   async exmArchive(){
     if(!hasAccess()) return bar("Archive", "exm") + locked();
     const ex = (await getAll("exams")).filter(e => e.type === "live" && e.live === true && liveStatus(e) === "archive");
@@ -1112,7 +1321,6 @@ const VIEWS = {
       </div>`;
   },
 
-  /* ===== Rules (সাধারণ পরীক্ষার জন্য) ===== */
   async rules(c){
     if(!hasAccess()) return bar("পরীক্ষা", "home") + locked();
     const e = await getExam(c.id);
@@ -1135,14 +1343,13 @@ const VIEWS = {
     return bar("AI সহায়ক") + `<div class="card" style="text-align:center;padding:32px"><p style="margin-bottom:8px">AI চ্যাট শীঘ্রই যুক্ত হবে।</p><p class="muted">এটি চালাতে একটি সার্ভার-সাইড API কী লাগবে, তাই পরে আলাদাভাবে যোগ করা হবে।</p></div>`;
   },
 
-  /* ===== Admin ===== */
   async admin(){
-    if(!isAdmin()) return denied();
-    return bar("Admin") + `<div class="grid">
-      ${tile("admPay","পেমেন্ট")}${tile("admUsers","ইউজার")}
+    if(!isModerator()) return denied();
+    return bar(isAdmin() ? "Admin" : "Moderator") + `<div class="grid">
+      ${isAdmin() ? tile("admPay","পেমেন্ট") : ""}${tile("admUsers","ইউজার")}
       ${tile("admPapers","প্রশ্নপত্র")}${tile("admExams","পরীক্ষা")}
       ${tile("admLive","লাইভ পরীক্ষা")}${tile("admNotif","নোটিফিকেশন")}
-      ${tile("admSettings","সেটিংস")}
+      ${isAdmin() ? tile("admSettings","সেটিংস") : ""}
     </div>`;
   },
 
@@ -1157,17 +1364,37 @@ const VIEWS = {
         ${p.status === "pending" ? `<div class="row" style="margin-top:8px"><button class="btn" data-act="approve" data-id="${p.id}" data-uid="${p.uid}">Approve</button><button class="btn danger" data-act="reject" data-id="${p.id}">Reject</button></div>` : ""}
       </div>`).join("") || `<div class="card">কোনো পেমেন্ট নেই</div>`);
   },
+
+  /* ===== Admin/Mod: ইউজার লিস্ট (ডিটেইলস + lock/unlock + moderator) ===== */
   async admUsers(){
-    if(!isAdmin()) return denied();
+    if(!isModerator()) return denied();
     const us = await getAll("users");
     return bar("ইউজার", "admin") + list(us.map(u => {
       const left = u.accessUntil ? Math.max(0, Math.ceil((u.accessUntil.toMillis() - Date.now())/DAY)) : 0;
-      return `<div class="item"><span>${esc(u.name)}<br><span class="muted">${esc(u.email)} • বাকি ${left} দিন</span></span>
-        ${left > 0 ? `<button class="btn danger" data-act="revoke" data-uid="${u.id}">বন্ধ করুন</button>` : ""}</div>`;
+      const isLocked = u.locked === true;
+      const isMod = u.role === "moderator";
+      const isAdm = u.email === ADMIN_EMAIL;
+      return `<div class="item" style="flex-wrap:wrap;gap:8px">
+        <span style="flex:1;min-width:180px">
+          <b>${esc(u.name || "User")}</b> ${isAdm ? '<span class="badge approved">Admin</span>' : isMod ? '<span class="badge moderator">Moderator</span>' : ""}
+          <br><span class="muted">${esc(u.email || "")}</span>
+          <br><span class="muted">বাকি ${left} দিন ${isLocked ? '• <span style="color:var(--bad)">লকড</span>' : ''}</span>
+        </span>
+        <span class="row" style="gap:6px">
+          <button class="btn ghost sm" data-act="userDetail" data-uid="${u.id}">ডিটেইলস</button>
+          ${!isAdm ? (isLocked
+            ? `<button class="btn ok sm" data-act="unlockUser" data-uid="${u.id}">Unlock</button>`
+            : `<button class="btn danger sm" data-act="lockUser" data-uid="${u.id}">Lock</button>`) : ""}
+          ${isAdmin() && !isAdm ? (isMod
+            ? `<button class="btn ghost sm" data-act="removeMod" data-uid="${u.id}">Remove Mod</button>`
+            : `<button class="btn ghost sm" data-act="makeMod" data-uid="${u.id}">Make Mod</button>`) : ""}
+        </span>
+      </div>`;
     }));
   },
+
   async admPapers(){
-    if(!isAdmin()) return denied();
+    if(!isModerator()) return denied();
     const ps = await getAll("papers");
     return bar("প্রশ্নপত্র", "admin") + `
     <div class="card"><h3 style="margin-top:0">নতুন পেপার</h3>
@@ -1176,12 +1403,13 @@ const VIEWS = {
       <input id="py" placeholder="সাল (যেমন 25-26)">
       <input id="pu" placeholder="PDF লিংক (GitHub Raw)">
       <button class="btn" data-act="addPaper">যোগ করুন</button>
-    </div>` + list(ps.map(p => `<div class="item"><span>${esc(CATS[p.category])} · ${esc(p.institution)} · ${esc(p.year)}</span><button class="btn danger" data-act="del" data-col="papers" data-id="${p.id}">মুছুন</button></div>`));
+    </div>` + list(ps.map(p => `<div class="item"><span>${esc(CATS[p.category])} · ${esc(p.institution)} · ${esc(p.year)}</span><button class="btn danger sm" data-act="del" data-col="papers" data-id="${p.id}">মুছুন</button></div>`));
   },
 
-  /* ===== Admin: পরীক্ষা (Manual/Chapter/Admission) — প্রশ্ন+ছবি সাপোর্ট সহ ===== */
+  /* ===== Admin: পরীক্ষা (প্রশ্ন বিল্ডার সহ) ===== */
   async admExams(){
-    if(!isAdmin()) return denied();
+    if(!isModerator()) return denied();
+    initQBuilder([]);
     const ex = (await getAll("exams")).filter(e => e.type !== "live");
     return bar("পরীক্ষা", "admin") + `
     <div class="card"><h3 style="margin-top:0">নতুন পরীক্ষা</h3>
@@ -1196,14 +1424,17 @@ const VIEWS = {
       <input id="etl" placeholder="শিরোনাম">
       <input id="em" type="number" placeholder="সময় (মিনিট), যেমন 60">
       <input id="en" type="number" step="0.05" placeholder="নেগেটিভ মার্ক, যেমন 0.25">
-      <textarea id="eq" rows="10" placeholder='প্রশ্ন JSON: [{"q":"প্রশ্ন","qImg":"ছবির লিংক (ঐচ্ছিক)","o":["ক","খ","গ","ঘ"],"oImg":["","","",""],"a":0}]'></textarea>
-      <button class="btn" data-act="addExam">যোগ করুন</button>
-    </div>` + list(ex.map(e => `<div class="item"><span>${esc(e.title)} <span class="muted">(${esc(e.type || "exam")}, ${e.questions?.length || 0}টি)</span></span><button class="btn danger" data-act="del" data-col="exams" data-id="${e.id}">মুছুন</button></div>`));
+      <div style="margin-top:14px;font-weight:700;font-size:14px">প্রশ্ন যোগ করুন</div>
+      <div id="qBuilderList" style="margin-top:10px"></div>
+      <button class="btn ghost" data-act="qbAdd" style="width:100%;margin-top:8px">+ নতুন প্রশ্ন যোগ করুন</button>
+      <button class="btn" data-act="addExam" style="width:100%;margin-top:12px">পরীক্ষা সংরক্ষণ করুন</button>
+    </div>` + list(ex.map(e => `<div class="item"><span>${esc(e.title)} <span class="muted">(${esc(e.type || "exam")}, ${e.questions?.length || 0}টি)</span></span><button class="btn danger sm" data-act="del" data-col="exams" data-id="${e.id}">মুছুন</button></div>`))
+    + `\n<script>/* placeholder */</script>`;
   },
 
   /* ===== Admin: লাইভ পরীক্ষা ===== */
   async admLive(){
-    if(!isAdmin()) return denied();
+    if(!isModerator()) return denied();
     const ex = (await getAll("exams")).filter(e => e.type === "live");
     return bar("লাইভ পরীক্ষা", "admin") + `
     <div class="card"><h3 style="margin-top:0">নতুন লাইভ পরীক্ষা</h3>
@@ -1223,15 +1454,15 @@ const VIEWS = {
           <span class="muted">${fmtDT(e.startAt)} → ${fmtDT(e.endAt)}</span><br>
           ${statusBadge(st)} <span class="muted">${e.questions?.length||0}টি প্রশ্ন</span></span>
         <span class="row" style="gap:6px">
-          <button class="btn ghost" data-act="editLive" data-id="${e.id}">এডিট</button>
-          ${e.live !== true ? `<button class="btn ok" data-act="goLive" data-id="${e.id}">Go Live</button>` : ""}
-          <button class="btn danger" data-act="del" data-col="exams" data-id="${e.id}">ডিলিট</button>
+          <button class="btn ghost sm" data-act="editLive" data-id="${e.id}">এডিট</button>
+          ${e.live !== true ? `<button class="btn ok sm" data-act="goLive" data-id="${e.id}">Go Live</button>` : ""}
+          <button class="btn danger sm" data-act="del" data-col="exams" data-id="${e.id}">ডিলিট</button>
         </span></div>`;
     }));
   },
 
   async admNotif(){
-    if(!isAdmin()) return denied();
+    if(!isModerator()) return denied();
     return bar("নোটিফিকেশন", "admin") + `
     <div class="card"><h3 style="margin-top:0">নতুন নোটিশ পাঠান</h3>
       <input id="nt" placeholder="শিরোনাম">
@@ -1240,7 +1471,7 @@ const VIEWS = {
     </div>
     <div class="card" style="padding:0">
       ${notifs.map(n => `<div class="notif">
-        <div class="ic ${n.type==="live"?"live":n.type==="admin"?"admin":""}">${n.type==="live"?"🔴":n.type==="admin"?"📢":"🔔"}</div>
+        <div class="ic ${n.type==="live"?"live":n.type==="admin"?"admin":""}">${n.type==="live"?"L":n.type==="admin"?"A":"N"}</div>
         <div class="body"><b>${esc(n.title)}</b><div class="muted">${esc(n.body||"")}</div>
           <div class="muted" style="opacity:.7;margin-top:3px">${fmtDT(n.createdAt)}</div></div>
       </div>`).join("") || '<p class="muted" style="padding:18px">কিছু নেই</p>'}
@@ -1273,16 +1504,15 @@ async function openBuy(){
 }
 async function sendTx(){
   const tx = $("#tx").value.trim();
-  if(tx.length < 6) return alert("Transaction ID কমপক্ষে ৬ অক্ষরের হতে হবে");
+  if(tx.length < 6) return pNotice("Transaction ID কমপক্ষে ৬ অক্ষরের হতে হবে", "ভুল তথ্য", "bad");
   await addDoc(collection(db, "payments"), {
     uid: me.uid, email: me.email, name: me.displayName || "", method: $("#mth").value,
     txId: tx, amount: payInfo.price, status: "pending", createdAt: serverTimestamp()
   });
   $("#modal").style.display = "none";
-  alert("জমা হয়েছে। ১০-২০ মিনিট অপেক্ষা করুন।");
+  pNotice("জমা হয়েছে। ১০-২০ মিনিট অপেক্ষা করুন।", "পাঠানো হয়েছে", "ok");
 }
 
-/* ===== পরীক্ষা ===== */
 async function startTest(id, isArchive=false){
   const e = await getExam(id);
   clearInterval(T.tm);
@@ -1293,16 +1523,11 @@ async function startTest(id, isArchive=false){
 }
 function draw(){
   const n = T.e.questions.length, q = T.e.questions[T.idx], cur = T.ans[T.idx];
-  const qImg = q.qImg ? `<img src="${esc(q.qImg)}" style="max-width:100%;border-radius:10px;margin:8px 0;display:block">` : "";
-  const opts = q.o.map((o, j) => {
-    const oImg = q.oImg && q.oImg[j] ? `<img src="${esc(q.oImg[j])}" style="max-height:70px;border-radius:8px;margin-top:6px;display:block">` : "";
-    return `<div class="opt ${cur === j ? "sel" : ""}" data-act="pick" data-id="${j}">${BN[j]}. ${esc(o)}${oImg}</div>`;
-  }).join("");
   $("#app").innerHTML = `
   <div class="row" style="justify-content:space-between;margin-bottom:10px"><b style="font-size:17px">${esc(T.e.title)}</b><span class="timer" id="tm">${fmt(T.end - Date.now())}</span></div>
   <div class="card">
     <div class="muted" style="margin-bottom:4px">প্রশ্ন ${T.idx+1} / ${n}</div>
-    <div class="q">${esc(q.q)}</div>${qImg}${opts}
+    ${renderQ(q, T.idx, cur, false)}
     <div class="row" style="justify-content:space-between;margin-top:14px">
       <button class="btn ghost" data-act="prev">আগের</button>
       <button class="btn ghost" data-act="next">পরের</button>
@@ -1324,13 +1549,11 @@ async function submit(){
   const rows = e.questions.map((q, i) => {
     const a = T.ans[i];
     if(a < 0) skip++; else if(a === q.a) right++; else wrong++;
-    const qImg = q.qImg ? `<img src="${esc(q.qImg)}" style="max-width:100%;border-radius:10px;margin:8px 0;display:block">` : "";
-    const opts = q.o.map((o, j) => {
-      const oImg = q.oImg && q.oImg[j] ? `<img src="${esc(q.oImg[j])}" style="max-height:70px;border-radius:8px;margin-top:6px;display:block">` : "";
+    return `<div class="card"><div style="margin-bottom:8px">${i+1}. ${esc(q.q)}</div>${q.qImg ? `<img src="${esc(q.qImg)}" class="qb-img-preview">` : ""}${q.o.map((o, j) => {
+      const oImg = q.oImg && q.oImg[j] ? `<img src="${esc(q.oImg[j])}" style="max-height:60px;border-radius:6px;margin-top:4px;display:block">` : "";
       const cls = j === q.a ? "right" : a === j ? "wrong" : "";
       return `<div class="opt ${cls}">${BN[j]}. ${esc(o)}${oImg}</div>`;
-    }).join("");
-    return `<div class="card"><div style="margin-bottom:8px">${i+1}. ${esc(q.q)}</div>${qImg}${opts}</div>`;
+    }).join("")}</div>`;
   }).join("");
   const marks = right - wrong * neg;
 
@@ -1373,14 +1596,26 @@ async function submit(){
 const A = {
   login: () => doLogin(),
   logout: async () => {
+    closeMenu();
     try { await signOut(auth); } catch(e){ showErr(e); }
     me = null; profile = {}; notifs = [];
+    renderDrawer();
     renderLogin();
   },
   nav: el => go(el.dataset.route, JSON.parse(el.dataset.ctx || "{}")),
+  menuNav: el => { closeMenu(); go(el.dataset.route); },
+  toggleMenu: () => { const d = $("#drawer"); if(d.classList.contains("open")) closeMenu(); else openMenu(); },
+  closeMenu: () => closeMenu(),
   buy: () => openBuy(),
   closeModal: () => { $("#modal").style.display = "none"; },
   sendTx: () => sendTx(),
+  paAction: el => {
+    const idx = +el.dataset.idx;
+    const act = window.__paActions && window.__paActions[idx];
+    const r = window.__paResolve;
+    $("#premiumAlert").style.display = "none";
+    if(act && typeof act.resolve !== "undefined" && r){ r(act.resolve); window.__paResolve = null; }
+  },
   agree: el => { $("#startBtn").disabled = !el.checked; },
   start: el => startTest(el.dataset.id),
   startArchive: el => startTest(el.dataset.id, true),
@@ -1388,7 +1623,16 @@ const A = {
   prev: () => { T.idx = Math.max(0, T.idx - 1); draw(); },
   next: () => { T.idx = Math.min(T.e.questions.length - 1, T.idx + 1); draw(); },
   jump: el => { T.idx = +el.dataset.id; draw(); },
-  submit: () => { if(confirm("পরীক্ষা জমা দেবেন?")) submit(); },
+  submit: async () => { if(await pConfirm("পরীক্ষা জমা দেবেন?", "জমা দেওয়া")) submit(); },
+
+  /* প্রশ্ন বিল্ডার actions */
+  qbAdd: () => { addEmptyQ(); },
+  qbDel: el => { qBuilder.splice(+el.dataset.idx, 1); renderQBuilder(); },
+  qbQ: el => { qBuilder[+el.dataset.idx].q = el.value; },
+  qbQImg: el => { qBuilder[+el.dataset.idx].qImg = el.value; renderQBuilder(); },
+  qbOpt: el => { qBuilder[+el.dataset.idx].o[+el.dataset.opt] = el.value; },
+  qbOptImg: el => { qBuilder[+el.dataset.idx].oImg[+el.dataset.opt] = el.value; renderQBuilder(); },
+  qbAns: el => { qBuilder[+el.dataset.idx].a = +el.dataset.opt; renderQBuilder(); },
 
   async approve(el){
     const ref = doc(db, "users", el.dataset.uid);
@@ -1396,35 +1640,74 @@ const A = {
     const base = Math.max(Date.now(), u.accessUntil?.toMillis?.() || 0);
     await updateDoc(ref, { accessUntil: Timestamp.fromMillis(base + 30*DAY) });
     await updateDoc(doc(db, "payments", el.dataset.id), { status: "approved" });
-    alert("অনুমোদন হয়েছে, ৩০ দিনের অ্যাক্সেস শুরু");
+    pNotice("অনুমোদন হয়েছে, ৩০ দিনের অ্যাক্সেস শুরু।", "সফল", "ok");
     go("admPay");
   },
   async reject(el){
     await updateDoc(doc(db, "payments", el.dataset.id), { status: "rejected" });
     go("admPay");
   },
-  async revoke(el){
-    if(!confirm("এই ইউজারের অ্যাক্সেস বন্ধ করবেন?")) return;
-    await updateDoc(doc(db, "users", el.dataset.uid), { accessUntil: Timestamp.fromMillis(Date.now() - 1000) });
+  async lockUser(el){
+    if(!(await pConfirm("এই ইউজারের অ্যাক্সেস বন্ধ করবেন?", "লক করুন"))) return;
+    await updateDoc(doc(db, "users", el.dataset.uid), { locked: true, accessUntil: Timestamp.fromMillis(Date.now() - 1000) });
     go("admUsers");
   },
+  async unlockUser(el){
+    if(!(await pConfirm("এই ইউজারের অ্যাক্সেস চালু করবেন?", "আনলক করুন"))) return;
+    await updateDoc(doc(db, "users", el.dataset.uid), { locked: false, accessUntil: Timestamp.fromMillis(Date.now() + 30*DAY) });
+    pNotice("৩০ দিনের অ্যাক্সেস চালু হয়েছে।", "সফল", "ok");
+    go("admUsers");
+  },
+  async makeMod(el){
+    if(!(await pConfirm("এই ইউজারকে Moderator বানাবেন?", "Moderator"))) return;
+    await updateDoc(doc(db, "users", el.dataset.uid), { role: "moderator" });
+    pNotice("Moderator বানানো হয়েছে।", "সফল", "ok");
+    go("admUsers");
+  },
+  async removeMod(el){
+    if(!(await pConfirm("Moderator থেকে সরিয়ে দেবেন?", "Remove Mod"))) return;
+    await updateDoc(doc(db, "users", el.dataset.uid), { role: "user" });
+    go("admUsers");
+  },
+  async userDetail(el){
+    const u = (await getDoc(doc(db, "users", el.dataset.uid))).data() || {};
+    const subs = (await getAll("submissions")).filter(s => s.uid === el.dataset.uid);
+    const total = subs.length;
+    const avg = total ? (subs.reduce((a, s) => a + (s.marks || 0), 0) / total).toFixed(2) : "0.00";
+    const left = u.accessUntil ? Math.max(0, Math.ceil((u.accessUntil.toMillis() - Date.now())/DAY)) : 0;
+    $("#modalBox").innerHTML = `
+      <h3 style="margin-top:0">ইউজার ডিটেইলস</h3>
+      <div style="margin:8px 0"><b>নাম:</b> ${esc(u.name || "User")}</div>
+      <div style="margin:8px 0"><b>ইমেইল:</b> ${esc(u.email || "")}</div>
+      <div style="margin:8px 0"><b>রোল:</b> ${u.email === ADMIN_EMAIL ? "Admin" : u.role === "moderator" ? "Moderator" : "User"}</div>
+      <div style="margin:8px 0"><b>অ্যাক্সেস:</b> ${left > 0 ? left + " দিন বাকি" : "নেই"}</div>
+      <div style="margin:8px 0"><b>লকড:</b> ${u.locked === true ? "হ্যাঁ" : "না"}</div>
+      <div style="margin:8px 0"><b>মোট পরীক্ষা:</b> ${total}</div>
+      <div style="margin:8px 0"><b>গড় মার্ক:</b> ${avg}</div>
+      <div class="row" style="margin-top:14px"><button class="btn ghost" data-act="closeModal">বন্ধ করুন</button></div>`;
+    $("#modal").style.display = "flex";
+  },
   async del(el){
-    if(!confirm("মুছে ফেলবেন?")) return;
+    if(!(await pConfirm("মুছে ফেলবেন?", "ডিলিট"))) return;
     await deleteDoc(doc(db, el.dataset.col, el.dataset.id));
     go(route, ctx);
   },
   async addPaper(){
     const d = { category: $("#pc").value, institution: $("#pi").value.trim(), year: $("#py").value.trim(), pdfUrl: $("#pu").value.trim() };
-    if(!d.institution || !d.year || !d.pdfUrl) return alert("প্রতিষ্ঠান, সাল ও PDF লিংক দিন");
+    if(!d.institution || !d.year || !d.pdfUrl) return pNotice("প্রতিষ্ঠান, সাল ও PDF লিংক দিন।", "ভুল তথ্য", "bad");
     await addDoc(collection(db, "papers"), d);
     go("admPapers");
   },
   async addExam(){
-    let qs;
-    try { qs = JSON.parse($("#eq").value); } catch(e){ return alert("প্রশ্নের JSON ঠিক নেই"); }
-    if(!Array.isArray(qs) || !qs.length) return alert("প্রশ্ন নেই");
-    if(!qs.every(q => q.q && Array.isArray(q.o) && q.o.length === 4 && Number.isInteger(q.a) && q.a >= 0 && q.a < 4))
-      return alert("প্রতিটি প্রশ্নে q, o (৪টি অপশন), a (০-৩) থাকতে হবে");
+    const qs = qBuilder.filter(q => q.q.trim()).map(q => {
+      const out = { q: q.q.trim(), o: q.o.map(x => x.trim()), a: q.a };
+      if(q.qImg.trim()) out.qImg = q.qImg.trim();
+      if(q.oImg.some(x => x.trim())) out.oImg = q.oImg.map(x => x.trim());
+      return out;
+    });
+    if(!qs.length) return pNotice("কমপক্ষে একটি প্রশ্ন যোগ করুন।", "প্রশ্ন নেই", "bad");
+    if(!qs.every(q => q.o.every(x => x) && Number.isInteger(q.a) && q.a >= 0 && q.a < 4))
+      return pNotice("প্রতিটি প্রশ্নের ৪টি অপশন ও সঠিক উত্তর (০-৩) দিতে হবে।", "অসম্পূর্ণ", "bad");
     const type = $("#et").value;
     await addDoc(collection(db, "exams"), {
       type,
@@ -1436,19 +1719,19 @@ const A = {
       neg: Number($("#en").value) || 0.25,
       questions: qs
     });
-    alert("পরীক্ষা যোগ হয়েছে");
+    pNotice("পরীক্ষা যোগ হয়েছে।", "সফল", "ok");
     go("admExams");
   },
   async addLive(){
     let qs;
-    try { qs = JSON.parse($("#lq").value); } catch(e){ return alert("প্রশ্নের JSON ঠিক নেই"); }
-    if(!Array.isArray(qs) || !qs.length) return alert("প্রশ্ন নেই");
+    try { qs = JSON.parse($("#lq").value); } catch(e){ return pNotice("প্রশ্নের JSON ঠিক নেই।", "ভুল", "bad"); }
+    if(!Array.isArray(qs) || !qs.length) return pNotice("প্রশ্ন নেই।", "ভুল", "bad");
     if(!qs.every(q => q.q && Array.isArray(q.o) && q.o.length === 4 && Number.isInteger(q.a) && q.a >= 0 && q.a < 4))
-      return alert("প্রতিটি প্রশ্নে q, o (৪টি অপশন), a (০-৩) থাকতে হবে");
+      return pNotice("প্রতিটি প্রশ্নে q, o (৪টি অপশন), a (০-৩) থাকতে হবে।", "ভুল", "bad");
     const st = $("#ls").value, en = $("#le").value;
-    if(!st || !en) return alert("শুরু ও শেষের সময় দিন");
+    if(!st || !en) return pNotice("শুরু ও শেষের সময় দিন।", "ভুল", "bad");
     const startMs = new Date(st).getTime(), endMs = new Date(en).getTime();
-    if(endMs <= startMs) return alert("শেষের সময় শুরুর পরে হতে হবে");
+    if(endMs <= startMs) return pNotice("শেষের সময় শুরুর পরে হতে হবে।", "ভুল", "bad");
     await addDoc(collection(db, "exams"), {
       type: "live",
       title: $("#lt").value.trim() || "Live Exam",
@@ -1459,7 +1742,7 @@ const A = {
       live: false,
       questions: qs
     });
-    alert("লাইভ পরীক্ষা ড্রাফট তৈরি হয়েছে");
+    pNotice("লাইভ পরীক্ষা ড্রাফট তৈরি হয়েছে।", "সফল", "ok");
     go("admLive");
   },
   async editLive(el){
@@ -1487,12 +1770,12 @@ const A = {
   async saveLive(el){
     const id = el.dataset.id;
     let qs;
-    try { qs = JSON.parse($("#elq").value); } catch(e){ return alert("প্রশ্নের JSON ঠিক নেই"); }
-    if(!Array.isArray(qs) || !qs.length) return alert("প্রশ্ন নেই");
+    try { qs = JSON.parse($("#elq").value); } catch(e){ return pNotice("প্রশ্নের JSON ঠিক নেই।", "ভুল", "bad"); }
+    if(!Array.isArray(qs) || !qs.length) return pNotice("প্রশ্ন নেই।", "ভুল", "bad");
     const st = $("#els").value, en = $("#ele").value;
-    if(!st || !en) return alert("শুরু ও শেষের সময় দিন");
+    if(!st || !en) return pNotice("শুরু ও শেষের সময় দিন।", "ভুল", "bad");
     const startMs = new Date(st).getTime(), endMs = new Date(en).getTime();
-    if(endMs <= startMs) return alert("শেষের সময় শুরুর পরে হতে হবে");
+    if(endMs <= startMs) return pNotice("শেষের সময় শুরুর পরে হতে হবে।", "ভুল", "bad");
     await updateDoc(doc(db, "exams", id), {
       title: $("#elt").value.trim() || "Live Exam",
       minutes: Number($("#elm").value) || 30,
@@ -1502,12 +1785,12 @@ const A = {
       questions: qs
     });
     $("#modal").style.display = "none";
-    alert("সংরক্ষিত হয়েছে");
+    pNotice("সংরক্ষিত হয়েছে।", "সফল", "ok");
     go("admLive");
   },
   async goLive(el){
     const id = el.dataset.id;
-    if(!confirm("এই পরীক্ষা লাইভ করবেন? সবাই নোটিফিকেশন পাবে।")) return;
+    if(!(await pConfirm("এই পরীক্ষা লাইভ করবেন? সবাই নোটিফিকেশন পাবে।", "Go Live"))) return;
     const e = await getExam(id);
     await updateDoc(doc(db, "exams", id), { live: true });
     await pushNotif({
@@ -1515,19 +1798,19 @@ const A = {
       title: "নতুন লাইভ পরীক্ষা: " + e.title,
       body: `শুরু: ${fmtDT(e.startAt)} • শেষ: ${fmtDT(e.endAt)} • ${e.minutes} মিনিট`
     });
-    alert("পরীক্ষা লাইভ হয়েছে ও নোটিফিকেশন গেছে");
+    pNotice("পরীক্ষা লাইভ হয়েছে ও নোটিফিকেশন গেছে।", "সফল", "ok");
     go("admLive");
   },
   async sendNotif(){
     const t = $("#nt").value.trim(), b = $("#nb").value.trim();
-    if(!t) return alert("শিরোনাম দিন");
+    if(!t) return pNotice("শিরোনাম দিন।", "ভুল", "bad");
     await pushNotif({ type: "admin", title: t, body: b });
-    alert("নোটিফিকেশন পাঠানো হয়েছে");
+    pNotice("নোটিফিকেশন পাঠানো হয়েছে।", "সফল", "ok");
     go("admNotif");
   },
   async saveSettings(){
     await setDoc(doc(db, "settings", "payment"), { price: Number($("#sp").value) || 100, number: $("#sn").value.trim() });
-    alert("সংরক্ষিত হয়েছে");
+    pNotice("সংরক্ষিত হয়েছে।", "সফল", "ok");
   }
 };
 
